@@ -1,0 +1,483 @@
+/* ============================================================================
+   risePaisa — Home Page (/): Pure #FFFFFF Liquid Glass v4.0
+   100% completely white #FFFFFF background in light mode (zero color wash)
+   and calm deep obsidian (#000000) in dark mode. Zero new buttons or features.
+   Optical rendering powered by bilalgursen/liquid-glass v4.0 (WebGL2, MIT).
+   ============================================================================ */
+
+:root {
+  --hm-w-canvas: #ffffff;
+  --hm-w-ink: #09090b;
+  --hm-w-ink-2: #1f2937;
+  --hm-w-muted: #4b5563;
+  --hm-w-accent: #0066cc;
+  --hm-w-divider: rgba(15, 23, 42, 0.08);
+  --hm-w-ease: cubic-bezier(0.23, 1, 0.32, 1);
+
+  --hm-w-pill-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.99) 0%, rgba(244, 246, 250, 0.92) 100%);
+  --hm-w-pill-rim:
+    inset 0 1.5px 0.5px rgba(255, 255, 255, 1),
+    inset 0 -1.5px 2px rgba(15, 23, 42, 0.07),
+    0 0 0 0.75px rgba(15, 23, 42, 0.11),
+    0 8px 18px -6px rgba(15, 23, 42, 0.13);
+}
+
+[data-theme="dark"] {
+  --hm-w-canvas: #0b0c10;
+  --hm-w-ink: #f8fafc;
+  --hm-w-ink-2: #d1d5db;
+  --hm-w-muted: #9ca3af;
+  --hm-w-divider: rgba(255, 255, 255, 0.10);
+
+  --hm-w-pill-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.05) 100%);
+  --hm-w-pill-rim:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 0 0 0.75px rgba(255, 255, 255, 0.14),
+    0 8px 20px -6px rgba(0, 0, 0, 0.65);
+}
+
+/* ── 100% Pure #FFFFFF White Background (Light Mode) ── */
+html:not([data-theme="dark"]):has(#hero-section),
+html:not([data-theme="dark"]) body:has(#hero-section),
+html:not([data-theme="dark"]) body:has(#hero-section) #app,
+html:not([data-theme="dark"]) #hero-section,
+html:not([data-theme="dark"]) #featured-course,
+html:not([data-theme="dark"]) #calculators-spotlight,
+html:not([data-theme="dark"]) #learn-explore,
+html:not([data-theme="dark"]) #about-teaser-section,
+html:not([data-theme="dark"]):has(#hero-section) #footer-container,
+html:not([data-theme="dark"]):has(#hero-section) .footer {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+}
+
+html:not([data-theme="dark"]) #hero-section::before,
+html:not([data-theme="dark"]) #hero-section::after,
+html:not([data-theme="dark"]) body.is-home-page::before,
+html:not([data-theme="dark"]) body.is-home-page::after {
+  display: none !important;
+  background: none !important;
+}
+
+/* ── Adaptive Deep Obsidian Background (Dark Mode) ── */
+html[data-theme="dark"]:has(#hero-section),
+html[data-theme="dark"] body:has(#hero-section),
+html[data-theme="dark"]:has(#hero-section) #footer-container,
+html[data-theme="dark"]:has(#hero-section) .footer {
+  background-color: #0b0c10 !important;
+  background-image: none !important;
+}
+
+html[data-theme="dark"] body:has(#hero-section) #app {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  position: relative;
+  z-index: 1;
+}
+
+html[data-theme="dark"] body.is-home-page::before {
+  content: "" !important;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  display: block !important;
+  background: #0b0c10 !important;
+  transform: translateZ(0) !important;
+}
+
+html[data-theme="dark"] #hero-section::before,
+html[data-theme="dark"] #hero-section::after {
+  display: none !important;
+}
+
+html[data-theme="dark"] #hero-section,
+html[data-theme="dark"] #featured-course,
+html[data-theme="dark"] #calculators-spotlight,
+html[data-theme="dark"] #learn-explore,
+html[data-theme="dark"] #about-teaser-section {
+  background: transparent !important;
+  background-image: none !important;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Floating Navbar (Pure White / Obsidian) ── */
+html:not([data-theme="dark"]):has(#hero-section) :is(.navbar, .navbar.scrolled) {
+  background: rgba(255, 255, 255, 0.88) !important;
+  background-image: none !important;
+  backdrop-filter: blur(24px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07) !important;
+}
+
+html[data-theme="dark"]:has(#hero-section) :is(.navbar, .navbar.scrolled) {
+  background: rgba(11, 12, 16, 0.84) !important;
+  background-image: none !important;
+  backdrop-filter: blur(28px) saturate(175%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(175%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
+}
+
+html:has(#hero-section) :is(.nav-auth-btn, .theme-toggle-btn, .tablet-account-btn, .nav-toggle):not([data-glass-ready]) {
+  background: var(--hm-w-pill-bg) !important;
+  border: 1px solid rgba(255, 255, 255, 0.88) !important;
+  box-shadow: var(--hm-w-pill-rim) !important;
+}
+
+html:has(#hero-section) :is(#theme-toggle-btn-desktop, #theme-toggle-btn-mobile, #nav-signin-btn, #tablet-account-btn, #nav-toggle) {
+  flex-shrink: 0 !important;
+  color: var(--hm-w-ink) !important;
+}
+
+html:has(#hero-section) :is(#theme-toggle-btn-desktop, #theme-toggle-btn-mobile) {
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+html:has(#hero-section) :is(#theme-toggle-btn-desktop, #theme-toggle-btn-mobile) .theme-icon {
+  z-index: 2;
+}
+
+html:has(#hero-section) :is(#theme-toggle-btn-desktop, #theme-toggle-btn-mobile) svg {
+  width: 17px !important;
+  height: 17px !important;
+}
+
+html:has(#hero-section) :is(#nav-signin-btn, #tablet-account-btn) :is(svg, span) {
+  position: relative;
+  z-index: 2;
+}
+
+html:not([data-theme="dark"]):has(#hero-section) .nav-link:not(.active) {
+  color: #334155 !important;
+}
+
+html:not([data-theme="dark"]):has(#hero-section) .nav-link.active {
+  color: #09090b !important;
+  font-weight: 600 !important;
+}
+
+html:not([data-theme="dark"]):has(#hero-section) .nav-active-pill { display: none !important; }
+
+html[data-theme="dark"]:has(#hero-section) .nav-link:not(.active) {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"]:has(#hero-section) .nav-link.active {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+html[data-theme="dark"]:has(#hero-section) .nav-active-pill { display: none !important; }
+
+html[data-theme="dark"]:has(#hero-section) :is(.btn-secondary, .btn-ghost):not([data-glass-ready]) {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  color: #f8fafc !important;
+}
+
+html:has(#hero-section) #navbar .nav-cta,
+html:has(#hero-section) #hero-section .hero-btn-primary,
+html:has(#hero-section) #flagship-buy-course-btn,
+html:has(#hero-section) #floating-buy-action-btn {
+  color: #ffffff !important;
+}
+
+html:has(#hero-section) :is(#navbar .nav-cta, #hero-section .hero-btn-primary):not([data-glass-ready]) {
+  background: linear-gradient(180deg, #0b7cf0 0%, #005bbd 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.36) !important;
+}
+
+html:has(#hero-section) :is(#flagship-buy-course-btn, #floating-buy-action-btn):not([data-glass-ready]) {
+  background: linear-gradient(180deg, #1dbf60 0%, #158f46 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.32) !important;
+}
+
+/* ── Unified WebGL2 Liquid Glass Host Contract ── */
+html:has(#hero-section) [data-glass-host] {
+  position: relative;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html:has(#hero-section) [data-glass-host] > canvas[data-lg-v4-canvas] {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  display: block;
+}
+
+html:has(#hero-section) [data-glass-host][data-glass-ready] {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Fixed positioning preserved on floating overlays */
+html:has(#hero-section) .advisor-capsule-float[data-glass-host] {
+  position: fixed !important;
+}
+
+html:has(#hero-section) .advisor-capsule-float[data-glass-ready] .advisor-capsule-link {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: var(--hm-w-ink) !important;
+}
+
+/* Overflow visible so WebGL2 squircle bevels, dispersion & shadows bloom cleanly */
+html:has(#hero-section) :is(
+  #navbar .nav-link,
+  #navbar .mobile-quick-actions,
+  #theme-toggle-btn-desktop,
+  #nav-signin-btn,
+  #navbar .nav-cta,
+  #theme-toggle-btn-mobile,
+  #tablet-account-btn,
+  #nav-toggle,
+  .hero-eyebrow,
+  .hero-btn-primary,
+  .hero-btn-secondary,
+  .hero-pillars-dock,
+  .flagship-eyebrow,
+  #flagship-nepse-showcase,
+  .flagship-benefit-item,
+  .flagship-footer-bar,
+  #flagship-buy-course-btn,
+  #flagship-explore-course-btn,
+  #floating-buy-action-btn,
+  #calculators-spotlight .section-eyebrow,
+  .calc-spotlight-card,
+  .calc-spotlight-icon,
+  .calc-arrow-btn,
+  .calc-spotlight-bottom-action .btn,
+  #learn-explore .section-eyebrow,
+  .learn-explore-card,
+  .learn-explore-icon,
+  .learn-explore-link-item,
+  #about-teaser-section .about-eyebrow,
+  .about-teaser-img,
+  .about-trust-item,
+  .about-teaser-actions .btn,
+  .advisor-capsule-float,
+  .footer .footer-social a
+) {
+  overflow: visible !important;
+}
+
+/* Founder image stays neatly rounded inside its glass bezel */
+html:has(#hero-section) .about-teaser-img {
+  padding: 6px !important;
+  border-radius: 28px !important;
+}
+
+/* Keep display headlines layered crisply above compact eyebrow glass shadows */
+html:has(#hero-section) :is(.hero-title, .flagship-section-title, #calculators-spotlight h2, #learn-explore h2) {
+  position: relative;
+  z-index: 2;
+}
+
+/* Give .about-teaser outer frame cohesive light/dark surface */
+html:not([data-theme="dark"]):has(#hero-section) .about-teaser {
+  background: #ffffff !important;
+  border: 1px solid rgba(15, 23, 42, 0.06) !important;
+  box-shadow: 0 18px 42px -24px rgba(15, 23, 42, 0.14) !important;
+}
+
+html[data-theme="dark"]:has(#hero-section) .about-teaser {
+  background: rgba(12, 18, 30, 0.56) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  backdrop-filter: blur(18px) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+}
+
+html:has(#hero-section) .about-teaser-img img {
+  border-radius: 22px !important;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: relative;
+  z-index: 1;
+}
+
+/* Keep flagship course cover crisp and rounded inside glass showcase */
+html:has(#hero-section) .flagship-cover-link {
+  border-radius: 20px !important;
+  overflow: hidden !important;
+  position: relative;
+  z-index: 1;
+}
+
+/* Keep high contrast typography across all cards in light & dark mode */
+html:has(#hero-section) :is(.hero-eyebrow, .flagship-eyebrow, #calculators-spotlight .section-eyebrow, #learn-explore .section-eyebrow, .about-eyebrow) {
+  color: var(--hm-w-ink-2) !important;
+}
+
+html:has(#hero-section) :is(.hero-btn-secondary, #flagship-explore-course-btn, .calc-spotlight-bottom-action .btn, .about-teaser-actions .btn, .hero-pillar-item) {
+  color: var(--hm-w-ink) !important;
+}
+
+html:has(#hero-section) :is(.calc-spotlight-card, .learn-explore-card, #flagship-nepse-showcase) h3 {
+  color: var(--hm-w-ink) !important;
+}
+
+html:has(#hero-section) :is(.calc-spotlight-card, .learn-explore-card) p,
+html:has(#hero-section) .learn-explore-desc {
+  color: var(--hm-w-muted) !important;
+}
+
+html:has(#hero-section) .learn-explore-link-item a {
+  color: var(--hm-w-ink) !important;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+html:has(#hero-section) .flagship-benefit-item {
+  border-radius: 16px !important;
+}
+
+html:has(#hero-section) .flagship-footer-bar {
+  border-radius: 9999px !important;
+}
+
+/* Subtle clean hover lift for cards (composite-only, respects reduced motion) */
+html:has(#hero-section) :is(.calc-spotlight-card, .learn-explore-card) {
+  transition: transform 0.28s var(--hm-w-ease) !important;
+}
+
+html:has(#hero-section) .calc-spotlight-card:hover {
+  transform: translateY(-4px);
+}
+
+html:has(#hero-section) .calc-spotlight-card:hover .calc-arrow-btn {
+  transform: translateX(3px);
+}
+
+html:has(#hero-section) .calc-arrow-btn {
+  transition: transform 0.24s var(--hm-w-ease) !important;
+}
+
+html:has(#hero-section) .learn-explore-link-item {
+  border-radius: 14px !important;
+  transition: transform 0.22s var(--hm-w-ease) !important;
+}
+
+html:has(#hero-section) .learn-explore-link-item:hover {
+  transform: translateX(3px);
+}
+
+/* Ensure SVGs and text inside glass buttons sit above the WebGL2 canvas */
+html:has(#hero-section) :is(.calc-spotlight-icon, .learn-explore-icon, .calc-arrow-btn, .footer .footer-social a) svg {
+  position: relative;
+  z-index: 2;
+}
+
+/* Dark mode subtle polish */
+html[data-theme="dark"]:has(#hero-section) :is(.calc-spotlight-icon, .learn-explore-icon, .calc-arrow-btn, .about-trust-check, .flagship-benefit-icon) {
+  color: #e2e8f0 !important;
+}
+
+html[data-theme="dark"]:has(#hero-section) .calc-spotlight-cta,
+html[data-theme="dark"]:has(#hero-section) .learn-card-footer-link {
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"]:has(#hero-section) .flagship-price-amount {
+  color: #ffffff !important;
+}
+
+/* Footer polish */
+html:has(#hero-section) .footer {
+  border-top: 1px solid var(--hm-w-divider) !important;
+  position: relative;
+  z-index: 2;
+}
+
+html:has(#hero-section) .footer .footer-social a {
+  border-radius: 9999px !important;
+  color: var(--hm-w-ink) !important;
+}
+
+/* ── Mobile Responsive Perfection (<= 767px) ── */
+@media (max-width: 767px) {
+  html:has(#hero-section) .navbar-inner {
+    gap: 6px !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  html:has(#hero-section) .nav-logo {
+    flex-shrink: 0 !important;
+  }
+
+  html:has(#hero-section) .mobile-quick-actions {
+    gap: 2px !important;
+    padding: 3px !important;
+    margin: 0 auto !important;
+    flex-shrink: 1 !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  html:has(#hero-section) .mobile-quick-btn {
+    padding: 0 7px !important;
+    font-size: 10.6px !important;
+    height: 29px !important;
+    min-height: 29px !important;
+    flex-shrink: 0 !important;
+  }
+
+  html:has(#hero-section) .mobile-nav-cluster {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+  }
+
+  html:has(#hero-section) :is(#theme-toggle-btn-mobile, #nav-toggle) {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    min-height: 34px !important;
+    flex-shrink: 0 !important;
+  }
+
+  html:has(#hero-section) .flagship-footer-bar {
+    border-radius: 24px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  html:has(#hero-section) .mobile-quick-btn {
+    padding: 0 5.5px !important;
+    font-size: 9.8px !important;
+  }
+}
+
+/* ── Reduced Motion & Reduced Transparency ── */
+@media (prefers-reduced-motion: reduce) {
+  html:has(#hero-section) :is(.calc-spotlight-card, .calc-arrow-btn, .learn-explore-link-item) {
+    transition: none !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  html[data-theme="dark"] body.is-home-page::before {
+    display: none !important;
+  }
+}

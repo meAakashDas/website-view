@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <base href="/">
+  
+  <!-- SEO Meta Tags -->
+  <title>Technical Analysis for NEPSE Beginners: Candlesticks, Trends &amp; Risk Management | risePaisa Blog</title>
+  <meta name="description" content="A grounded introduction to technical analysis in Nepal. Learn candlestick anatomy, support and resistance, moving averages, RSI, and stop-loss discipline.">
+  <meta name="keywords" content="risePaisa, Nepal finance, NEPSE, financial literacy Nepal, stock market Nepal, personal finance Nepal, tax Nepal, fintech Nepal, eSewa, Khalti, MeroShare, Demat, SIP Nepal">
+  <meta name="author" content="Aakash Das">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://risepaisa.com/blog/technical-analysis-nepse-beginners-guide">
+
+  <!-- Geo & Local SEO Tags (Nepal) -->
+  <meta name="geo.region" content="NP">
+  <meta name="geo.placename" content="Kathmandu, Nepal">
+  <meta name="geo.position" content="27.7172;85.3240">
+  <meta name="ICBM" content="27.7172, 85.3240">
+
+  <!-- Mobile & PWA Web App Meta Tags -->
+  <meta name="theme-color" content="#ffffff">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="risePaisa">
+  <meta name="application-name" content="risePaisa">
+  <meta name="format-detection" content="telephone=no">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Technical Analysis for NEPSE Beginners: Candlesticks, Trends &amp; Risk Management | risePaisa Blog">
+  <meta property="og:description" content="A grounded introduction to technical analysis in Nepal. Learn candlestick anatomy, support and resistance, moving averages, RSI, and stop-loss discipline.">
+  <meta property="og:url" content="https://risepaisa.com/blog/technical-analysis-nepse-beginners-guide">
+  <meta property="og:site_name" content="risePaisa">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ne_NP">
+  <meta property="og:image" content="https://risepaisa.com/assets/images/blog-technical-analysis.webp">
+  <meta property="og:image:width" content="960">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Technical analyst examining multi-screen candlestick chart patterns, trendlines, and trading volume">
+  <meta property="article:published_time" content="2026-05-12T00:00:00+05:45">
+  <meta property="article:modified_time" content="2026-10-19T00:00:00+05:45">
+  <meta property="article:section" content="NEPSE &amp; Investing">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Technical Analysis for NEPSE Beginners: Candlesticks, Trends &amp; Risk Management | risePaisa Blog">
+  <meta name="twitter:description" content="A grounded introduction to technical analysis in Nepal. Learn candlestick anatomy, support and resistance, moving averages, RSI, and stop-loss discipline.">
+  <meta name="twitter:image" content="https://risepaisa.com/assets/images/blog-technical-analysis.webp">
+  <meta name="twitter:image:alt" content="Technical analyst examining multi-screen candlestick chart patterns, trendlines, and trading volume">
+  <meta name="twitter:creator" content="@risepaisa">
+  <meta name="twitter:site" content="@risepaisa">
+
+  <!-- Base Schema.org Structured Data -->
+  <script type="application/ld+json" id="rp-ld-json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://risepaisa.com/#organization",
+      "name": "RisePaisa",
+      "legalName": "RisePaisa",
+      "url": "https://risepaisa.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://risepaisa.com/assets/images/risepaisa_logo.png",
+        "width": 512,
+        "height": 512,
+        "caption": "RisePaisa Logo"
+      },
+      "image": "https://risepaisa.com/assets/images/risepaisa_logo.png",
+      "founder": {
+        "@id": "https://risepaisa.com/aakash-das#person"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Kathmandu",
+        "addressCountry": "NP"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Nepal"
+      },
+      "knowsAbout": [
+        "Personal Finance Nepal",
+        "NEPSE Stock Market",
+        "Mutual Funds Nepal",
+        "Nepal Income Tax",
+        "Demat & MeroShare",
+        "Systematic Investment Plan (SIP)"
+      ],
+      "sameAs": [
+        "https://www.youtube.com/@risePaisa",
+        "https://www.facebook.com/risepaisa/",
+        "https://www.instagram.com/risepaisa/",
+        "https://x.com/risePaisa",
+        "https://np.linkedin.com/company/risepaisa-nepal",
+        "https://www.tiktok.com/@risepaisa"
+      ],
+      "description": "Nepal's independent financial education platform providing practical tools, NEPSE market analysis, personal income tax guides, and financial literacy roadmaps."
+    },
+    {
+      "@type": "Person",
+      "@id": "https://risepaisa.com/aakash-das#person",
+      "name": "Aakash Das",
+      "url": "https://risepaisa.com/aakash-das",
+      "image": "https://risepaisa.com/assets/images/aakash-das-founder-risepaisa.jpg",
+      "jobTitle": "Founder of RisePaisa | Finance Educator & Content Creator",
+      "worksFor": {
+        "@id": "https://risepaisa.com/#organization"
+      },
+      "alumniOf": {
+        "@type": "EducationalOrganization",
+        "name": "Sainik Awasiya Mahavidyalaya, Bhaktapur"
+      },
+      "description": "I'm Aakash Das, founder of RisePaisa, a Nepal-focused financial education platform. I create practical educational content and digital tools that help people understand investing, banking, taxation, fintech, and personal finance.",
+      "knowsAbout": [
+        "Financial education",
+        "Personal finance",
+        "Nepal Stock Exchange (NEPSE)",
+        "Banking and interest rates",
+        "Fintech and digital payments",
+        "Nepal Income Tax",
+        "Information Technology and web platforms"
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/aakashdas",
+        "https://www.youtube.com/@me.aakashdas",
+        "https://www.instagram.com/aakashdas_",
+        "https://www.facebook.com/AakasshDas/",
+        "https://x.com/meaakashdas",
+        "https://www.tiktok.com/@aakashdas_"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://risepaisa.com/#website",
+      "url": "https://risepaisa.com",
+      "name": "RisePaisa",
+      "publisher": {
+        "@id": "https://risepaisa.com/#organization"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://risepaisa.com/search?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      },
+      "inLanguage": [
+        "en-US",
+        "ne-NP"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://risepaisa.com/blog/technical-analysis-nepse-beginners-guide#breadcrumbs",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://risepaisa.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://risepaisa.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Technical Analysis for NEPSE Beginners: Candlesticks, Trends & Risk Management",
+          "item": "https://risepaisa.com/blog/technical-analysis-nepse-beginners-guide"
+        }
+      ]
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://risepaisa.com/blog/technical-analysis-nepse-beginners-guide#article",
+      "isPartOf": {
+        "@id": "https://risepaisa.com/#website"
+      },
+      "headline": "Technical Analysis for NEPSE Beginners: Candlesticks, Trends & Risk Management",
+      "description": "A grounded introduction to technical analysis in Nepal. Learn candlestick anatomy, support and resistance, moving averages, RSI, and stop-loss discipline.",
+      "image": "https://risepaisa.com/assets/images/blog-technical-analysis.webp",
+      "inLanguage": "en-US",
+      "datePublished": "2026-05-12T00:00:00+05:45",
+      "dateModified": "2026-10-19T00:00:00+05:45",
+      "author": {
+        "@type": "Person",
+        "@id": "https://risepaisa.com/aakash-das#person",
+        "name": "Aakash Das",
+        "jobTitle": "Founder of RisePaisa | Finance Educator & Content Creator",
+        "url": "https://risepaisa.com/aakash-das"
+      },
+      "publisher": {
+        "@id": "https://risepaisa.com/#organization"
+      },
+      "articleSection": "NEPSE & Investing",
+      "isAccessibleForFree": true,
+      "publishingPrinciples": "https://risepaisa.com/editorial-policy",
+      "citation": [
+        "https://nepalstock.com.np",
+        "https://sebon.gov.np"
+      ]
+    }
+  ]
+}
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/risepaisa_logo.png?v=1">
+  <link rel="shortcut icon" type="image/png" href="assets/images/risepaisa_logo.png?v=1">
+  <link rel="apple-touch-icon" href="assets/images/risepaisa_logo.png?v=1">
+
+  <!-- Google Fonts: Inter + Outfit -->
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Theme Bootstrapper (Zero Flash: Default Light Mode for First-Time Visitors) -->
+  <script>
+    (function() {
+      try {
+        var savedTheme = localStorage.getItem('rp_theme');
+        var theme = savedTheme === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/core/variables.css">
+  <link rel="stylesheet" href="css/core/base.css">
+  <link rel="stylesheet" href="css/core/components.css">
+  <link rel="stylesheet" href="css/core/layout.css">
+  <link rel="stylesheet" href="css/pages/pages.css?v=2">
+  <link rel="stylesheet" href="css/pages/blog-post-v4.css">
+
+</head>
+<body>
+  <div id="navbar-container">
+    <nav class="navbar" id="navbar" role="navigation" aria-label="Main Navigation">
+      <div class="navbar-inner">
+        <!-- Brand Logo (Left) -->
+        <a href="/" class="nav-logo" aria-label="risePaisa - Home">
+          <div class="logo-text">rise<span>Paisa</span></div>
+        </a>
+        
+        <!-- Desktop Nav Links (Center Desktop) -->
+        <div class="nav-links">
+          <span class="nav-active-pill" id="nav-active-pill" aria-hidden="true"></span>
+          <a href="/" class="nav-link " >Home</a><a href="/learn" class="nav-link " >Learn</a><a href="/courses" class="nav-link " >Courses</a><a href="/courses/nepse-stock-market-basics/learn?lesson=lesson-1" class="nav-link " >My Courses</a><a href="/calculators" class="nav-link " >Calculators</a>
+
+          <a href="/resources" class="nav-link nav-link-tertiary" >Resources</a><a href="/blog" class="nav-link nav-link-tertiary active" aria-current="page">Blog</a><a href="/about" class="nav-link nav-link-secondary" >About</a><a href="/contact" class="nav-link nav-link-secondary" >Contact</a>
+        </div>
+
+        <!-- Mobile Center Quick Action Buttons (Center Mobile: EXACTLY 3 PRIMARY BUTTONS) -->
+        <div class="mobile-quick-actions" role="navigation" aria-label="Quick Navigation">
+          <a href="/courses" class="mobile-quick-btn " id="mobile-nav-courses" aria-label="Courses">
+            <span>Courses</span>
+          </a>
+          <a href="/courses/nepse-stock-market-basics/learn?lesson=lesson-1" class="mobile-quick-btn " id="mobile-nav-my-courses" aria-label="My Courses">
+            <span>My Courses</span>
+          </a>
+          <div class="mobile-others-wrapper" id="mobile-others-wrapper">
+            <button
+              type="button"
+              class="mobile-quick-btn "
+              id="mobile-nav-others"
+              aria-label="Others Menu"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="mobile-others-menu"
+            >
+              <span>Others <svg class="mobile-chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="9" height="9"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+            </button>
+            <div class="nav-dropdown-menu mobile-dropdown-menu glass-control" id="mobile-others-menu" role="menu" aria-labelledby="mobile-nav-others">
+              <a href="/learn" class="nav-dropdown-item " role="menuitem">
+                <span class="nav-dropdown-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+                <span class="nav-dropdown-title">Learn</span>
+              </a>
+              <a href="/calculators" class="nav-dropdown-item " role="menuitem">
+                <span class="nav-dropdown-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><path d="M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg></span>
+                <span class="nav-dropdown-title">Calculators</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desktop Action Cluster (Right Desktop) -->
+        <div class="nav-auth-area">
+          <button class="theme-toggle-btn desktop-theme-toggle" id="theme-toggle-btn-desktop" aria-label="Toggle light and dark mode" title="Switch appearance" type="button">
+            <span class="theme-icon theme-icon-sun" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+            <span class="theme-icon theme-icon-moon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+          </button>
+          <div id="desktop-auth-container" class="nav-auth-slot">
+            <button type="button" class="nav-auth-btn" id="nav-signin-btn" aria-label="Sign in to your account">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/></svg>
+              <span>Sign In</span>
+            </button>
+          </div>
+          <a href="https://wa.me/9779740269317?text=Hello%20RisePaisa%20team%2C%20I%20would%20like%20to%20get%20in%20touch." target="_blank" rel="noopener" class="btn btn-primary nav-cta">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Contact
+          </a>
+        </div>
+
+        <!-- Mobile Right Controls (Mobile & Tablet) -->
+        <div class="mobile-nav-cluster">
+          <button class="theme-toggle-btn mobile-cluster-btn" id="theme-toggle-btn-mobile" aria-label="Toggle appearance" type="button">
+            <span class="theme-icon theme-icon-sun" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+            <span class="theme-icon theme-icon-moon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+          </button>
+          <button class="mobile-cluster-btn tablet-account-btn" id="tablet-account-btn" aria-label="Sign in to your account" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/></svg>
+          </button>
+          <button class="nav-toggle" id="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu" type="button">
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+            <span class="nav-toggle-bar"></span>
+          </button>
+        </div>
+      </div>
+    </nav>
+      
+    <!-- Mobile Backdrop Overlay -->
+    <div class="mobile-menu-overlay" id="mobile-menu-overlay" aria-hidden="true"></div>
+
+    <!-- Mobile Slide-Out Drawer (Slides in smoothly from right) -->
+    <aside class="mobile-menu" id="mobile-menu" role="dialog" aria-modal="true" aria-label="Mobile Navigation Menu">
+      <!-- Drawer Header -->
+      <div class="mobile-drawer-header">
+        <a href="/" class="drawer-logo" aria-label="risePaisa - Home">
+          <div class="logo-text">rise<span>Paisa</span></div>
+        </a>
+        <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Close navigation menu" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="mobile-drawer-body">
+        <!-- Prominent Quick Search inside Drawer -->
+        <div class="mobile-drawer-search-wrap">
+          <button type="button" class="mobile-drawer-search-btn" id="mobile-drawer-search-btn" aria-label="Search finance topics and calculators">
+            <span class="mobile-drawer-search-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+            <span class="mobile-drawer-search-text">Search topics, tools, lessons…</span>
+            <kbd class="mobile-drawer-search-kbd">⌘K</kbd>
+          </button>
+        </div>
+
+        <!-- Account / Auth Drawer Slot -->
+        <div id="mobile-auth-container" class="mobile-drawer-auth-slot"></div>
+
+        <!-- Navigation Links List -->
+        <nav class="mobile-nav-links" aria-label="Mobile Navigation Links">
+          
+              <a href="/" class="mobile-link ">
+                <span class="mobile-link-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></span>
+                <span class="mobile-link-text">Home</span>
+                <span class="mobile-link-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
+              </a>
+            
+              <a href="/courses" class="mobile-link ">
+                <span class="mobile-link-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+                <span class="mobile-link-text">Courses</span>
+                <span class="mobile-link-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
+              </a>
+            
+              <a href="/learn" class="mobile-link ">
+                <span class="mobile-link-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+                <span class="mobile-link-text">Learn Academy</span>
+                <span class="mobile-link-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
+              </a>
+            
+              <a href="/calculators" class="mobile-link ">
+                <span class="mobile-link-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><path d="M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg></span>
+                <span class="mobile-link-text">Calculators</span>
+                <span class="mobile-link-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
+              </a>
+            
+              <a href="/resources" class="mobile-link ">
+                <span class="mobile-link-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+                <span class="mobile-link-text">Resources</span>
+                <span class="mobile-link-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
+              </a>
+            
+              <a href="/blog" class="mobile-link active">
+                <span class="mobile-link-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1-2-1Z"/><path d="M8 7h8"/><path d="M8 11h8"/><path d="M8 15h5"/></svg></span>
+                <span class="mobile-link-text">Articles & Blog</span>
+                <span class="mobile-link-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
+              </a>
+            
+              <a href="/about" class="mobile-link ">
+                <span class="mobile-link-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+                <span class="mobile-link-text">About Us</span>
+                <span class="mobile-link-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
+              </a>
+            
+              <a href="/contact" class="mobile-link ">
+                <span class="mobile-link-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span>
+                <span class="mobile-link-text">Contact</span>
+                <span class="mobile-link-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
+              </a>
+            
+        </nav>
+
+        <!-- Appearance Theme Control -->
+        <div class="mobile-menu-theme-row">
+          <span class="mobile-menu-theme-label">Appearance</span>
+          <div class="mobile-theme-segmented" role="radiogroup" aria-label="Appearance">
+            <button type="button" class="mobile-theme-seg-btn" id="seg-btn-light" data-theme-val="light" aria-label="Light mode">
+              <span class="theme-seg-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+              <span>Light</span>
+            </button>
+            <button type="button" class="mobile-theme-seg-btn" id="seg-btn-dark" data-theme-val="dark" aria-label="Dark mode">
+              <span class="theme-seg-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+              <span>Dark</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawer Footer with WhatsApp Contact Button -->
+      <div class="mobile-drawer-footer">
+        <a href="https://wa.me/9779740269317?text=Hello%20RisePaisa%20team%2C%20I%20would%20like%20to%20get%20in%20touch." target="_blank" rel="noopener" class="btn btn-whatsapp btn-lg mobile-drawer-wa-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg> Chat on WhatsApp
+        </a>
+      </div>
+    </aside>
+
+    <!-- ── Global Search Modal ──────────────────────────────────────── -->
+    <div class="search-modal-overlay" id="search-modal-overlay" role="dialog" aria-modal="true" aria-label="Search RisePaisa">
+      <div class="search-modal" id="search-modal">
+        <div class="search-modal-bar">
+          <span class="search-modal-bar-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+          <input
+            type="search"
+            id="search-modal-input"
+            class="search-modal-input"
+            placeholder="Search finance topics…"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            aria-label="Search RisePaisa"
+            data-voice-ready="true"
+            aria-autocomplete="list"
+            aria-controls="search-modal-results"
+          >
+          <button class="search-modal-close" id="search-modal-close" type="button" aria-label="Close search">
+            <kbd>Esc</kbd>
+          </button>
+        </div>
+        <div class="search-modal-body" id="search-modal-body">
+          <div id="search-modal-results" role="listbox" aria-label="Search suggestions"></div>
+        </div>
+        <div class="search-modal-footer" aria-hidden="true">
+          <span class="search-modal-hint"><kbd>↵</kbd> to open</span>
+          <span class="search-modal-hint"><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+          <span class="search-modal-hint"><kbd>Esc</kbd> to close</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- App Content -->
+  <main id="app">
+    <div class="rp-blog-page rp-post-page" id="post-page-root" data-article-slug="technical-analysis-nepse-beginners-guide" data-read-minutes="11">
+      <!-- Fixed top reading progress hairline (compositor scaleX) -->
+      <div class="rp-post-progress-track" aria-hidden="true">
+        <div class="rp-post-progress-bar" id="rp-post-progress-bar"></div>
+      </div>
+
+      <!-- 1. Editorial Hero -->
+      <header class="rp-post-hero" id="post-hero">
+        <div class="container rp-post-container">
+          <h1 class="rp-post-title">Technical Analysis for NEPSE Beginners: Candlesticks, Trends &amp; Risk Management</h1>
+          <p class="rp-post-excerpt">A grounded introduction to technical analysis in Nepal. Learn candlestick anatomy, support and resistance, moving averages, RSI, and stop-loss discipline.</p>
+
+          <div class="rp-post-byline">
+            <a href="/aakash-das" class="rp-post-author-inline">
+              <img src="assets/images/aakash-das-founder-risepaisa.jpg" alt="Aakash Das" width="38" height="38" loading="eager" decoding="async">
+              <span class="rp-post-author-text">
+                <strong>Aakash Das</strong>
+                <span>Founder of RisePaisa</span>
+              </span>
+            </a>
+          </div>
+
+          <!-- Full-bleed crisp hero photograph (zero ugly white box padding!) -->
+          
+            <figure class="rp-post-hero-media" id="post-featured">
+              <img
+                src="assets/images/blog-technical-analysis.webp"
+                alt="Technical analyst examining multi-screen candlestick chart patterns, trendlines, and trading volume"
+                width="1280"
+                height="720"
+                fetchpriority="high"
+                decoding="async"
+                onerror="this.onerror=null;this.src='assets/images/risepaisa.jpg';"
+              >
+              
+                <div class="rp-post-hero-badge" role="note" aria-label="Verified guide">
+                  <span class="rp-blog-badge-track" aria-hidden="true">
+                    <span>Verified</span><span class="rp-blog-badge-dot">•</span>
+                    <span>Verified</span><span class="rp-blog-badge-dot">•</span>
+                    <span>Verified</span><span class="rp-blog-badge-dot">•</span>
+                  </span>
+                  <span class="rp-blog-badge-static">Verified</span>
+                </div>
+              
+            </figure>
+          
+        </div>
+      </header>
+
+      <!-- 2. Two-Column Editorial Reading Shell -->
+      <section class="rp-post-layout-section">
+        <div class="container rp-post-container">
+          <div class="rp-post-grid">
+
+            <!-- Left Sticky Liquid Glass Sidebar (Desktop >= 1080px) -->
+            <aside class="rp-post-sidebar" aria-label="Article navigation">
+              <div class="rp-post-rail-card">
+                
+                  <div class="rp-post-toc-wrap">
+                    <span class="rp-post-toc-heading">On this page</span>
+                    <nav class="rp-post-toc" id="post-toc-desktop" aria-label="Table of contents">
+                      <span class="rp-post-toc-lens" id="post-toc-lens" aria-hidden="true"></span>
+                      
+                        <a href="#section-1" class="rp-post-toc-link active" data-toc-id="section-1">
+                          1. Anatomy of a Japanese Candlestick
+                        </a>
+                      
+                        <a href="#section-2" class="rp-post-toc-link " data-toc-id="section-2">
+                          2. Support and Resistance: The Battlegrounds of Price
+                        </a>
+                      
+                        <a href="#section-3" class="rp-post-toc-link " data-toc-id="section-3">
+                          3. Market Trends: Never Fight the Direction of NEPSE
+                        </a>
+                      
+                        <a href="#section-4" class="rp-post-toc-link " data-toc-id="section-4">
+                          4. Three Essential Technical Indicators for NEPSE
+                        </a>
+                      
+                        <a href="#section-5" class="rp-post-toc-link " data-toc-id="section-5">
+                          5. Risk Management: The Non-Negotiable Rule of Survival
+                        </a>
+                      
+                    </nav>
+                  </div>
+                
+
+                <div class="rp-post-rail-footer">
+                  <a href="/blog" class="rp-post-rail-link">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                    <span>All articles</span>
+                  </a>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Main Reading Column -->
+            <div class="rp-post-main">
+              <article class="rp-post-sheet blog-post-body" id="post-body">
+                
+      <p>While fundamental analysis evaluates <em>what</em> company to buy based on financial statements and earnings quality, <strong>Technical Analysis (प्राविधिक विश्लेषण)</strong> focuses on <em>when</em> to buy and sell by studying supply, demand, and investor psychology reflected in price charts.</p>
+      <p>On the Nepal Stock Exchange (NEPSE), price action reflects the collective emotions of over six million account holders. Understanding technical foundations helps you identify high-probability setups, time entry points effectively, and most importantly, protect your capital using disciplined risk controls.</p>
+
+      <h2 id="section-1">1. Anatomy of a Japanese Candlestick</h2>
+      <p>Every price bar on a NEPSE chart represents market action over a specific timeframe (e.g., Daily, Weekly, or 1-Hour). A standard Japanese candlestick displays four critical data points:</p>
+      <ul>
+        <li><strong>Open:</strong> The price at which the stock executed its first trade during the period.</li>
+        <li><strong>High:</strong> The absolute highest price reached during the period.</li>
+        <li><strong>Low:</strong> The absolute lowest price reached during the period.</li>
+        <li><strong>Close:</strong> The final traded price when the session ended.</li>
+      </ul>
+      <p>If the Close is higher than the Open, the candle is <strong>Bullish (Green/White)</strong>, indicating buyer dominance. If the Close is lower than the Open, the candle is <strong>Bearish (Red/Black)</strong>, signaling seller control. The thin lines above and below the body are called <strong>Wicks (Shadows)</strong>, showing price rejection levels.</p>
+
+      <h2 id="section-2">2. Support and Resistance: The Battlegrounds of Price</h2>
+      <p>Support and resistance represent psychological price zones where institutional and retail orders congregate:</p>
+      <ul>
+        <li><strong>Support Level (टेवा बिन्दु):</strong> A horizontal price floor where buying interest is strong enough to overcome selling pressure. When a stock price approaches support, buyers enter and price tends to bounce upward.</li>
+        <li><strong>Resistance Level (अवरोध बिन्दु):</strong> A price ceiling where selling pressure overcomes buying appetite. When price hits resistance, profit-taking and fresh short orders emerge, pushing prices lower.</li>
+      </ul>
+      <blockquote><p>Rule of Polarity: Once a strong resistance level is broken decisively with heavy volume, that level flips and becomes future support. Conversely, broken support turns into future resistance.</p></blockquote>
+
+      <h2 id="section-3">3. Market Trends: Never Fight the Direction of NEPSE</h2>
+      <p>Prices do not move in straight lines; they move in waves of impulse and correction. Identifying market structure is essential:</p>
+      <ul>
+        <li><strong>Uptrend (बुलिश ट्रेन्ड):</strong> The stock consistently forms <strong>Higher Highs (HH)</strong> and <strong>Higher Lows (HL)</strong>. In an uptrend, pullbacks toward support or moving averages are buying opportunities.</li>
+        <li><strong>Downtrend (बेयरिश ट्रेन्ड):</strong> The stock forms <strong>Lower Highs (LH)</strong> and <strong>Lower Lows (LL)</strong>. Cash or defensive positions are safest; attempting to "catch falling knives" leads to severe drawdown.</li>
+        <li><strong>Consolidation / Sideways:</strong> The stock bounces back and forth within a horizontal channel between support and resistance without clear directional trend.</li>
+      </ul>
+
+      <h2 id="section-4">4. Three Essential Technical Indicators for NEPSE</h2>
+      
+      <h3>1. Moving Averages (SMA / EMA)</h3>
+      <p>Moving averages smooth out daily price noise to reveal underlying trend direction:</p>
+      <ul>
+        <li><strong>20-Day EMA:</strong> Tracks short-term momentum; ideal for swing traders.</li>
+        <li><strong>50-Day SMA:</strong> Standard intermediate trend benchmark.</li>
+        <li><strong>200-Day SMA:</strong> The ultimate long-term institutional trend line. When the NEPSE Index trades above its 200-day moving average, the broader market is in a structural bull cycle.</li>
+      </ul>
+
+      <h3>2. Relative Strength Index (RSI - 14 Period)</h3>
+      <p>RSI is a momentum oscillator measuring the speed and magnitude of recent price changes on a scale of 0 to 100:</p>
+      <ul>
+        <li><strong>RSI Below 30:</strong> Considered <em>Oversold</em>. Selling may be exhausted; watch for bullish reversal patterns.</li>
+        <li><strong>RSI Above 70:</strong> Considered <em>Overbought</em>. The stock has experienced intense rapid buying; expect consolidation or profit-taking.</li>
+        <li><strong>Bullish / Bearish Divergence:</strong> If the stock makes a new lower low but RSI forms a higher low, momentum is shifting upward, which often signals a major trend reversal.</li>
+      </ul>
+
+      <h3>3. Volume Confirmation</h3>
+      <p>Volume represents the fuel of price movement. A price breakout above resistance with low volume is often a <strong>False Breakout (Trap)</strong>. A valid, sustainable breakout must be accompanied by volume significantly higher than the 20-day average, confirming institutional participation.</p>
+
+      <h2 id="section-5">5. Risk Management: The Non-Negotiable Rule of Survival</h2>
+      <p>The difference between successful traders and gamblers on NEPSE is not the indicator they use; it is their strict adherence to <strong>Risk Management</strong>:</p>
+      <ul>
+        <li><strong>Always Define Your Stop-Loss Before Entering:</strong> A stop-loss is an automatic exit price that limits your loss if the trade invalidates your thesis. Never enter a position without knowing where you will cut your loss.</li>
+        <li><strong>Minimum 1:2 Risk-to-Reward Ratio:</strong> Never risk NPR 1,000 to make NPR 500. If your stop-loss risks NPR 20 per share, your target profit must be at least NPR 40 to NPR 60 per share. With a 1:2 ratio, you can be wrong 50% of the time and still remain consistently profitable!</li>
+        <li><strong>Position Sizing (The 1-2% Rule):</strong> Never risk more than 1% to 2% of your total trading portfolio on any single trade. If your account size is NPR 500,000, your maximum allowable loss on any single trade should never exceed NPR 5,000 to NPR 10,000.</li>
+      </ul>
+    
+              </article>
+
+              <!-- Interactive Calculator Callout (Real WebGL2 frosted GlassCard) -->
+              
+                <div class="rp-post-callout-card" id="post-calc-callout">
+                  <div class="rp-post-callout-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><path d="M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg></div>
+                  <div class="rp-post-callout-copy">
+                    <span class="rp-post-callout-label">Try the calculator</span>
+                    <h3>NEPSE Share &amp; Profit Calculator</h3>
+                    <p>Calculate risk-to-reward ratios and net trading profit targets before placing trades</p>
+                  </div>
+                  <a href="/calculators/nepse-share" class="rp-blog-glass-btn rp-blog-glass-btn--primary rp-post-callout-cta">
+                    <span>Open tool</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                  </a>
+                </div>
+              
+
+              <!-- Expandable Sources & Regulatory References (GlassAccordion, open by default for E-E-A-T) -->
+              
+                <section class="rp-post-sources-card" aria-label="Sources and references">
+                  <button
+                    type="button"
+                    class="rp-post-acc-trigger"
+                    id="post-sources-trigger"
+                    aria-expanded="true"
+                    aria-controls="post-sources-panel"
+                  >
+                    <span class="rp-blog-accordion-title">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                      <span>Sources &amp; primary regulatory references (2)</span>
+                    </span>
+                    <span class="rp-blog-accordion-caret" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></span>
+                  </button>
+                  <div class="rp-post-acc-panel" id="post-sources-panel">
+                    <ul class="rp-post-sources-list">
+                      
+                          <li>
+                            <div>
+                              <strong>Technical Trading Guidelines &amp; Market Behavior</strong>
+                              <span class="rp-post-source-inst">Nepal Stock Exchange (NEPSE)</span>
+                            </div>
+                            <a href="https://nepalstock.com.np" target="_blank" rel="noopener nofollow" class="rp-post-source-link">
+                              <span>nepalstock.com.np</span>
+                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                            </a>
+                          </li>
+                        
+                          <li>
+                            <div>
+                              <strong>Investor Education and Risk Awareness Directives</strong>
+                              <span class="rp-post-source-inst">Securities Board of Nepal (SEBON)</span>
+                            </div>
+                            <a href="https://sebon.gov.np" target="_blank" rel="noopener nofollow" class="rp-post-source-link">
+                              <span>sebon.gov.np</span>
+                              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                            </a>
+                          </li>
+                        
+                    </ul>
+                  </div>
+                </section>
+              
+
+              <!-- Previous / Next Article Navigation -->
+              
+                <nav class="rp-post-prevnext" aria-label="Adjacent articles">
+                  
+                    <a href="/blog/digital-banking-security-nepal-connectips" class="rp-post-nav-card rp-post-nav-card--prev">
+                      <span class="rp-post-nav-dir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg> Newer article</span>
+                      <strong>Digital Banking Security in Nepal: ConnectIPS, QR Safety &amp; Fraud Prevention</strong>
+                    </a>
+                  
+                  
+                    <a href="/blog/sip-investing-guide-nepal" class="rp-post-nav-card rp-post-nav-card--next">
+                      <span class="rp-post-nav-dir">Older article <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+                      <strong>SIP Investing in Nepal: Complete Guide to Mutual Funds &amp; Compounding</strong>
+                    </a>
+                  
+                </nav>
+              
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Related Articles -->
+      
+        <section class="rp-post-related" id="related-articles" aria-label="Related articles">
+          <div class="container rp-post-container">
+            <div class="rp-post-related-head">
+              <div>
+                <span class="rp-blog-eyebrow">Continue reading</span>
+                <h2>Related Articles</h2>
+              </div>
+              <a href="/blog" class="rp-blog-inline-link">
+                Browse all guides <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
+            <div class="rp-blog-grid is-grid">
+              
+    <article class="card article-card rp-blog-card" id="article-card-9">
+      <div class="rp-blog-card-media-wrap">
+        <a href="/blog/bonus-share-vs-cash-dividend-nepal" class="rp-blog-card-media" tabindex="-1" aria-hidden="true">
+          <img src="assets/images/blog-dividends.webp" alt="Shareholder reviewing official corporate dividend distribution notice and share certificate" class="article-card-thumb" width="960" height="640" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/risepaisa.jpg';">
+        </a>
+      </div>
+      <div class="rp-blog-card-body">
+        <h3 class="rp-blog-card-title">
+          <a href="/blog/bonus-share-vs-cash-dividend-nepal">Bonus Share vs Cash Dividend in Nepal: Tax, Price Adjustment &amp; Wealth Impact</a>
+        </h3>
+        <p class="rp-blog-card-excerpt">Understand how bonus shares and cash dividends work in Nepal, how NEPSE adjusts market prices on book closure date, and how taxation impacts your net returns.</p>
+      </div>
+    </article>
+  
+    <article class="card article-card rp-blog-card" id="article-card-8">
+      <div class="rp-blog-card-media-wrap">
+        <a href="/blog/pe-ratio-eps-book-value-explained-nepse" class="rp-blog-card-media" tabindex="-1" aria-hidden="true">
+          <img src="assets/images/blog-fundamental-analysis.webp" alt="Financial analyst examining corporate annual reports, balance sheets, and P/E valuation ratios" class="article-card-thumb" width="960" height="640" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/risepaisa.jpg';">
+        </a>
+      </div>
+      <div class="rp-blog-card-body">
+        <h3 class="rp-blog-card-title">
+          <a href="/blog/pe-ratio-eps-book-value-explained-nepse">EPS, P/E Ratio, and Book Value Explained: How to Analyze NEPSE Stocks</a>
+        </h3>
+        <p class="rp-blog-card-excerpt">Learn how to calculate and interpret EPS, P/E ratio, Book Value, and ROE to identify undervalued stocks and avoid overpaying on the Nepal Stock Exchange.</p>
+      </div>
+    </article>
+  
+    <article class="card article-card rp-blog-card" id="article-card-7">
+      <div class="rp-blog-card-media-wrap">
+        <a href="/blog/how-to-buy-and-sell-shares-in-nepal-tms" class="rp-blog-card-media" tabindex="-1" aria-hidden="true">
+          <img src="assets/images/blog-tms-trading.webp" alt="Dual-screen stock trading desk showing NEPSE TMS order book, price tickers, and trade management system" class="article-card-thumb" width="960" height="640" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/images/risepaisa.jpg';">
+        </a>
+      </div>
+      <div class="rp-blog-card-body">
+        <h3 class="rp-blog-card-title">
+          <a href="/blog/how-to-buy-and-sell-shares-in-nepal-tms">How to Buy and Sell Shares in Nepal: Complete NEPSE &amp; TMS Trading Guide</a>
+        </h3>
+        <p class="rp-blog-card-excerpt">Master the Trade Management System (TMS), understand broker accounts, collateral loading, order types, and the T+2 settlement cycle in Nepal.</p>
+      </div>
+    </article>
+  
+            </div>
+          </div>
+        </section>
+      
+
+      <!-- 4. Mobile Floating Liquid Glass Reading Dock (<= 1079px) -->
+      <div class="rp-post-mobile-dock" id="post-mobile-dock" role="toolbar" aria-label="Mobile reading actions">
+        <button type="button" class="rp-post-dock-btn" id="post-toc-drawer-open" aria-haspopup="dialog" aria-expanded="false" aria-controls="post-toc-dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg>
+          <span>Contents</span>
+          <span class="rp-post-dock-pct" id="post-dock-pct">0%</span>
+        </button>
+        <span class="rp-post-toolsep" aria-hidden="true"></span>
+        <button type="button" class="rp-post-dock-btn" id="post-dock-copy-btn" aria-label="Copy link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span>Copy</span>
+        </button>
+      </div>
+
+      <!-- Mobile Table of Contents GlassDialog Sheet -->
+      <div class="rp-post-dialog-backdrop" id="post-toc-backdrop" hidden></div>
+      <div class="rp-post-dialog" id="post-toc-dialog" role="dialog" aria-modal="true" aria-labelledby="post-toc-dialog-title" hidden>
+        <div class="rp-post-dialog-head">
+          <div>
+            <h3 id="post-toc-dialog-title">On this page</h3>
+            <span class="rp-post-dialog-sub" id="post-dialog-time">11 min read</span>
+          </div>
+          <button type="button" class="rp-post-dialog-close" id="post-toc-drawer-close" aria-label="Close table of contents">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <nav class="rp-post-dialog-list" aria-label="Article sections">
+          
+            <a href="#section-1" class="rp-post-dialog-link active" data-toc-id="section-1">
+              <span class="rp-post-dialog-idx">1</span>
+              <span>1. Anatomy of a Japanese Candlestick</span>
+            </a>
+          
+            <a href="#section-2" class="rp-post-dialog-link " data-toc-id="section-2">
+              <span class="rp-post-dialog-idx">2</span>
+              <span>2. Support and Resistance: The Battlegrounds of Price</span>
+            </a>
+          
+            <a href="#section-3" class="rp-post-dialog-link " data-toc-id="section-3">
+              <span class="rp-post-dialog-idx">3</span>
+              <span>3. Market Trends: Never Fight the Direction of NEPSE</span>
+            </a>
+          
+            <a href="#section-4" class="rp-post-dialog-link " data-toc-id="section-4">
+              <span class="rp-post-dialog-idx">4</span>
+              <span>4. Three Essential Technical Indicators for NEPSE</span>
+            </a>
+          
+            <a href="#section-5" class="rp-post-dialog-link " data-toc-id="section-5">
+              <span class="rp-post-dialog-idx">5</span>
+              <span>5. Risk Management: The Non-Negotiable Rule of Survival</span>
+            </a>
+          
+        </nav>
+      </div>
+    </div>
+  </main>
+  <div id="footer-container">
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="/" class="nav-logo">
+              <div class="logo-text">rise<span>Paisa</span></div>
+            </a>
+            <p>Nepal's most practical financial education platform. Practical NEPSE, taxation, and personal finance strategies built for real income growth in Nepal.</p>
+            <p class="footer-founder" style="font-size:var(--text-xs);color:var(--color-text-muted);margin:var(--space-2) 0 var(--space-4)">
+              Founded by <a href="/aakash-das" style="color:var(--color-text-secondary);text-decoration:underline;text-underline-offset:2px">Aakash Das</a>
+            </p>
+            <div class="footer-social">
+              <a href="https://www.youtube.com/@risePaisa" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+              <a href="https://www.tiktok.com/@risepaisa" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+              <a href="https://www.instagram.com/risepaisa/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678a6.162 6.162 0 100 12.324 6.162 6.162 0 100-12.324zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405a1.441 1.441 0 11-2.882 0 1.441 1.441 0 012.882 0z"/></svg></a>
+              <a href="https://www.facebook.com/risepaisa/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+            </div>
+          </div>
+          
+          <div class="footer-section" data-collapsible="true">
+            <button type="button" class="footer-section-toggle" aria-expanded="false" aria-controls="footer-links-quick">
+              <h4>Quick Links</h4>
+              <span class="footer-toggle-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </button>
+            <div class="footer-links-content" id="footer-links-quick">
+              <div class="footer-links-inner">
+                <a href="/">Home</a>
+                <a href="/learn">Learn Academy</a>
+                <a href="/courses">Courses</a>
+                <a href="/calculators">Calculators</a>
+                <a href="/resources">Resources</a>
+                <a href="/blog">Articles</a>
+                <a href="/about">About Us</a>
+                <a href="/aakash-das">Aakash Das (Founder)</a>
+                <a href="/contact">Contact</a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="footer-section" data-collapsible="true">
+            <button type="button" class="footer-section-toggle" aria-expanded="false" aria-controls="footer-links-topics">
+              <h4>Calculators & Guides</h4>
+              <span class="footer-toggle-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </button>
+            <div class="footer-links-content" id="footer-links-topics">
+              <div class="footer-links-inner">
+                <a href="/calculators/sip">SIP Calculator</a>
+                <a href="/calculators/emi">Loan EMI Calculator</a>
+                <a href="/calculators/nepal-income-tax">Income Tax Calculator</a>
+                <a href="/calculators/nepse-share">NEPSE Share Calculator</a>
+                <a href="/calculators/fixed-deposit">FD &amp; RD Calculator</a>
+                <a href="/calculators/retirement">Retirement Planner</a>
+                <a href="/learn/glossary">Finance Glossary</a>
+              </div>
+            </div>
+          </div>
+          
+          <div class="footer-section" data-collapsible="true">
+            <button type="button" class="footer-section-toggle" aria-expanded="false" aria-controls="footer-links-legal">
+              <h4>Trust & Legal</h4>
+              <span class="footer-toggle-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </span>
+            </button>
+            <div class="footer-links-content" id="footer-links-legal">
+              <div class="footer-links-inner">
+                <a href="/editorial-policy">Editorial Policy</a>
+                <a href="/disclaimer">Disclaimer</a>
+                <a href="/privacy">Privacy Policy</a>
+                <a href="/terms">Terms & Conditions</a>
+                <a href="/refund-policy">Refund Policy</a>
+                <a href="/faq">FAQ</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="footer-bottom">
+          <p>&copy; 2026 risePaisa. All rights reserved.</p>
+          <span class="nepali-tag">🇳🇵 नेपालमै आधारित वित्तीय ज्ञान</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <div id="whatsapp-container">
+    <aside class="advisor-capsule-float" id="whatsapp-float" aria-label="Advisor support">
+      <a href="https://wa.me/9779740269317?text=Hello%20RisePaisa%2C%20I%20have%20a%20question%20about%20the%20Share%20Market%20Full%20Course%20(NEPSE)%20before%20enrolling." 
+         target="_blank" rel="noopener" class="advisor-capsule-link" aria-label="Ask Financial Advisor on WhatsApp">
+        <span class="advisor-capsule-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span>
+        <span class="advisor-capsule-label">Message Me</span>
+      </a>
+    </aside>
+  </div>
+
+  <!-- App Script -->
+  <script type="module" src="js/core/app.js?v=3"></script>
+</body>
+</html>

@@ -1,0 +1,1866 @@
+/* ============================================================================
+   risePaisa — Guides & Lessons: Authentic Liquid Glass v4.0 Design System
+   Scoped cleanly to body.is-learn-reading-v4 so unrelated routes stay untouched.
+   Optical language & motion inspired by bilalgursen/liquid-glass v4.0 (MIT)
+   ============================================================================ */
+
+:root {
+  --lr-accent: #0071e3;
+  --lr-accent-hover: #0066cc;
+  --lr-accent-soft: rgba(0, 113, 227, 0.11);
+  --lr-emerald: #10b981;
+  --lr-emerald-deep: #059669;
+  --lr-amber: #f59e0b;
+  --lr-crimson: #e11d48;
+  --lr-ink: #0f172a;
+  --lr-ink-2: #334155;
+  --lr-ink-muted: #64748b;
+  --lr-bg: #ffffff;
+  --lr-surface: #ffffff;
+  --lr-surface-strong: #ffffff;
+  --lr-surface-subtle: #ffffff;
+  --lr-border: rgba(15, 23, 42, 0.08);
+  --lr-rim: rgba(255, 255, 255, 0);
+  --lr-rim-bottom: rgba(148, 163, 184, 0);
+  --lr-shadow: none;
+  --lr-shadow-hover: 0 4px 16px -4px rgba(15, 23, 42, 0.08);
+  --lr-shadow-floating: 0 12px 28px -10px rgba(15, 23, 42, 0.14);
+  --lr-track: rgba(15, 23, 42, 0.06);
+  --lr-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --lr-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --lr-text-scale: 1;
+  --lr-reading-max: 800px;
+}
+
+[data-theme="dark"] {
+  --lr-accent: #409cff;
+  --lr-accent-hover: #60aeff;
+  --lr-accent-soft: rgba(64, 156, 255, 0.16);
+  --lr-emerald: #34d399;
+  --lr-emerald-deep: #10b981;
+  --lr-ink: #f8fafc;
+  --lr-ink-2: #cbd5e1;
+  --lr-ink-muted: #94a3b8;
+  --lr-bg: #0b0c10;
+  --lr-surface: rgba(20, 26, 38, 0.66);
+  --lr-surface-strong: rgba(28, 35, 50, 0.86);
+  --lr-surface-subtle: rgba(24, 24, 26, 0.72);
+  --lr-border: rgba(255, 255, 255, 0.10);
+  --lr-rim: rgba(255, 255, 255, 0.24);
+  --lr-rim-bottom: rgba(0, 0, 0, 0.42);
+  --lr-shadow: 0 16px 40px -14px rgba(0, 0, 0, 0.56), 0 2px 8px rgba(0, 0, 0, 0.32);
+  --lr-shadow-hover: 0 22px 50px -14px rgba(0, 0, 0, 0.68), 0 6px 20px rgba(64, 156, 255, 0.16);
+  --lr-shadow-floating: 0 22px 54px -10px rgba(0, 0, 0, 0.68), 0 2px 12px rgba(0, 0, 0, 0.4);
+  --lr-track: rgba(255, 255, 255, 0.09);
+}
+
+/* ── Live Surface Mode Override (controlled by Reading Studio GlassTabs) ── */
+body.is-learn-reading-v4[data-lr-surface="clear"] {
+  --lr-surface: rgba(255, 255, 255, 0.44);
+  --lr-surface-strong: rgba(255, 255, 255, 0.68);
+}
+[data-theme="dark"] body.is-learn-reading-v4[data-lr-surface="clear"] {
+  --lr-surface: rgba(18, 18, 20, 0.86);
+  --lr-surface-strong: rgba(24, 32, 48, 0.64);
+}
+
+body.is-learn-reading-v4[data-lr-surface="hybrid"] {
+  --lr-surface: rgba(255, 255, 255, 0.62);
+  --lr-surface-strong: rgba(255, 255, 255, 0.80);
+}
+[data-theme="dark"] body.is-learn-reading-v4[data-lr-surface="hybrid"] {
+  --lr-surface: rgba(20, 27, 42, 0.56);
+  --lr-surface-strong: rgba(28, 36, 54, 0.78);
+}
+
+body.is-learn-reading-v4[data-lr-focus="on"] {
+  --lr-reading-max: 920px;
+}
+
+/* ── Atmospheric Optical Backdrop & Whisper Grid ────────────────────────────── */
+body.is-learn-reading-v4 {
+  background: var(--lr-bg);
+}
+
+body.is-learn-reading-v4 .learn-page-wrapper {
+  position: relative;
+  min-height: 100vh;
+  background: transparent !important;
+  overflow-x: clip;
+  isolation: isolate;
+}
+
+.lr-ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
+  background: #FFFFFF;
+  transition: opacity 280ms ease;
+}
+
+[data-theme="dark"] .lr-ambient-backdrop {
+  background:
+    var(--lr-bg);
+}
+
+.lr-ambient-grid {
+  display: none !important;
+}
+
+[data-theme="dark"] .lr-ambient-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+}
+
+body.lr-ambient-off .lr-ambient-backdrop,
+body.lr-ambient-off .lr-ambient-grid {
+  opacity: 0;
+}
+
+/* ── WebGL2 Glass Host Contract (mirrors bilalgursen/liquid-glass exactly) ── */
+body.is-learn-reading-v4 [data-glass-host] {
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+body.is-learn-reading-v4 [data-glass-host]:not(.guide-sticky-bar):not(.lesson-sticky-subnav):not(.rp-learning-dock):not(.lr-settings-popover):not(.advisor-capsule-float):not(.whatsapp-float) {
+  position: relative;
+}
+body.is-learn-reading-v4 [data-glass-host][data-glass-ready] {
+  background: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body.is-learn-reading-v4 [data-glass-host] > canvas[data-lg-v4-canvas] {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  display: block;
+}
+body.is-learn-reading-v4 [data-glass-host]:focus-visible {
+  outline: 2px solid var(--lr-accent);
+  outline-offset: 2px;
+}
+
+/* ── Top Reading Progress Hairline ─────────────────────────────────────────── */
+body.is-learn-reading-v4 .reading-progress-track,
+body.is-learn-reading-v4 .lesson-reading-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 1090;
+  background: transparent;
+  pointer-events: none;
+}
+
+body.is-learn-reading-v4 .reading-progress-bar {
+  height: 100%;
+  width: 0%;
+  border-radius: 0 999px 999px 0;
+  background: var(--lr-accent);
+  transition: width 120ms linear;
+}
+
+body.is-learn-reading-v4 .lesson-reading-progress-bar {
+  width: 0%;
+  right: auto;
+  border-radius: 0 999px 999px 0;
+  background: var(--lr-accent);
+  transition: width 120ms linear;
+}
+
+/* ── Floating Glass Sticky Reading Sub-Nav (Guides & Lessons) ─────────────── */
+body.is-learn-reading-v4 .guide-sticky-bar,
+body.is-learn-reading-v4 .lesson-sticky-subnav {
+  position: fixed !important;
+  top: 12px !important;
+  left: 50% !important;
+  right: auto !important;
+  width: min(calc(100vw - 24px), 1080px) !important;
+  transform: translate3d(-50%, -140%, 0) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  z-index: 1020 !important;
+  border-radius: 999px !important;
+  padding: 6px 10px 6px 16px !important;
+  height: auto !important;
+  min-height: 50px !important;
+  background: var(--lr-surface-strong);
+  border: 1px solid var(--lr-border);
+  box-shadow:
+    inset 0 1px 0 var(--lr-rim),
+    var(--lr-shadow-floating);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  backdrop-filter: saturate(180%) blur(22px);
+  transition: transform 360ms var(--lr-ease-spring), opacity 240ms ease !important;
+}
+
+body.is-learn-reading-v4 .guide-sticky-bar.visible,
+body.is-learn-reading-v4 .lesson-sticky-subnav.visible {
+  transform: translate3d(-50%, 0, 0) !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+body.is-learn-reading-v4 .guide-sticky-container,
+body.is-learn-reading-v4 .lesson-subnav-container {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  width: 100% !important;
+  max-width: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+body.is-learn-reading-v4 .sticky-left-cluster,
+body.is-learn-reading-v4 .lesson-subnav-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+body.is-learn-reading-v4 .sticky-guide-title,
+body.is-learn-reading-v4 .lesson-subnav-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--lr-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.is-learn-reading-v4 .lesson-subnav-cat-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--lr-accent);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+body.is-learn-reading-v4 .subnav-cat-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+body.is-learn-reading-v4 .subnav-divider {
+  color: var(--lr-ink-muted);
+  opacity: 0.5;
+  flex-shrink: 0;
+}
+
+body.is-learn-reading-v4 .lesson-subnav-center {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+body.is-learn-reading-v4 .sticky-right-cluster,
+body.is-learn-reading-v4 .lesson-subnav-right {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-shrink: 0;
+}
+
+body.is-learn-reading-v4 .sticky-progress-readout,
+body.is-learn-reading-v4 .subnav-mini-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--lr-accent-soft);
+  color: var(--lr-accent);
+  font-size: 0.76rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+body.is-learn-reading-v4 .lr-counter-slot {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+}
+
+/* Unified GlassButtonGroup Toolbar inside sticky nav */
+body.is-learn-reading-v4 .lr-btn-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--lr-track);
+  border: 1px solid var(--lr-border);
+}
+
+body.is-learn-reading-v4 .lr-btn-group .btn-icon-capsule,
+body.is-learn-reading-v4 .lr-btn-group .lesson-action-btn,
+body.is-learn-reading-v4 .lr-btn-group .lr-studio-trigger {
+  width: 32px !important;
+  height: 32px !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  border: none !important;
+  background: transparent !important;
+  color: var(--lr-ink-2) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease, transform 180ms var(--lr-ease-spring);
+}
+
+body.is-learn-reading-v4 .lr-btn-group button:hover {
+  background: rgba(255, 255, 255, 0.72) !important;
+  color: var(--lr-ink) !important;
+}
+
+[data-theme="dark"] body.is-learn-reading-v4 .lr-btn-group button:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: var(--lr-ink) !important;
+}
+
+body.is-learn-reading-v4 .lr-btn-group button.bookmarked,
+body.is-learn-reading-v4 .lr-btn-group button.active {
+  color: var(--lr-accent) !important;
+}
+
+body.is-learn-reading-v4 .lr-btn-group svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* ── GlassTabs Segmented Control (with travelling GlassLens motion) ───────── */
+body.is-learn-reading-v4 .lr-glass-tabs {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--lr-track);
+  border: 1px solid var(--lr-border);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+body.is-learn-reading-v4 .lr-glass-tabs-lens {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 2px 8px rgba(15, 23, 42, 0.10),
+    0 0 0 0.5px rgba(15, 23, 42, 0.06);
+  pointer-events: none;
+  transform-origin: center center;
+  will-change: transform, width;
+  z-index: 0;
+  transition: box-shadow 180ms ease, background 180ms ease;
+}
+
+[data-theme="dark"] body.is-learn-reading-v4 .lr-glass-tabs-lens {
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    0 4px 12px rgba(0, 0, 0, 0.35),
+    0 0 0 0.5px rgba(255, 255, 255, 0.12);
+}
+
+body.is-learn-reading-v4 .lr-glass-tabs-lens[data-moving="1"] {
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(8px) saturate(180%);
+  backdrop-filter: blur(8px) saturate(180%);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 1),
+    inset 0 -1px 1px rgba(0, 113, 227, 0.18),
+    0 6px 18px rgba(15, 23, 42, 0.14),
+    0 0 0 1px rgba(255, 255, 255, 0.85);
+}
+
+[data-theme="dark"] body.is-learn-reading-v4 .lr-glass-tabs-lens[data-moving="1"] {
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
+    0 6px 18px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.24);
+}
+
+body.is-learn-reading-v4 .lr-glass-tabs > button {
+  position: relative;
+  z-index: 1;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 5px 12px !important;
+  font-size: 0.76rem !important;
+  font-weight: 600 !important;
+  color: var(--lr-ink-muted) !important;
+  border-radius: 999px !important;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 180ms ease;
+}
+
+body.is-learn-reading-v4 .lr-glass-tabs > button.active,
+body.is-learn-reading-v4 .lr-glass-tabs > button[aria-checked="true"],
+body.is-learn-reading-v4 .lr-glass-tabs > button[aria-selected="true"] {
+  color: var(--lr-ink) !important;
+}
+
+/* ── GlassBadge (Flowing sheen micro-badge) ───────────────────────────────── */
+body.is-learn-reading-v4 .content-type-badge.badge-guide,
+body.is-learn-reading-v4 .guides-hero-badge,
+body.is-learn-reading-v4 .lr-flowing-badge {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px !important;
+  padding: 5px 12px !important;
+  font-size: 0.74rem !important;
+  font-weight: 650 !important;
+  letter-spacing: 0.02em;
+  color: var(--lr-accent) !important;
+  background: rgba(0, 113, 227, 0.09);
+  border: 1px solid rgba(0, 113, 227, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+[data-theme="dark"] body.is-learn-reading-v4 .content-type-badge.badge-guide,
+[data-theme="dark"] body.is-learn-reading-v4 .guides-hero-badge,
+[data-theme="dark"] body.is-learn-reading-v4 .lr-flowing-badge {
+  color: #7cc0ff !important;
+  background: rgba(64, 156, 255, 0.15);
+  border-color: rgba(64, 156, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+body.is-learn-reading-v4 .lr-flowing-badge::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 22%, rgba(255, 255, 255, 0.55) 50%, transparent 78%);
+  transform: translateX(-110%);
+  animation: lrBadgeSheen 4.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes lrBadgeSheen {
+  0%, 62% { transform: translateX(-110%); }
+  100% { transform: translateX(110%); }
+}
+
+body.is-learn-reading-v4 .content-type-badge.mini {
+  padding: 3px 9px !important;
+  font-size: 0.68rem !important;
+}
+
+body.is-learn-reading-v4 .lr-action-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  height: 40px !important;
+  padding: 0 16px !important;
+  border-radius: 999px !important;
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em;
+  color: var(--lr-ink) !important;
+  background: var(--lr-surface-strong);
+  border: 1px solid var(--lr-border);
+  box-shadow: inset 0 1px 0 var(--lr-rim), 0 6px 18px -8px rgba(15, 23, 42, 0.14);
+  cursor: pointer;
+  transition: transform 220ms var(--lr-ease-spring), color 180ms ease, box-shadow 220ms ease;
+}
+
+body.is-learn-reading-v4 .lr-action-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 var(--lr-rim), 0 10px 24px -8px rgba(15, 23, 42, 0.18);
+}
+
+body.is-learn-reading-v4 .lr-action-btn:active {
+  transform: scale(0.97);
+}
+
+body.is-learn-reading-v4 .lr-action-btn .btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  transition: transform 320ms var(--lr-ease-spring);
+}
+
+body.is-learn-reading-v4 .lr-action-btn.bookmarked {
+  color: var(--lr-accent) !important;
+}
+
+@keyframes lrDropletPop {
+  0% { transform: scale(1); }
+  38% { transform: scale(0.72); }
+  72% { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+
+/* Ensure hero action pills wrap gracefully on mobile (no Share/Studio clipping!) */
+body.is-learn-reading-v4 .lesson-hero-actions-row,
+body.is-learn-reading-v4 .guide-hero-actions-row {
+  flex-wrap: wrap !important;
+  gap: 10px !important;
+}
+body.is-learn-reading-v4 .lesson-hero-actions-row .hero-actions-left,
+body.is-learn-reading-v4 .guide-hero-actions-row .hero-actions-left {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  max-width: 100% !important;
+}
+@media (max-width: 640px) {
+  body.is-learn-reading-v4 .lesson-hero-actions-row .lesson-action-pill,
+  body.is-learn-reading-v4 .guide-hero-actions-row .lesson-action-pill {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    padding: 8px 13px !important;
+    overflow: visible !important;
+    font-size: 13px !important;
+  }
+  body.is-learn-reading-v4 .lesson-hero-actions-row .lesson-action-pill svg,
+  body.is-learn-reading-v4 .guide-hero-actions-row .lesson-action-pill svg {
+    flex-shrink: 0 !important;
+  }
+}
+
+/* Fix mobile bottom dock EN pill contrast (never solid black!) */
+html:not([data-theme="dark"]) body.is-learn-reading-v4 #rp-learning-dock button.active,
+html:not([data-theme="dark"]) body.is-learn-reading-v4 #rp-learning-dock .lang-btn.active,
+html:not([data-theme="dark"]) body.is-learn-reading-v4 #rp-learning-dock .lang-pill-btn.active,
+html:not([data-theme="dark"]) body.is-learn-reading-v4 #rp-learning-dock [aria-checked="true"],
+html:not([data-theme="dark"]) body.is-learn-reading-v4 #rp-learning-dock [aria-pressed="true"] {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14) !important;
+}
+[data-theme="dark"] body.is-learn-reading-v4 #rp-learning-dock button.active,
+[data-theme="dark"] body.is-learn-reading-v4 #rp-learning-dock .lang-btn.active,
+[data-theme="dark"] body.is-learn-reading-v4 #rp-learning-dock .lang-pill-btn.active {
+  background: rgba(255, 255, 255, 0.22) !important;
+  color: #f8fafc !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+}
+
+/* ── Glass Reading Hero (Guides & Lessons) ────────────────────────────────── */
+body.is-learn-reading-v4 .guide-hero-area,
+body.is-learn-reading-v4 .lesson-hero-section {
+  background: #FFFFFF !important;
+  border-bottom: none !important;
+  padding: 48px 0 24px !important;
+}
+
+[data-theme="dark"] body.is-learn-reading-v4 .guide-hero-area,
+[data-theme="dark"] body.is-learn-reading-v4 .lesson-hero-section {
+  background: transparent !important;
+}
+
+body.is-learn-reading-v4 .lr-hero-glass-shell {
+  position: relative;
+  max-width: var(--lr-reading-max);
+  margin: 0 auto;
+  padding: 32px;
+  border-radius: 16px;
+  background: var(--lr-surface-strong);
+  border: 1px solid var(--lr-border);
+  box-shadow: none;
+}
+
+[data-theme="dark"] body.is-learn-reading-v4 .lr-hero-glass-shell {
+  box-shadow:
+    inset 0 1.5px 0 var(--lr-rim),
+    inset 0 -1px 0 var(--lr-rim-bottom),
+    var(--lr-shadow-floating);
+  -webkit-backdrop-filter: saturate(185%) blur(24px);
+  backdrop-filter: saturate(185%) blur(24px);
+}
+
+body.is-learn-reading-v4 .guide-breadcrumb,
+body.is-learn-reading-v4 .learn-breadcrumbs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--lr-track);
+  border: 1px solid var(--lr-border);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--lr-ink-muted);
+  margin-bottom: 18px !important;
+}
+
+body.is-learn-reading-v4 .guide-breadcrumb a,
+body.is-learn-reading-v4 .learn-breadcrumbs a {
+  color: var(--lr-ink-2);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+body.is-learn-reading-v4 .guide-breadcrumb a:hover,
+body.is-learn-reading-v4 .learn-breadcrumbs a:hover {
+  color: var(--lr-accent);
+}
+
+body.is-learn-reading-v4 .guide-hero-badges-row,
+body.is-learn-reading-v4 .lesson-hero-header-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px !important;
+}
+
+body.is-learn-reading-v4 .guide-category-badge,
+body.is-learn-reading-v4 .lesson-category-tag-pill,
+body.is-learn-reading-v4 .lesson-module-tag-pill,
+body.is-learn-reading-v4 .lr-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--lr-ink-2);
+  background: var(--lr-surface);
+  border: 1px solid var(--lr-border);
+  box-shadow: inset 0 1px 0 var(--lr-rim);
+  text-decoration: none;
+}
+
+body.is-learn-reading-v4 .guide-hero-title,
+body.is-learn-reading-v4 .lesson-hero-title {
+  font-size: clamp(2rem, 3.6vw, 2.75rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.14 !important;
+  letter-spacing: -0.03em !important;
+  color: var(--lr-ink) !important;
+  margin: 0 0 16px 0 !important;
+  max-width: 24ch;
+}
+
+body.is-learn-reading-v4 .guide-hero-summary,
+body.is-learn-reading-v4 .lesson-hero-summary {
+  font-size: clamp(1rem, 1.5vw, 1.125rem) !important;
+  line-height: 1.6 !important;
+  color: var(--lr-ink-2) !important;
+  margin: 0 0 24px 0 !important;
+  max-width: 64ch;
+}
+
+body.is-learn-reading-v4 .guide-hero-actions-row,
+body.is-learn-reading-v4 .lesson-hero-actions-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding-top: 16px;
+  border-top: 1px solid var(--lr-border);
+}
+
+body.is-learn-reading-v4 .hero-actions-left {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+
+body.is-learn-reading-v4 .hero-actions-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+body.is-learn-reading-v4 .lesson-action-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  height: 40px !important;
+  padding: 0 16px !important;
+  border-radius: 9999px !important;
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  color: var(--lr-ink) !important;
+  background: var(--lr-surface-strong) !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  box-shadow: none !important;
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+body.is-learn-reading-v4 .lesson-action-pill:hover {
+  border-color: rgba(0, 113, 227, 0.35) !important;
+  color: var(--lr-accent) !important;
+}
+
+body.is-learn-reading-v4 .lesson-action-pill:focus-visible {
+  outline: 2px solid var(--lr-accent);
+  outline-offset: 2px;
+}
+
+body.is-learn-reading-v4 .lesson-action-pill svg {
+  width: 15px;
+  height: 15px;
+}
+
+body.is-learn-reading-v4 .lesson-action-pill.bookmarked {
+  color: var(--lr-accent) !important;
+}
+
+/* ── Reading Studio Popover (GlassPopover + Real WebGL2 Controls) ─────────── */
+.lr-settings-popover {
+  position: fixed;
+  top: 72px;
+  right: max(16px, calc((100vw - 1080px) / 2 + 12px));
+  width: min(320px, calc(100vw - 24px));
+  padding: 18px;
+  border-radius: 24px;
+  background: var(--lr-surface-strong);
+  border: 1px solid var(--lr-border);
+  box-shadow:
+    inset 0 1.5px 0 var(--lr-rim),
+    var(--lr-shadow-floating);
+  -webkit-backdrop-filter: saturate(190%) blur(28px);
+  backdrop-filter: saturate(190%) blur(28px);
+  z-index: 1120;
+  opacity: 0;
+  transform: translateY(-10px) scale(0.96);
+  transform-origin: top right;
+  pointer-events: none;
+  transition: opacity 220ms ease, transform 280ms var(--lr-ease-spring);
+}
+
+.lr-settings-popover.open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* ── Main Reading Column & Clean Chapter Cards ────────────────────────────── */
+body.is-learn-reading-v4 .lesson-reading-layout {
+  background: #FFFFFF !important;
+  padding: 0 0 64px !important;
+}
+
+[data-theme="dark"] body.is-learn-reading-v4 .lesson-reading-layout {
+  background: transparent !important;
+}
+
+body.is-learn-reading-v4 .lesson-reading-grid {
+  display: block !important;
+  max-width: var(--lr-reading-max) !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  transition: max-width 280ms var(--lr-ease-spring);
+}
+
+@media (max-width: 840px) {
+  body.is-learn-reading-v4 .lesson-reading-grid {
+    padding: 0 32px !important;
+  }
+}
+
+@media (max-width: 767px) {
+  body.is-learn-reading-v4 .lesson-reading-grid {
+    padding: 0 16px !important;
+  }
+}
+
+body.is-learn-reading-v4 .lesson-content-col,
+body.is-learn-reading-v4 .guide-reading-main {
+  width: 100% !important;
+  max-width: 100% !important;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+body.is-learn-reading-v4 .guide-chapter-block,
+body.is-learn-reading-v4 .lesson-section-block {
+  background: var(--lr-surface) !important;
+  border: 1px solid var(--lr-border) !important;
+  border-radius: 16px !important;
+  padding: 32px !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  scroll-margin-top: 96px;
+}
+
+[data-theme="dark"] body.is-learn-reading-v4 .guide-chapter-block,
+[data-theme="dark"] body.is-learn-reading-v4 .lesson-section-block {
+  box-shadow:
+    inset 0 1.5px 0 var(--lr-rim),
+    inset 0 -1px 0 var(--lr-rim-bottom),
+    var(--lr-shadow) !important;
+  -webkit-backdrop-filter: saturate(165%) blur(18px);
+  backdrop-filter: saturate(165%) blur(18px);
+}
+
+body.is-learn-reading-v4 .chapter-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--lr-accent);
+  background: var(--lr-accent-soft);
+  margin-bottom: 10px;
+}
+
+body.is-learn-reading-v4 .guide-chapter-title,
+body.is-learn-reading-v4 .lesson-heading-h2 {
+  font-size: clamp(1.32rem, 2.5vw, 1.78rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.24 !important;
+  color: var(--lr-ink) !important;
+  margin: 0 0 14px 0 !important;
+}
+
+body.is-learn-reading-v4 .lesson-heading-h2 .heading-num {
+  color: var(--lr-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+body.is-learn-reading-v4 .guide-prose-body,
+body.is-learn-reading-v4 .lesson-prose,
+body.is-learn-reading-v4 .nepal-context-body,
+body.is-learn-reading-v4 .scenario-body {
+  font-size: calc(1.03rem * var(--lr-text-scale)) !important;
+  line-height: 1.75 !important;
+  color: var(--lr-ink-2) !important;
+}
+
+body.is-learn-reading-v4 .guide-prose-body p:last-child,
+body.is-learn-reading-v4 .lesson-prose p:last-child {
+  margin-bottom: 0;
+}
+
+/* Remove nested double-box visual clutter inside glass chapter cards */
+body.is-learn-reading-v4 .guide-chapter-block:has(> .nepal-context-card),
+body.is-learn-reading-v4 .lesson-section-block:has(> .nepal-context-card),
+body.is-learn-reading-v4 .guide-chapter-block:has(> .where-next-panel),
+body.is-learn-reading-v4 .guide-chapter-block:has(> .guide-editorial-footer-bar) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* ── Distinct Nepal Context Card ──────────────────────────────────────────── */
+body.is-learn-reading-v4 .nepal-context-card {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(16, 185, 129, 0.24) !important;
+  border-left: 4px solid var(--lr-emerald) !important;
+  border-radius: 16px !important;
+  padding: 32px !important;
+  box-shadow: none !important;
+}
+
+[data-theme="dark"] body.is-learn-reading-v4 .nepal-context-card {
+  background:
+    linear-gradient(155deg, rgba(16, 185, 129, 0.10) 0%, var(--lr-surface-strong) 48%, rgba(0, 113, 227, 0.06) 100%) !important;
+  box-shadow: inset 0 1.5px 0 var(--lr-rim), var(--lr-shadow) !important;
+  -webkit-backdrop-filter: saturate(170%) blur(20px);
+  backdrop-filter: saturate(170%) blur(20px);
+}
+
+body.is-learn-reading-v4 .nepal-context-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--lr-emerald-deep);
+  font-size: 0.74rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+[data-theme="dark"] body.is-learn-reading-v4 .nepal-context-badge {
+  color: #6ee7b7;
+}
+
+body.is-learn-reading-v4 .nepal-context-title {
+  color: var(--lr-ink) !important;
+  letter-spacing: -0.025em;
+}
+
+body.is-learn-reading-v4 .reg-chip {
+  background: var(--lr-surface-strong) !important;
+  border: 1px solid var(--lr-border) !important;
+  color: var(--lr-ink-2) !important;
+  border-radius: 999px !important;
+  padding: 4px 11px !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+}
+
+/* ── Sequence Navigation Bar (Top & Bottom of Lessons) ────────────────────── */
+body.is-learn-reading-v4 .lesson-sequence-bar {
+  background: var(--lr-surface) !important;
+  border: 1px solid var(--lr-border) !important;
+  border-radius: 22px !important;
+  padding: 12px !important;
+  box-shadow: inset 0 1px 0 var(--lr-rim), var(--lr-shadow) !important;
+  -webkit-backdrop-filter: saturate(165%) blur(18px);
+  backdrop-filter: saturate(165%) blur(18px);
+  gap: 10px !important;
+}
+
+/* ── Callouts, Step Cards, Tables, Formula, Scenarios, Mistakes ───────────── */
+body.is-learn-reading-v4 .lesson-callout {
+  border-radius: 18px !important;
+  background: var(--lr-accent-soft) !important;
+  border: 1px solid rgba(0, 113, 227, 0.22) !important;
+  box-shadow: inset 0 1px 0 var(--lr-rim);
+  margin-top: 18px !important;
+}
+
+body.is-learn-reading-v4 .lesson-callout.callout-warning {
+  background: rgba(245, 158, 11, 0.11) !important;
+  border-color: rgba(245, 158, 11, 0.28) !important;
+}
+
+body.is-learn-reading-v4 .lesson-step-card,
+body.is-learn-reading-v4 .practical-scenario-card,
+body.is-learn-reading-v4 .lesson-target-audience-card,
+body.is-learn-reading-v4 .lesson-pros-card,
+body.is-learn-reading-v4 .lesson-cons-card,
+body.is-learn-reading-v4 .financial-formula-card,
+body.is-learn-reading-v4 .mistake-comparison-card,
+body.is-learn-reading-v4 .lesson-decision-callout,
+body.is-learn-reading-v4 .guide-calculator-bridge-card,
+body.is-learn-reading-v4 .lesson-resource-card,
+body.is-learn-reading-v4 .guide-editorial-footer-bar {
+  border-radius: 12px !important;
+  background: var(--lr-surface-subtle) !important;
+  border: 1px solid var(--lr-border) !important;
+  box-shadow: none !important;
+}
+
+body.is-learn-reading-v4 .guide-editorial-footer-bar {
+  background: var(--lr-surface) !important;
+  padding: 24px !important;
+}
+
+body.is-learn-reading-v4 .lesson-visual-table-wrapper {
+  border-radius: 12px !important;
+  border: 1px solid var(--lr-border) !important;
+  background: var(--lr-surface-subtle) !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+body.is-learn-reading-v4 .lesson-visual-table thead th {
+  background: #FFFFFF !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.14) !important;
+  color: var(--lr-ink) !important;
+  font-weight: 650 !important;
+}
+
+[data-theme="dark"] body.is-learn-reading-v4 .lesson-visual-table thead th {
+  background: var(--lr-track) !important;
+}
+
+/* Pure #FFFFFF light-mode parity for inner lesson tables, callouts & formula blocks */
+html:not([data-theme="dark"]) body.is-learn-reading-v4 .lesson-visual-table caption,
+html:not([data-theme="dark"]) body.is-learn-reading-v4 .lesson-visual-table tbody th,
+html:not([data-theme="dark"]) body.is-learn-reading-v4 .formula-equation-display,
+html:not([data-theme="dark"]) body.is-learn-reading-v4 .formula-worked-example,
+html:not([data-theme="dark"]) body.is-learn-reading-v4 .decision-option-item.recommended,
+html:not([data-theme="dark"]) body.is-learn-reading-v4 .decision-takeaway-note {
+  background: #FFFFFF !important;
+}
+
+html:not([data-theme="dark"]) body.is-learn-reading-v4 .decision-option-item.recommended {
+  border-color: rgba(16, 185, 129, 0.35) !important;
+  border-left: 4px solid var(--lr-emerald) !important;
+}
+
+html:not([data-theme="dark"]) body.is-learn-reading-v4 .decision-takeaway-note {
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  border-left: 4px solid var(--lr-accent) !important;
+  border-radius: 12px !important;
+}
+
+html:not([data-theme="dark"]) body.is-learn-reading-v4 .formula-equation-display,
+html:not([data-theme="dark"]) body.is-learn-reading-v4 .formula-worked-example {
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  border-radius: 12px !important;
+}
+
+body.is-learn-reading-v4 .lesson-visual-table tbody tr:hover td,
+body.is-learn-reading-v4 .lesson-visual-table tbody tr:hover th {
+  background: var(--lr-accent-soft);
+}
+
+/* ── GlassAccordion (FAQs on Guides & Lessons) ────────────────────────────── */
+body.is-learn-reading-v4 .lesson-faq-accordions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+body.is-learn-reading-v4 .lesson-faq-item {
+  border-radius: 18px !important;
+  background: var(--lr-surface-subtle) !important;
+  border: 1px solid var(--lr-border) !important;
+  box-shadow: inset 0 1px 0 var(--lr-rim);
+  overflow: hidden;
+  transition: border-color 200ms ease, background 200ms ease, box-shadow 220ms ease;
+}
+
+body.is-learn-reading-v4 .lesson-faq-item.open,
+body.is-learn-reading-v4 .lesson-faq-item.active {
+  background: var(--lr-surface-strong) !important;
+  border-color: rgba(0, 113, 227, 0.28) !important;
+  box-shadow: inset 0 1px 0 var(--lr-rim), 0 8px 22px -12px rgba(0, 113, 227, 0.16);
+}
+
+body.is-learn-reading-v4 .lesson-faq-question {
+  color: var(--lr-ink) !important;
+  font-weight: 620 !important;
+  background: transparent !important;
+}
+
+body.is-learn-reading-v4 .lesson-faq-answer p {
+  color: var(--lr-ink-2) !important;
+  font-size: calc(0.95rem * var(--lr-text-scale));
+  line-height: 1.65;
+}
+
+@keyframes lrSlideShimmer {
+  0% { background-position: 180% 0; }
+  100% { background-position: -40% 0; }
+}
+
+/* ── Where To Go Next Panel ───────────────────────────────────────────────── */
+body.is-learn-reading-v4 .where-next-panel {
+  border-radius: 26px !important;
+  padding: clamp(22px, 3.6vw, 34px) !important;
+  background: var(--lr-surface) !important;
+  border: 1px solid var(--lr-border) !important;
+  box-shadow: inset 0 1.5px 0 var(--lr-rim), var(--lr-shadow) !important;
+  -webkit-backdrop-filter: saturate(170%) blur(20px);
+  backdrop-filter: saturate(170%) blur(20px);
+}
+
+body.is-learn-reading-v4 .where-next-card {
+  border-radius: 18px !important;
+  background: var(--lr-surface-subtle) !important;
+  border: 1px solid var(--lr-border) !important;
+  box-shadow: inset 0 1px 0 var(--lr-rim);
+  transition: transform 220ms var(--lr-ease-spring), border-color 180ms ease, box-shadow 220ms ease;
+}
+
+body.is-learn-reading-v4 .where-next-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 113, 227, 0.28) !important;
+  box-shadow: inset 0 1px 0 var(--lr-rim), var(--lr-shadow-hover);
+}
+
+/* ── Floating GlassTabBar / Learning Dock (Mobile & Tablet) ───────────────── */
+body.is-learn-reading-v4 #rp-learning-dock {
+  background: var(--lr-surface-strong) !important;
+  border: 1px solid var(--lr-border) !important;
+  border-radius: 999px !important;
+  box-shadow: inset 0 1.5px 0 var(--lr-rim), var(--lr-shadow-floating) !important;
+  -webkit-backdrop-filter: saturate(190%) blur(26px);
+  backdrop-filter: saturate(190%) blur(26px);
+}
+
+/* ── Solid Flat Primary Buttons ───────────────────────────────────────────── */
+body.is-learn-reading-v4 .btn-primary,
+body.is-learn-reading-v4 .res-download-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  height: 40px !important;
+  padding: 0 16px !important;
+  border-radius: 9999px !important;
+  background: var(--lr-accent) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: none !important;
+  transition: background-color 160ms ease;
+}
+
+body.is-learn-reading-v4 .btn-primary:hover,
+body.is-learn-reading-v4 .res-download-btn:hover {
+  background: var(--lr-accent-hover) !important;
+}
+
+body.is-learn-reading-v4 .btn-primary:focus-visible,
+body.is-learn-reading-v4 .res-download-btn:focus-visible,
+body.is-learn-reading-v4 .lesson-faq-question:focus-visible {
+  outline: 2px solid var(--lr-accent);
+  outline-offset: 2px;
+}
+
+body.is-learn-reading-v4 .guides-search-filter-card {
+  border-radius: 26px !important;
+  background: var(--lr-surface-strong) !important;
+  border: 1px solid var(--lr-border) !important;
+  box-shadow: inset 0 1.5px 0 var(--lr-rim), var(--lr-shadow-floating) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  backdrop-filter: saturate(180%) blur(22px);
+  padding: 18px !important;
+}
+
+body.is-learn-reading-v4 .guide-chip-btn {
+  border-radius: 999px !important;
+  background: var(--lr-surface) !important;
+  border: 1px solid var(--lr-border) !important;
+  color: var(--lr-ink-2) !important;
+  transition: transform 180ms var(--lr-ease-spring), background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+body.is-learn-reading-v4 .guide-chip-btn.active {
+  background: var(--lr-accent) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+  box-shadow: 0 6px 16px -6px rgba(0, 113, 227, 0.55);
+}
+
+body.is-learn-reading-v4 .guides-featured-card,
+body.is-learn-reading-v4 .guides-bridge-card {
+  border-radius: 28px !important;
+  background:
+    linear-gradient(145deg, rgba(0, 113, 227, 0.08) 0%, var(--lr-surface-strong) 52%, rgba(16, 185, 129, 0.08) 100%) !important;
+  border: 1px solid var(--lr-border) !important;
+  box-shadow: inset 0 1.5px 0 var(--lr-rim), var(--lr-shadow-floating) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  backdrop-filter: saturate(180%) blur(24px);
+}
+
+body.is-learn-reading-v4 .knowledge-guide-card,
+body.is-learn-reading-v4 .journey-card {
+  border-radius: 24px !important;
+  background: var(--lr-surface) !important;
+  border: 1px solid var(--lr-border) !important;
+  box-shadow: inset 0 1.5px 0 var(--lr-rim), var(--lr-shadow) !important;
+  -webkit-backdrop-filter: saturate(165%) blur(18px);
+  backdrop-filter: saturate(165%) blur(18px);
+  transition: transform 240ms var(--lr-ease-spring), box-shadow 240ms ease, border-color 200ms ease;
+}
+
+body.is-learn-reading-v4 .knowledge-guide-card:hover,
+body.is-learn-reading-v4 .journey-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 113, 227, 0.28) !important;
+  box-shadow: inset 0 1.5px 0 var(--lr-rim), var(--lr-shadow-hover) !important;
+}
+
+/* Tablet & touch viewport ergonomics (keeps 1440px desktop untouched) */
+@media (max-width: 1023px) {
+  body.is-learn-reading-v4 .financial-formula-card .btn-primary .btn-icon {
+    width: 18px !important;
+    height: 18px !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: currentColor !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+    transform: none !important;
+  }
+  body.is-learn-reading-v4 .financial-formula-card .btn-primary .btn-icon svg {
+    width: 16px !important;
+    height: 16px !important;
+  }
+  body.is-learn-reading-v4 .lesson-hero-actions-row .learn-lang-switch,
+  body.is-learn-reading-v4 .guide-hero-actions-row .learn-lang-switch {
+    width: fit-content !important;
+    height: auto !important;
+    min-height: 44px !important;
+    padding: 3px !important;
+    margin-inline: 0 !important;
+    align-items: center !important;
+  }
+  body.is-learn-reading-v4 .lesson-hero-actions-row .learn-lang-btn,
+  body.is-learn-reading-v4 .guide-hero-actions-row .learn-lang-btn,
+  body.is-learn-reading-v4 .lesson-hero-actions-row .lesson-action-pill,
+  body.is-learn-reading-v4 .guide-hero-actions-row .lesson-action-pill,
+  body.is-learn-reading-v4 .financial-formula-card .btn-primary,
+  body.is-learn-reading-v4 .lesson-resource-card .res-download-btn {
+    min-height: 44px !important;
+    height: auto !important;
+  }
+  body.is-learn-reading-v4 .lesson-hero-actions-row .learn-lang-btn,
+  body.is-learn-reading-v4 .guide-hero-actions-row .learn-lang-btn {
+    min-width: 48px !important;
+    padding: 0 16px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  body.is-learn-reading-v4 #rp-learning-dock {
+    min-height: 48px !important;
+    height: auto !important;
+  }
+  body.is-learn-reading-v4 #rp-learning-dock .rp-dock-btn,
+  body.is-learn-reading-v4 #rp-learning-dock .rp-dock-seg-btn {
+    min-height: 44px !important;
+    height: 44px !important;
+  }
+  body.is-learn-reading-v4 #rp-learning-dock .rp-dock-share,
+  body.is-learn-reading-v4 #rp-learning-dock .rp-dock-seg-btn {
+    min-width: 44px !important;
+  }
+  body.is-learn-reading-v4 #whatsapp-float {
+    bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+    right: max(16px, env(safe-area-inset-right, 16px)) !important;
+  }
+  body.is-learn-reading-v4 #whatsapp-float .advisor-capsule-link {
+    min-width: 44px !important;
+    min-height: 44px !important;
+  }
+  body.is-learn-reading-v4 .footer {
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 16px)) !important;
+  }
+}
+
+/* ── Responsive Refinements ───────────────────────────────────────────────── */
+@media (max-width: 767px) {
+  body.is-learn-reading-v4 .learn-page-wrapper {
+    min-height: 100dvh;
+  }
+
+  /* Remove oversized empty top gap above lesson hero on phones */
+  body.is-learn-reading-v4 .guide-hero-area,
+  body.is-learn-reading-v4 .lesson-hero-section {
+    padding: 16px 0 12px !important;
+  }
+
+  body.is-learn-reading-v4 .guide-sticky-bar,
+  body.is-learn-reading-v4 .lesson-sticky-subnav {
+    top: max(8px, env(safe-area-inset-top, 8px)) !important;
+    width: calc(100vw - 16px) !important;
+    padding: 6px 8px 6px 12px !important;
+  }
+
+  body.is-learn-reading-v4 .lesson-subnav-center,
+  body.is-learn-reading-v4 .sticky-guide-title,
+  body.is-learn-reading-v4 .lesson-subnav-cat-link,
+  body.is-learn-reading-v4 .subnav-divider {
+    display: none !important;
+  }
+
+  body.is-learn-reading-v4 .lesson-subnav-title {
+    max-width: 42vw;
+  }
+
+  body.is-learn-reading-v4 .lr-hero-glass-shell {
+    border-radius: 16px;
+    padding: 16px;
+  }
+
+  body.is-learn-reading-v4 .lr-hero-glass-shell h1,
+  body.is-learn-reading-v4 .lesson-hero-section h1,
+  body.is-learn-reading-v4 .guide-hero-area h1 {
+    font-size: clamp(1.5rem, 6.2vw, 2rem) !important;
+    line-height: 1.18 !important;
+    text-wrap: balance;
+    margin-bottom: 12px !important;
+  }
+
+  /* Ensure readable >= 16px body copy on phones */
+  body.is-learn-reading-v4 :is(
+    .lead-paragraph,
+    .lesson-section-block p,
+    .lesson-section-block li,
+    .guide-chapter-block p,
+    .guide-chapter-block li,
+    .decision-opt-desc,
+    .decision-takeaway-note,
+    .faq-answer,
+    .faq-answer p
+  ) {
+    font-size: 16px !important;
+    line-height: 1.62 !important;
+  }
+
+  /* Tighter, cleaner section cards (16px padding & single 16px gap on phone) */
+  body.is-learn-reading-v4 .lesson-content-col,
+  body.is-learn-reading-v4 .guide-reading-main {
+    gap: 16px !important;
+  }
+  body.is-learn-reading-v4 .guide-chapter-block,
+  body.is-learn-reading-v4 .lesson-section-block {
+    border-radius: 16px !important;
+    padding: 16px !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* Prevent orphaned periods ("11 / ." or "12 / .") in numbered section headings */
+  body.is-learn-reading-v4 .lesson-heading-h2,
+  body.is-learn-reading-v4 .guide-heading-h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: clamp(1.25rem, 5vw, 1.45rem) !important;
+    line-height: 1.25 !important;
+  }
+  body.is-learn-reading-v4 .lesson-heading-h2 .heading-num,
+  body.is-learn-reading-v4 .guide-heading-h2 .heading-num {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Stack decision callout option heading & badge cleanly (no 1-word-per-line squeezing!) */
+  body.is-learn-reading-v4 .decision-option-item {
+    padding: 16px !important;
+  }
+  body.is-learn-reading-v4 .decision-opt-head {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+    margin-bottom: 8px !important;
+  }
+  body.is-learn-reading-v4 .decision-opt-title {
+    width: 100% !important;
+    min-width: 0 !important;
+    font-size: 1rem !important;
+    line-height: 1.35 !important;
+  }
+  body.is-learn-reading-v4 .decision-opt-badge {
+    align-self: flex-start !important;
+    flex-shrink: 0 !important;
+    white-space: normal !important;
+  }
+
+  /* Stack downloadable resource card & full-width Download button (fixes "ownloa" clipping!) */
+  body.is-learn-reading-v4 .lesson-resource-card {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 16px !important;
+    overflow: visible !important;
+  }
+  body.is-learn-reading-v4 .lesson-resource-card .res-card-info {
+    flex: 1 1 180px !important;
+    min-width: 0 !important;
+  }
+  body.is-learn-reading-v4 .lesson-resource-card .res-download-btn {
+    width: 100% !important;
+    min-height: 44px !important;
+    justify-content: center !important;
+    padding: 10px 16px !important;
+    margin-top: 4px !important;
+    flex-shrink: 0 !important;
+    overflow: visible !important;
+    white-space: nowrap !important;
+  }
+
+  /* Stack formula variable rows & full-width CTA on phones */
+  body.is-learn-reading-v4 .financial-formula-card .variable-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+  body.is-learn-reading-v4 .financial-formula-card .var-symbol {
+    width: auto !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    padding: 4px 10px !important;
+    font-size: 0.875rem !important;
+    line-height: 1.35 !important;
+  }
+  body.is-learn-reading-v4 .financial-formula-card .formula-card-footer {
+    display: flex !important;
+    justify-content: stretch !important;
+    width: 100% !important;
+  }
+  body.is-learn-reading-v4 .financial-formula-card .btn-primary {
+    width: 100% !important;
+    padding: 10px 16px !important;
+    white-space: normal !important;
+    text-align: center !important;
+  }
+
+  /* Readable horizontally scrollable tables with unclipped wrapped captions */
+  body.is-learn-reading-v4 .lesson-visual-table-wrapper {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    max-width: 100% !important;
+    border-radius: 12px !important;
+  }
+  body.is-learn-reading-v4 .lesson-visual-table caption {
+    position: sticky;
+    left: 0;
+    text-align: left !important;
+    white-space: normal !important;
+    max-width: calc(100vw - 68px);
+    padding: 12px 10px !important;
+    line-height: 1.35 !important;
+  }
+  body.is-learn-reading-v4 .lesson-visual-table th,
+  body.is-learn-reading-v4 .lesson-visual-table td {
+    padding: 8px 10px !important;
+    font-size: 0.85rem !important;
+    line-height: 1.45 !important;
+  }
+
+  /* 44px+ touch targets on hero action pills & language switch */
+  body.is-learn-reading-v4 .guide-hero-actions-row,
+  body.is-learn-reading-v4 .lesson-hero-actions-row {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+  }
+  body.is-learn-reading-v4 .lesson-hero-actions-row .learn-lang-btn,
+  body.is-learn-reading-v4 .guide-hero-actions-row .learn-lang-btn {
+    padding: 0 12px !important;
+  }
+  body.is-learn-reading-v4 .lesson-hero-actions-row .lesson-action-pill,
+  body.is-learn-reading-v4 .guide-hero-actions-row .lesson-action-pill {
+    padding: 10px 16px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  body.is-learn-reading-v4 .lesson-action-btn {
+    min-width: 44px !important;
+    min-height: 44px !important;
+  }
+  body.is-learn-reading-v4 .faq-question,
+  body.is-learn-reading-v4 .lesson-faq-btn {
+    min-height: 48px !important;
+  }
+
+  /* Compact floating bottom dock that fits cleanly on 320px with 44px tap targets */
+  body.is-learn-reading-v4 #rp-learning-dock {
+    bottom: max(12px, env(safe-area-inset-bottom, 12px)) !important;
+    max-width: calc(100vw - 16px) !important;
+    padding: 4px 6px !important;
+    gap: 2px !important;
+  }
+  body.is-learn-reading-v4 #rp-learning-dock .rp-dock-btn {
+    padding: 0 8px !important;
+    gap: 4px !important;
+  }
+  body.is-learn-reading-v4 #rp-learning-dock .rp-dock-share {
+    width: 44px !important;
+    padding: 0 !important;
+  }
+  body.is-learn-reading-v4 #rp-learning-dock .rp-dock-segmented-switch {
+    padding: 0 !important;
+    gap: 0 !important;
+  }
+  body.is-learn-reading-v4 #rp-learning-dock .rp-dock-seg-btn {
+    padding: 0 8px !important;
+    font-size: 12px !important;
+  }
+
+  .lr-settings-popover {
+    top: auto;
+    bottom: max(84px, calc(76px + env(safe-area-inset-bottom, 12px)));
+    right: 12px;
+    left: 12px;
+    width: auto;
+    transform-origin: bottom center;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  body.is-learn-reading-v4 .guide-hero-area,
+  body.is-learn-reading-v4 .lesson-hero-section {
+    padding: 12px 0 !important;
+  }
+  body.is-learn-reading-v4 .lesson-hero-section > .container,
+  body.is-learn-reading-v4 .lesson-reading-grid {
+    max-width: calc(var(--lr-reading-max) + 64px) !important;
+    padding-left: max(32px, env(safe-area-inset-left, 32px)) !important;
+    padding-right: max(32px, env(safe-area-inset-right, 32px)) !important;
+  }
+  body.is-learn-reading-v4 .lr-hero-glass-shell {
+    padding: 16px !important;
+  }
+  body.is-learn-reading-v4 #rp-learning-dock {
+    bottom: max(8px, env(safe-area-inset-bottom, 8px)) !important;
+  }
+  body.is-learn-reading-v4 #whatsapp-float {
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+/* ── Reduced Motion & Reduced Transparency Safety ─────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  body.is-learn-reading-v4 *,
+  body.is-learn-reading-v4 *::before,
+  body.is-learn-reading-v4 *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 120ms !important;
+  }
+  .lr-flowing-badge::after,
+  .lr-slide-label .lr-shimmer-text {
+    animation: none !important;
+    background: none !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  body.is-learn-reading-v4 .lr-glass-panel,
+  body.is-learn-reading-v4 .lr-hero-glass-shell,
+  body.is-learn-reading-v4 .guide-chapter-block,
+  body.is-learn-reading-v4 .lesson-section-block,
+  body.is-learn-reading-v4 .guide-sticky-bar,
+  body.is-learn-reading-v4 .lesson-sticky-subnav,
+  body.is-learn-reading-v4 .lr-settings-popover {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: var(--color-surface, #ffffff) !important;
+  }
+}
+
+/* ============================================================================
+   ALL LESSONS & GUIDES: Pure #FFFFFF Liquid Glass v4.0 Overrides
+   - Removes the buggy peeking upper strip (.lesson-sticky-subnav / .guide-sticky-bar)
+   - Enforces 100% pure #FFFFFF white background in light mode
+   - Enforces deep obsidian (#000000) + sapphire/emerald/indigo glow in dark mode
+   - Ensures crisp visibility, mobile polish, and WebGL2 squircle glass hosts
+   ============================================================================ */
+
+/* 1. REMOVE BUGGY UPPER STICKY STRIP BAR COMPLETELY */
+body.is-learn-reading-v4 .guide-sticky-bar,
+body.is-learn-reading-v4 .lesson-sticky-subnav,
+body.is-learn-reading-v4 #guide-sticky-bar,
+body.is-learn-reading-v4 #lesson-sticky-subnav {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  transform: translate3d(-50%, -220%, 0) !important;
+}
+
+/* 2. 100% Pure #FFFFFF Background in Light Mode */
+html:not([data-theme="dark"]) body.is-learn-reading-v4,
+html:not([data-theme="dark"]) body.is-learn-reading-v4 #app,
+html:not([data-theme="dark"]) body.is-learn-reading-v4 .learn-page-wrapper,
+html:not([data-theme="dark"]) body.is-learn-reading-v4 .lr-ambient-backdrop,
+html:not([data-theme="dark"]) body.is-learn-reading-v4 .lesson-hero-section,
+html:not([data-theme="dark"]) body.is-learn-reading-v4 .lesson-reading-layout,
+html:not([data-theme="dark"]) body.is-learn-reading-v4 #footer-container,
+html:not([data-theme="dark"]) body.is-learn-reading-v4 .footer {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+}
+
+/* 3. Adaptive Deep Obsidian + Optical Glow in Dark Mode */
+html[data-theme="dark"] body.is-learn-reading-v4,
+html[data-theme="dark"] body.is-learn-reading-v4 #footer-container,
+html[data-theme="dark"] body.is-learn-reading-v4 .footer {
+  background-color: #0b0c10 !important;
+  background-image: none !important;
+}
+
+html[data-theme="dark"] body.is-learn-reading-v4 #app,
+html[data-theme="dark"] body.is-learn-reading-v4 .learn-page-wrapper,
+html[data-theme="dark"] body.is-learn-reading-v4 .lesson-hero-section,
+html[data-theme="dark"] body.is-learn-reading-v4 .lesson-reading-layout {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  position: relative;
+  z-index: 1;
+}
+
+html[data-theme="dark"] body.is-learn-reading-v4 .lr-ambient-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  background: #0b0c10 !important;
+  transform: translateZ(0) !important;
+}
+
+/* 4. Floating Navbar Glass (Pure White / Obsidian) */
+html:not([data-theme="dark"]) body.is-learn-reading-v4 :is(.navbar, .navbar.scrolled) {
+  background: rgba(255, 255, 255, 0.88) !important;
+  background-image: none !important;
+  backdrop-filter: blur(24px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07) !important;
+}
+
+html[data-theme="dark"] body.is-learn-reading-v4 :is(.navbar, .navbar.scrolled) {
+  background: rgba(11, 12, 16, 0.84) !important;
+  background-image: none !important;
+  backdrop-filter: blur(28px) saturate(175%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(175%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
+}
+
+body.is-learn-reading-v4 :is(#theme-toggle-btn-desktop, #theme-toggle-btn-mobile) {
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+body.is-learn-reading-v4 :is(#theme-toggle-btn-desktop, #theme-toggle-btn-mobile) .theme-icon {
+  z-index: 2;
+}
+
+body.is-learn-reading-v4 :is(#theme-toggle-btn-desktop, #theme-toggle-btn-mobile) svg {
+  width: 17px !important;
+  height: 17px !important;
+}
+
+body.is-learn-reading-v4 :is(#nav-signin-btn, #tablet-account-btn) :is(svg, span) {
+  position: relative;
+  z-index: 2;
+}
+
+body.is-learn-reading-v4 :is(#navbar .nav-cta, .formula-card-footer .btn-primary, .res-download-btn) {
+  color: #ffffff !important;
+}
+
+/* 5. Clean WebGL2 Squircle Host Rules */
+body.is-learn-reading-v4 [data-glass-host][data-glass-ready] {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body.is-learn-reading-v4 .advisor-capsule-float[data-glass-host] {
+  position: fixed !important;
+}
+
+body.is-learn-reading-v4 .advisor-capsule-float[data-glass-ready] .advisor-capsule-link {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: var(--lr-ink) !important;
+}
+
+body.is-learn-reading-v4 :is(
+  #navbar .nav-link,
+  #navbar .mobile-quick-actions,
+  #theme-toggle-btn-desktop,
+  #nav-signin-btn,
+  #navbar .nav-cta,
+  #theme-toggle-btn-mobile,
+  #tablet-account-btn,
+  #nav-toggle,
+  .lr-hero-glass-shell,
+  .lesson-section-block,
+  .guide-chapter-block,
+  .guide-card,
+  .lesson-nav-card,
+  .lesson-step-card,
+  .lesson-visual-table-wrapper,
+  .financial-formula-card,
+  .nepal-context-card,
+  .practical-scenario-card,
+  .lesson-target-audience-card,
+  .lesson-pros-card,
+  .lesson-cons-card,
+  .mistake-comparison-card,
+  .lesson-decision-callout,
+  .lesson-resource-card,
+  .lesson-faq-item,
+  .lesson-action-pill,
+  .lr-glass-tabs,
+  .res-card-icon,
+  .step-badge,
+  .nepal-context-badge,
+  .scenario-highlight-badge,
+  .audience-badge,
+  .proscons-badge,
+  .decision-opt-badge,
+  .formula-card-footer .btn-primary,
+  .res-download-btn,
+  .advisor-capsule-float,
+  .footer .footer-social a
+) {
+  overflow: visible !important;
+}
+
+/* Remove harsh side border on Nepal Context card so WebGL2 squircle shines cleanly */
+body.is-learn-reading-v4 .nepal-context-card {
+  border-left: none !important;
+  border-radius: 20px !important;
+}
+
+/* Keep emoji/icon inside primary formula CTA clean (no halo box) */
+body.is-learn-reading-v4 .formula-card-footer .btn-primary .btn-icon {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  width: auto !important;
+  height: auto !important;
+}
+
+/* Crisp opaque-frosted backing for mobile floating learning dock so it stays legible over text */
+html:not([data-theme="dark"]) body.is-learn-reading-v4 #rp-learning-dock {
+  background: rgba(255, 255, 255, 0.90) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.16), 0 2px 8px rgba(15, 23, 42, 0.08) !important;
+  backdrop-filter: blur(24px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
+}
+
+html[data-theme="dark"] body.is-learn-reading-v4 #rp-learning-dock {
+  background: rgba(12, 18, 30, 0.86) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 14px 36px -8px rgba(0, 0, 0, 0.65), 0 2px 10px rgba(0, 0, 0, 0.4) !important;
+  backdrop-filter: blur(26px) saturate(170%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(170%) !important;
+}
+
+/* Allow horizontal table scroll cleanly on mobile inside glass wrapper */
+body.is-learn-reading-v4 .lesson-visual-table-wrapper table {
+  width: 100%;
+}
+
+/* Footer polish */
+body.is-learn-reading-v4 .footer {
+  border-top: 1px solid rgba(15, 23, 42, 0.08) !important;
+  position: relative;
+  z-index: 2;
+}
+
+[data-theme="dark"] body.is-learn-reading-v4 .footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.10) !important;
+}
+
+body.is-learn-reading-v4 .footer .footer-social a {
+  border-radius: 9999px !important;
+  color: var(--lr-ink) !important;
+}
+
+body.is-learn-reading-v4 .footer .footer-social a svg {
+  position: relative;
+  z-index: 2;
+}
+
+/* Mobile Responsive Perfection (<= 767px) */
+@media (max-width: 767px) {
+  body.is-learn-reading-v4 .navbar-inner {
+    gap: 6px !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  body.is-learn-reading-v4 .nav-logo {
+    flex-shrink: 0 !important;
+  }
+
+  body.is-learn-reading-v4 .mobile-quick-actions {
+    gap: 2px !important;
+    padding: 3px !important;
+    margin: 0 auto !important;
+    flex-shrink: 1 !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  body.is-learn-reading-v4 .mobile-quick-btn {
+    padding: 0 7px !important;
+    font-size: 10.6px !important;
+    height: 29px !important;
+    min-height: 29px !important;
+    flex-shrink: 0 !important;
+  }
+
+  body.is-learn-reading-v4 .mobile-nav-cluster {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+  }
+
+  body.is-learn-reading-v4 :is(#theme-toggle-btn-mobile, #nav-toggle) {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    min-height: 34px !important;
+    flex-shrink: 0 !important;
+  }
+
+  body.is-learn-reading-v4 .lesson-visual-table-wrapper {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media (max-width: 360px) {
+  body.is-learn-reading-v4 .mobile-quick-btn {
+    padding: 0 5.5px !important;
+    font-size: 9.8px !important;
+  }
+}

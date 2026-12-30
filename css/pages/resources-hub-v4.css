@@ -1,0 +1,459 @@
+/* ============================================================================
+   risePaisa — Resources Hub & Detail (/resources): Pure #FFFFFF Liquid Glass v4.0
+   100% completely white #FFFFFF background in light mode (zero color wash)
+   and calm deep obsidian (#000000) in dark mode. Zero new buttons or features.
+   Fixes broken dark-mode white hero header & invisible "View Details" buttons.
+   Optical rendering powered by bilalgursen/liquid-glass v4.0 (WebGL2, MIT).
+   ============================================================================ */
+
+:root {
+  --rh-w-canvas: #ffffff;
+  --rh-w-ink: #09090b;
+  --rh-w-ink-2: #1f2937;
+  --rh-w-muted: #4b5563;
+  --rh-w-accent: #0066cc;
+  --rh-w-divider: rgba(15, 23, 42, 0.08);
+  --rh-w-ease: cubic-bezier(0.23, 1, 0.32, 1);
+
+  --rh-w-pill-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.99) 0%, rgba(244, 246, 250, 0.92) 100%);
+  --rh-w-pill-rim:
+    inset 0 1.5px 0.5px rgba(255, 255, 255, 1),
+    inset 0 -1.5px 2px rgba(15, 23, 42, 0.07),
+    0 0 0 0.75px rgba(15, 23, 42, 0.11),
+    0 8px 18px -6px rgba(15, 23, 42, 0.13);
+}
+
+[data-theme="dark"] {
+  --rh-w-canvas: #0b0c10;
+  --rh-w-ink: #f8fafc;
+  --rh-w-ink-2: #d1d5db;
+  --rh-w-muted: #9ca3af;
+  --rh-w-divider: rgba(255, 255, 255, 0.10);
+
+  --rh-w-pill-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.05) 100%);
+  --rh-w-pill-rim:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 0 0 0.75px rgba(255, 255, 255, 0.14),
+    0 8px 20px -6px rgba(0, 0, 0, 0.65);
+}
+
+/* ── 100% Pure #FFFFFF White Background (Light Mode: Hub + ALL Resource Detail Pages) ── */
+html:not([data-theme="dark"]):has(#resources-listing, .resource-detail-page),
+html:not([data-theme="dark"]) body:has(#resources-listing, .resource-detail-page),
+html:not([data-theme="dark"]) body:has(#resources-listing, .resource-detail-page) #app,
+html:not([data-theme="dark"]) #resources-header,
+html:not([data-theme="dark"]) #resources-listing,
+html:not([data-theme="dark"]) .resource-detail-page,
+html:not([data-theme="dark"]) .resource-detail-page .cd-section,
+html:not([data-theme="dark"]):has(#resources-listing, .resource-detail-page) #footer-container,
+html:not([data-theme="dark"]):has(#resources-listing, .resource-detail-page) .footer {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+}
+
+/* ── Adaptive Deep Obsidian Background (Dark Mode — Hub + ALL Detail Pages) ── */
+html[data-theme="dark"]:has(#resources-listing, .resource-detail-page),
+html[data-theme="dark"] body:has(#resources-listing, .resource-detail-page),
+html[data-theme="dark"]:has(#resources-listing, .resource-detail-page) #footer-container,
+html[data-theme="dark"]:has(#resources-listing, .resource-detail-page) .footer {
+  background-color: #0b0c10 !important;
+  background-image: none !important;
+}
+
+html[data-theme="dark"] body.is-resources-v4::before {
+  content: "" !important;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  display: block !important;
+  background: #0b0c10 !important;
+  transform: translateZ(0) !important;
+}
+
+html[data-theme="dark"] body.is-resources-v4 #app,
+html[data-theme="dark"] #resources-header,
+html[data-theme="dark"] #resources-listing,
+html[data-theme="dark"] .resource-detail-page {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  position: relative;
+  z-index: 1;
+}
+
+/* Fix dark-mode hero headline & subtitle contrast */
+html[data-theme="dark"] #resources-header h1 {
+  color: #f8fafc !important;
+  position: relative;
+  z-index: 2;
+}
+
+html[data-theme="dark"] #resources-header p {
+  color: #cbd5e1 !important;
+}
+
+html:not([data-theme="dark"]) #resources-header h1 {
+  color: #09090b !important;
+  position: relative;
+  z-index: 2;
+}
+
+html:not([data-theme="dark"]) #resources-header p {
+  color: #4b5563 !important;
+}
+
+/* ── Floating Navbar (Pure White / Obsidian) ── */
+html:not([data-theme="dark"]):has(#resources-listing, .resource-detail-page) :is(.navbar, .navbar.scrolled) {
+  background: rgba(255, 255, 255, 0.88) !important;
+  background-image: none !important;
+  backdrop-filter: blur(24px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07) !important;
+}
+
+html[data-theme="dark"]:has(#resources-listing, .resource-detail-page) :is(.navbar, .navbar.scrolled) {
+  background: rgba(11, 12, 16, 0.84) !important;
+  background-image: none !important;
+  backdrop-filter: blur(28px) saturate(175%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(175%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
+}
+
+body.is-resources-v4 :is(.nav-auth-btn, .theme-toggle-btn, .tablet-account-btn, .nav-toggle):not([data-glass-ready]) {
+  background: var(--rh-w-pill-bg) !important;
+  border: 1px solid rgba(255, 255, 255, 0.88) !important;
+  box-shadow: var(--rh-w-pill-rim) !important;
+}
+
+body.is-resources-v4 :is(#theme-toggle-btn-desktop, #theme-toggle-btn-mobile) {
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+}
+
+body.is-resources-v4 :is(#theme-toggle-btn-desktop, #theme-toggle-btn-mobile) .theme-icon {
+  z-index: 2;
+}
+
+body.is-resources-v4 :is(#theme-toggle-btn-desktop, #theme-toggle-btn-mobile) svg {
+  width: 17px !important;
+  height: 17px !important;
+}
+
+body.is-resources-v4 :is(#nav-signin-btn, #tablet-account-btn) :is(svg, span) {
+  position: relative;
+  z-index: 2;
+}
+
+body.is-resources-v4 #navbar .nav-cta,
+body.is-resources-v4 .resource-detail-page :is(.cd-primary-buy-cta, .btn-whatsapp, #rp-unlock-btn, .btn-primary) {
+  color: #ffffff !important;
+}
+
+/* ── Unified WebGL2 Liquid Glass Host Contract ── */
+body.is-resources-v4 [data-glass-host] {
+  position: relative;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.is-resources-v4 [data-glass-host] > canvas[data-lg-v4-canvas] {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  display: block;
+}
+
+body.is-resources-v4 [data-glass-host][data-glass-ready] {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body.is-resources-v4 .advisor-capsule-float[data-glass-host] {
+  position: fixed !important;
+}
+
+body.is-resources-v4 .advisor-capsule-float[data-glass-ready] .advisor-capsule-link {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: var(--rh-w-ink) !important;
+}
+
+/* Overflow visible so WebGL2 squircle bevels & dispersion bloom cleanly */
+body.is-resources-v4 :is(
+  #navbar .nav-link,
+  #navbar .mobile-quick-actions,
+  #theme-toggle-btn-desktop,
+  #nav-signin-btn,
+  #navbar .nav-cta,
+  #theme-toggle-btn-mobile,
+  #tablet-account-btn,
+  #nav-toggle,
+  #resources-header .section-eyebrow,
+  .resource-card,
+  .resource-card .badge,
+  .resource-card .resource-card-cta,
+  .resource-detail-page .cd-section-eyebrow,
+  .resource-detail-page .cd-pricing-card,
+  .resource-detail-page .cd-purchase-card,
+  .resource-detail-page #resource-description,
+  .resource-detail-page .cd-video-wrap:not(.rp-video-embed),
+  .resource-detail-page .cd-card,
+  .resource-detail-page .cd-syllabus-item,
+  .resource-detail-page .cd-faq-item,
+  .resource-detail-page .cd-instructor-row,
+  .resource-detail-page .cd-label-item,
+  .resource-detail-page .cd-primary-buy-cta,
+  .resource-detail-page .cd-secondary-ask-cta,
+  .resource-detail-page #rp-unlock-btn,
+  .advisor-capsule-float,
+  .footer .footer-social a
+) {
+  overflow: visible !important;
+}
+
+/* ── Resource Detail Page Polishing (ALL /resources/:slug) ── */
+body.is-resources-v4 .resource-detail-page #resource-description {
+  padding: 28px !important;
+  border-radius: 24px !important;
+  margin-top: 24px !important;
+}
+
+body.is-resources-v4 .resource-detail-page .cd-video-wrap:not(.rp-video-embed) {
+  padding: 8px !important;
+  border-radius: 22px !important;
+}
+
+body.is-resources-v4 .resource-detail-page .cd-video-wrap.rp-video-embed {
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 15px !important;
+  overflow: hidden !important;
+}
+
+body.is-resources-v4 .resource-detail-page .cd-video-wrap .rp-video-embed,
+body.is-resources-v4 .resource-detail-page .cd-video-wrap iframe,
+body.is-resources-v4 .resource-detail-page .cd-video-wrap video {
+  border-radius: 15px !important;
+  overflow: hidden !important;
+  position: relative;
+  z-index: 1;
+}
+
+body.is-resources-v4 .resource-detail-page .cd-card-thumb-container {
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  position: relative;
+  z-index: 1;
+}
+
+body.is-resources-v4 .resource-detail-page .cd-primary-buy-cta,
+body.is-resources-v4 .resource-detail-page .cd-secondary-ask-cta,
+body.is-resources-v4 .resource-detail-page #rp-unlock-btn {
+  border-radius: 9999px !important;
+}
+
+body.is-resources-v4 .resource-detail-page .cd-secondary-ask-cta {
+  color: var(--rh-w-ink) !important;
+}
+
+body.is-resources-v4 .resource-detail-page #rp-access-locked-panel {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 4px 0 0 !important;
+}
+
+html:not([data-theme="dark"]) body.is-resources-v4 .resource-detail-page #rp-access-code-input {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid rgba(15, 23, 42, 0.14) !important;
+  border-radius: 9999px !important;
+  padding: 10px 14px !important;
+  color: #09090b !important;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06) !important;
+}
+
+html[data-theme="dark"] body.is-resources-v4 .resource-detail-page #rp-access-code-input {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 9999px !important;
+  padding: 10px 14px !important;
+  color: #f8fafc !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35) !important;
+}
+
+body.is-resources-v4 .resource-detail-page #rp-access-code-input:focus-visible {
+  outline: 2px solid #0071e3 !important;
+  outline-offset: 1px !important;
+}
+
+body.is-resources-v4 .resource-detail-page .cd-label-item {
+  border-radius: 9999px !important;
+  color: var(--rh-w-ink-2) !important;
+}
+
+body.is-resources-v4 .resource-detail-page :is(.cd-course-title, .cd-hero-title, .cd-section-title, .cd-price-current, .cd-card-price-number) {
+  color: var(--rh-w-ink) !important;
+}
+
+body.is-resources-v4 .resource-detail-page :is(.cd-course-desc, .cd-hero-subtitle, .cd-about-text, .cd-card-price-label, .cd-price-currency) {
+  color: var(--rh-w-muted) !important;
+}
+
+html[data-theme="dark"] body.is-resources-v4 .resource-detail-page .cd-section-eyebrow {
+  color: #93c5fd !important;
+}
+
+html[data-theme="dark"] body.is-resources-v4 .resource-detail-page .cd-instructor-row {
+  color: #e2e8f0 !important;
+}
+
+/* Keep preview screenshot neatly rounded inside glass card */
+body.is-resources-v4 .resource-card .card-image-link {
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  position: relative;
+  z-index: 1;
+}
+
+body.is-resources-v4 .resource-card .card-image {
+  display: block;
+  width: 100%;
+  object-position: top center;
+  border-radius: 16px !important;
+}
+
+/* Subtle clean hover lift (composite-only) */
+body.is-resources-v4 .resource-card {
+  transition: transform 0.28s var(--rh-w-ease) !important;
+}
+
+body.is-resources-v4 .resource-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Crisp readable labels on badges & buttons (fixes invisible View Details button in dark mode!) */
+html:not([data-theme="dark"]) body.is-resources-v4 .resource-card .resource-card-cta {
+  color: #09090b !important;
+}
+
+html[data-theme="dark"] body.is-resources-v4 .resource-card .resource-card-cta {
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] body.is-resources-v4 .resource-card .badge {
+  color: #93c5fd !important;
+}
+
+html[data-theme="dark"] body.is-resources-v4 .resource-card h3,
+html[data-theme="dark"] body.is-resources-v4 .resource-card .card-price,
+html[data-theme="dark"] body.is-resources-v4 .resource-card .price-value {
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] body.is-resources-v4 .resource-card p {
+  color: #cbd5e1 !important;
+}
+
+body.is-resources-v4 .footer {
+  border-top: 1px solid var(--rh-w-divider) !important;
+  position: relative;
+  z-index: 2;
+}
+
+body.is-resources-v4 .footer .footer-social a {
+  border-radius: 9999px !important;
+  color: var(--rh-w-ink) !important;
+}
+
+body.is-resources-v4 .footer .footer-social a svg {
+  position: relative;
+  z-index: 2;
+}
+
+/* Mobile Responsive Perfection (<= 767px) */
+@media (max-width: 767px) {
+  body.is-resources-v4 .navbar-inner {
+    gap: 6px !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  body.is-resources-v4 .nav-logo {
+    flex-shrink: 0 !important;
+  }
+
+  body.is-resources-v4 .mobile-quick-actions {
+    gap: 2px !important;
+    padding: 3px !important;
+    margin: 0 auto !important;
+    flex-shrink: 1 !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  body.is-resources-v4 .mobile-quick-btn {
+    padding: 0 7px !important;
+    font-size: 10.6px !important;
+    height: 29px !important;
+    min-height: 29px !important;
+    flex-shrink: 0 !important;
+  }
+
+  body.is-resources-v4 .mobile-nav-cluster {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+  }
+
+  body.is-resources-v4 :is(#theme-toggle-btn-mobile, #nav-toggle) {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    min-height: 34px !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Keep WebGL2 canvas anchored strictly inside pricing card on mobile (prevents static escape!) */
+  body.is-resources-v4 .resource-detail-page :is(.cd-pricing-card, .cd-purchase-card)[data-glass-host] {
+    position: relative !important;
+    top: auto !important;
+  }
+}
+
+@media (max-width: 360px) {
+  body.is-resources-v4 .mobile-quick-btn {
+    padding: 0 5.5px !important;
+    font-size: 9.8px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.is-resources-v4 .resource-card {
+    transition: none !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  html[data-theme="dark"] body.is-resources-v4::before {
+    display: none !important;
+  }
+}

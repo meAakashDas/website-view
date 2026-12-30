@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <base href="/">
+  
+  <title>404: Page Not Found | risePaisa</title>
+  <meta name="description" content="The page you requested could not be found on risePaisa. Explore our financial learning tracks, free calculators, or return home.">
+  <meta name="robots" content="noindex, nofollow">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/images/risepaisa_logo.png?v=1">
+  <link rel="shortcut icon" type="image/png" href="assets/images/risepaisa_logo.png?v=1">
+  <link rel="apple-touch-icon" href="assets/images/risepaisa_logo.png?v=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Theme Bootstrapper (Zero Flash: Default Light Mode for First-Time Visitors) -->
+  <script>
+    (function() {
+      try {
+        var savedTheme = localStorage.getItem('rp_theme');
+        var theme = savedTheme === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="css/core/variables.css">
+  <link rel="stylesheet" href="css/core/base.css">
+  <link rel="stylesheet" href="css/core/components.css">
+  <link rel="stylesheet" href="css/core/layout.css">
+  <link rel="stylesheet" href="css/pages/pages.css?v=2">
+</head>
+<body>
+  <main id="app"></main>
+  <script type="module" src="js/core/app.js?v=3"></script>
+</body>
+</html>

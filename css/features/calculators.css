@@ -1,0 +1,5985 @@
+/* ==============================================
+   risePaisa - Calculator Hub & Financial Tools
+   Design System & Responsive Styles
+   ============================================== */
+
+/* ── Calculator Hero & Filter Section ─────────── */
+.rp-hub-hero {
+  padding: clamp(36px, 5vw, 48px) 0 32px;
+  text-align: center;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  position: relative;
+  overflow: hidden;
+}
+
+.rp-hub-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 5px 14px;
+  background: var(--color-surface-hover);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  font-size: 0.8125rem;
+  font-weight: var(--weight-medium);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-4);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.rp-hub-title {
+  font-size: clamp(2.2rem, 4.2vw, 3.25rem);
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+  color: var(--color-heading);
+  margin-bottom: var(--space-3);
+  line-height: var(--leading-tight);
+}
+
+.rp-hub-desc {
+  max-width: 680px;
+  margin: 0 auto;
+  font-size: 1.125rem;
+  color: var(--color-text-secondary);
+  line-height: var(--leading-relaxed);
+}
+
+/* ── Active Calculator Container ─────────────── */
+.rp-calc-section-active {
+  padding: var(--space-8) 0 var(--space-16);
+}
+
+.rp-calc-wrapper {
+  background: var(--liquid-glass-sheet-bg, #FFFFFF);
+  backdrop-filter: var(--liquid-glass-blur);
+  -webkit-backdrop-filter: var(--liquid-glass-blur);
+  border: 1px solid var(--liquid-glass-sheet-border, var(--color-border));
+  border-radius: var(--radius-2xl, 24px);
+  padding: 34px;
+  box-shadow: var(--liquid-glass-sheet-highlight), 0 20px 48px -12px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.02);
+  margin-bottom: var(--space-12);
+  position: relative;
+}
+
+@media (max-width: 768px) {
+  .rp-calc-wrapper {
+    padding: 18px 14px;
+    border-radius: var(--radius-xl, 18px);
+    margin-bottom: var(--space-8);
+  }
+}
+
+@media (max-width: 360px) {
+  .rp-calc-wrapper {
+    padding: 12px 10px;
+    border-radius: 14px;
+  }
+}
+
+.rp-calc-wrapper::before {
+  display: none;
+}
+
+/* ── Calculator Layout Grid ───────────────────── */
+.rp-calc-layout {
+  display: grid;
+  grid-template-columns: 1.16fr 0.84fr;
+  gap: 32px;
+  margin-bottom: 32px;
+}
+
+@media (max-width: 900px) {
+  .rp-calc-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+/* ── Calculator Controls Card (Apple Liquid Glass Surface) ── */
+.rp-calc-controls-card {
+  background: var(--liquid-glass-clear-bg, #FFFFFF);
+  backdrop-filter: var(--liquid-glass-clear-blur);
+  -webkit-backdrop-filter: var(--liquid-glass-clear-blur);
+  border: 1px solid var(--liquid-glass-clear-border, rgba(0, 0, 0, 0.08));
+  border-radius: var(--radius-xl, 20px);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  box-shadow: var(--liquid-glass-clear-highlight), 0 4px 20px -2px rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="dark"] .rp-calc-controls-card {
+  background: var(--liquid-glass-clear-bg, #1C1C1E);
+  border-color: var(--liquid-glass-clear-border, rgba(255, 255, 255, 0.10));
+  box-shadow: var(--liquid-glass-clear-highlight), 0 4px 20px -2px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 600px) {
+  .rp-calc-controls-card {
+    padding: 20px 16px;
+    gap: 20px;
+  }
+}
+
+.rp-calc-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.rp-calc-card-header h3 {
+  font-size: 1.22rem;
+  font-weight: var(--weight-semibold);
+  color: var(--color-heading);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+/* ── Field Groups & Inputs ────────────────────── */
+.rp-field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rp-field-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+}
+
+/* ── Two Column Sub-Row (Age, Tenure, etc.) ───── */
+.rp-row-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 540px) {
+  .rp-row-2col {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+.rp-field-label {
+  font-size: 0.9375rem;
+  font-weight: 550;
+  color: var(--color-text);
+  margin: 0;
+  letter-spacing: 0.01em;
+  flex: 1;
+}
+
+.rp-label-with-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.rp-input-affix-wrap {
+  display: inline-flex;
+  align-items: center;
+  background: var(--input-bg, var(--color-bg));
+  border: 1px solid var(--input-border, var(--color-border));
+  border-radius: var(--radius-md);
+  padding: 0 12px;
+  min-height: 44px;
+  width: 168px;
+  max-width: 100%;
+  flex-shrink: 0;
+  justify-content: space-between;
+  gap: 8px;
+  box-sizing: border-box;
+  box-shadow: var(--input-inset-shadow);
+  transition: border-color var(--duration-fast) var(--ease-out),
+              box-shadow var(--duration-fast) var(--ease-out),
+              background-color var(--duration-fast) var(--ease-out);
+}
+
+.rp-input-affix-wrap:focus-within {
+  border-color: var(--color-accent);
+  box-shadow: var(--input-focus-ring-shadow);
+  background: var(--input-bg-focus, var(--color-bg));
+}
+
+.rp-affix {
+  font-size: 0.875rem;
+  font-weight: var(--weight-semibold);
+  color: var(--color-accent);
+  user-select: none;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+.rp-number-input {
+  background: transparent;
+  border: none;
+  color: var(--color-heading);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  font-weight: var(--weight-semibold);
+  padding: 6px 0;
+  width: 100%;
+  min-width: 0;
+  flex: 1;
+  outline: none;
+  box-shadow: none;
+  box-sizing: border-box;
+  caret-color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.rp-number-input.text-right {
+  text-align: right;
+}
+
+/* Remove number spinner arrows for clean look */
+.rp-number-input::-webkit-outer-spin-button,
+.rp-number-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.rp-number-input[type=number] {
+  -moz-appearance: textfield;
+}
+
+/* ── Apple Liquid Glass Floating Slider Value Tooltip ── */
+.rp-slider-glass-tooltip {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  transform: translateX(-50%) translateY(4px);
+  background: var(--liquid-glass-sheet-bg, rgba(255, 255, 255, 0.88));
+  backdrop-filter: var(--liquid-glass-blur, blur(24px) saturate(190%));
+  -webkit-backdrop-filter: var(--liquid-glass-blur, blur(24px) saturate(190%));
+  color: var(--color-heading, #1d1d1f);
+  border: 1px solid var(--liquid-glass-sheet-border, rgba(255, 255, 255, 0.85));
+  box-shadow: var(--liquid-glass-sheet-highlight), 0 8px 24px -4px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.04);
+  padding: 5px 14px;
+  border-radius: var(--radius-full, 9999px);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 160ms var(--ease-apple), transform 160ms var(--ease-apple), visibility 160ms;
+  z-index: 25;
+}
+
+.rp-slider-glass-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 5px 5px 0 5px;
+  border-style: solid;
+  border-color: var(--liquid-glass-sheet-border, rgba(255, 255, 255, 0.85)) transparent transparent transparent;
+}
+
+[data-theme="dark"] .rp-slider-glass-tooltip {
+  background: var(--liquid-glass-sheet-bg, rgba(24, 26, 32, 0.92));
+  border-color: rgba(255, 255, 255, 0.20);
+  color: #ffffff;
+  box-shadow: var(--liquid-glass-sheet-highlight), 0 10px 28px rgba(0, 0, 0, 0.65);
+}
+
+[data-theme="dark"] .rp-slider-glass-tooltip::after {
+  border-color: rgba(255, 255, 255, 0.20) transparent transparent transparent;
+}
+
+.rp-slider-glass-tooltip.visible,
+.rp-range-slider:active ~ .rp-slider-glass-tooltip,
+.rp-range-slider.is-dragging ~ .rp-slider-glass-tooltip,
+.rp-slider-liquid-wrap:hover .rp-slider-glass-tooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── Range Slider Track (Apple iOS Liquid Glass Dynamic Fill & Physical Inactive Track) ── */
+.rp-range-slider,
+.rp-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  background: linear-gradient(
+    to right,
+    #0066D6 0%,
+    #2E9BFF var(--lg-track-fill, var(--slider-fill-pct, 0%)),
+    rgba(15, 23, 42, 0.10) var(--lg-track-fill, var(--slider-fill-pct, 0%)),
+    rgba(15, 23, 42, 0.08) 100%
+  ) !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 100% !important;
+  background-origin: border-box !important;
+  border-radius: var(--radius-full, 9999px);
+  border: 0.5px solid rgba(15, 23, 42, 0.09);
+  outline: none;
+  cursor: pointer;
+  margin: 18px 0 12px 0;
+  touch-action: pan-y;
+  box-shadow:
+    inset 0 1.5px 3px rgba(15, 23, 42, 0.15),
+    inset 0 -0.5px 1px rgba(255, 255, 255, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.95);
+  transition: box-shadow var(--duration-fast, 0.18s) var(--ease-out), border-color var(--duration-fast, 0.18s);
+}
+
+[data-theme="dark"] .rp-range-slider,
+[data-theme="dark"] .rp-slider {
+  background: linear-gradient(
+    to right,
+    #0071E3 0%,
+    #4DB5FF var(--lg-track-fill, var(--slider-fill-pct, 0%)),
+    rgba(255, 255, 255, 0.14) var(--lg-track-fill, var(--slider-fill-pct, 0%)),
+    rgba(255, 255, 255, 0.12) 100%
+  ) !important;
+  background-repeat: no-repeat !important;
+  background-size: 100% 100% !important;
+  background-origin: border-box !important;
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1.5px 3px rgba(0, 0, 0, 0.48),
+    0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* ── Webkit Glass Slider Thumb ── */
+.rp-range-slider::-webkit-slider-thumb,
+.rp-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 0.5px solid rgba(0, 0, 0, 0.06);
+  box-shadow:
+    inset 0 1px 0.5px 0 #FFFFFF,
+    0 0.5px 4px rgba(0, 0, 0, 0.12),
+    0 3px 8px rgba(0, 0, 0, 0.12);
+  cursor: grab;
+  transition: transform 0.16s var(--ease-apple), box-shadow 0.18s var(--ease-apple);
+  position: relative;
+  z-index: 10;
+}
+
+[data-theme="dark"] .rp-range-slider::-webkit-slider-thumb,
+[data-theme="dark"] .rp-slider::-webkit-slider-thumb {
+  background: #F5F7FA;
+  border: 0.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1px 0.5px 0 #FFFFFF,
+    0 0.5px 2px rgba(0, 0, 0, 0.40),
+    0 2px 8px rgba(0, 0, 0, 0.55);
+}
+
+.rp-range-slider::-webkit-slider-thumb:hover,
+.rp-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+  box-shadow:
+    inset 0 1px 0.5px 0 #FFFFFF,
+    0 0.5px 4px rgba(0, 0, 0, 0.15),
+    0 4px 12px rgba(0, 113, 227, 0.22);
+}
+
+[data-theme="dark"] .rp-range-slider::-webkit-slider-thumb:hover,
+[data-theme="dark"] .rp-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+  box-shadow:
+    inset 0 1px 0.5px 0 #FFFFFF,
+    0 2px 10px rgba(0, 0, 0, 0.65),
+    0 0 12px rgba(41, 151, 255, 0.28);
+}
+
+.rp-range-slider:active::-webkit-slider-thumb,
+.rp-slider:active::-webkit-slider-thumb,
+.rp-range-slider.is-dragging::-webkit-slider-thumb,
+.rp-slider.is-dragging::-webkit-slider-thumb {
+  cursor: grabbing;
+  transform: scale(1.12);
+  box-shadow:
+    inset 0 1px 0.5px 0 #FFFFFF,
+    0 0.5px 4px rgba(0, 0, 0, 0.20),
+    0 6px 16px rgba(0, 113, 227, 0.30);
+}
+
+[data-theme="dark"] .rp-range-slider:active::-webkit-slider-thumb,
+[data-theme="dark"] .rp-slider:active::-webkit-slider-thumb,
+[data-theme="dark"] .rp-range-slider.is-dragging::-webkit-slider-thumb,
+[data-theme="dark"] .rp-slider.is-dragging::-webkit-slider-thumb {
+  cursor: grabbing;
+  transform: scale(1.12);
+  box-shadow:
+    inset 0 1px 0.5px 0 #FFFFFF,
+    0 2px 12px rgba(0, 0, 0, 0.70),
+    0 0 16px rgba(41, 151, 255, 0.38);
+}
+
+/* ── Moz Glass Slider Thumb ── */
+.rp-range-slider::-moz-range-thumb,
+.rp-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 0.5px solid rgba(0, 0, 0, 0.06);
+  box-shadow:
+    inset 0 1px 0.5px 0 #FFFFFF,
+    0 0.5px 4px rgba(0, 0, 0, 0.12),
+    0 3px 8px rgba(0, 0, 0, 0.12);
+  cursor: grab;
+  transition: transform 0.16s var(--ease-apple), box-shadow 0.18s var(--ease-apple);
+}
+
+[data-theme="dark"] .rp-range-slider::-moz-range-thumb,
+[data-theme="dark"] .rp-slider::-moz-range-thumb {
+  background: #F5F7FA;
+  border: 0.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1px 0.5px 0 #FFFFFF,
+    0 0.5px 2px rgba(0, 0, 0, 0.40),
+    0 2px 8px rgba(0, 0, 0, 0.55);
+}
+
+.rp-range-slider::-moz-range-thumb:hover,
+.rp-slider::-moz-range-thumb:hover {
+  transform: scale(1.08);
+  box-shadow:
+    inset 0 1px 0.5px 0 #FFFFFF,
+    0 0.5px 4px rgba(0, 0, 0, 0.15),
+    0 4px 12px rgba(0, 113, 227, 0.22);
+}
+
+[data-theme="dark"] .rp-range-slider::-moz-range-thumb:hover,
+[data-theme="dark"] .rp-slider::-moz-range-thumb:hover {
+  transform: scale(1.08);
+  box-shadow:
+    inset 0 1px 0.5px 0 #FFFFFF,
+    0 2px 10px rgba(0, 0, 0, 0.65),
+    0 0 12px rgba(41, 151, 255, 0.28);
+}
+
+.rp-range-slider:active::-moz-range-thumb,
+.rp-slider:active::-moz-range-thumb,
+.rp-range-slider.is-dragging::-moz-range-thumb,
+.rp-slider.is-dragging::-moz-range-thumb {
+  cursor: grabbing;
+  transform: scale(1.12);
+  box-shadow:
+    inset 0 1px 0.5px 0 #FFFFFF,
+    0 0.5px 4px rgba(0, 0, 0, 0.20),
+    0 6px 16px rgba(0, 113, 227, 0.30);
+}
+
+[data-theme="dark"] .rp-range-slider:active::-moz-range-thumb,
+[data-theme="dark"] .rp-slider:active::-moz-range-thumb,
+[data-theme="dark"] .rp-range-slider.is-dragging::-moz-range-thumb,
+[data-theme="dark"] .rp-slider.is-dragging::-moz-range-thumb {
+  cursor: grabbing;
+  transform: scale(1.12);
+  box-shadow:
+    inset 0 1px 0.5px 0 #FFFFFF,
+    0 2px 12px rgba(0, 0, 0, 0.70),
+    0 0 16px rgba(41, 151, 255, 0.38);
+}
+
+.rp-range-ticks,
+.rp-slider-track-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  margin-top: 6px;
+  letter-spacing: -0.01em;
+}
+
+.rp-field-error {
+  font-size: 0.8125rem;
+  color: var(--color-error);
+  min-height: 16px;
+}
+
+/* ── Unit Switcher Pills (Apple Liquid Glass Segmented Control) ── */
+.rp-unit-switch {
+  display: inline-flex;
+  background: var(--liquid-glass-subtle-bg);
+  backdrop-filter: var(--liquid-glass-subtle-blur);
+  -webkit-backdrop-filter: var(--liquid-glass-subtle-blur);
+  padding: 3px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--liquid-glass-subtle-border);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.45);
+}
+
+.rp-unit-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--color-text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 550;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-apple);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rp-unit-btn:hover {
+  color: var(--color-heading);
+  background: var(--liquid-glass-clear-hover);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.40);
+}
+
+.rp-unit-btn:active {
+  transform: scale(0.96);
+}
+
+.rp-unit-btn.active {
+  background: var(--raised-glass-bg);
+  color: var(--color-heading);
+  font-weight: var(--weight-semibold);
+  border-color: var(--raised-glass-border);
+  box-shadow: var(--raised-glass-highlight), var(--raised-glass-shadow);
+}
+
+.rp-preset-title {
+  font-size: 0.8125rem;
+  font-weight: 550;
+  color: var(--color-text-secondary);
+}
+
+.rp-preset-btn {
+  background: var(--liquid-glass-clear-bg);
+  backdrop-filter: var(--liquid-glass-clear-blur);
+  -webkit-backdrop-filter: var(--liquid-glass-clear-blur);
+  border: 1px solid var(--liquid-glass-clear-border);
+  color: var(--color-heading);
+  font-size: 0.8125rem;
+  font-weight: 550;
+  padding: 6px 14px;
+  min-height: 32px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  box-shadow: var(--liquid-glass-clear-highlight), 0 2px 6px rgba(0, 0, 0, 0.04);
+  transition: all var(--duration-fast) var(--ease-apple);
+}
+
+.rp-preset-btn:hover {
+  background: var(--liquid-glass-clear-hover);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  transform: translateY(-1px);
+  box-shadow: var(--liquid-glass-clear-highlight), 0 4px 12px rgba(29, 161, 242, 0.15);
+}
+
+/* ── Button Tap Micro-Interactions ────────────── */
+.rp-calc-tab-btn:active,
+.rp-loan-tab-btn:active,
+.rp-preset-btn:active,
+.rp-tax-preset-btn:active,
+.rp-unit-btn:active,
+.rp-marital-btn:active,
+.rp-freq-btn:active,
+.rp-kitta-btn:active,
+.rp-cagr-quick-btn:active,
+.rp-cagr-mode-btn:active {
+  transform: scale(0.98);
+}
+
+/* ── Results Cards ────────────────────────────── */
+.rp-calc-results-card {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.rp-results-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.rp-stat-card {
+  background: var(--liquid-glass-clear-bg, #FFFFFF);
+  backdrop-filter: var(--liquid-glass-clear-blur);
+  -webkit-backdrop-filter: var(--liquid-glass-clear-blur);
+  border: 1px solid var(--liquid-glass-clear-border, rgba(0, 0, 0, 0.08));
+  border-radius: var(--radius-xl, 18px);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 112px;
+  box-sizing: border-box;
+  box-shadow: var(--liquid-glass-clear-highlight), 0 2px 8px rgba(0, 0, 0, 0.03);
+  transition: transform var(--duration-fast) var(--ease-apple),
+              box-shadow var(--duration-fast) var(--ease-apple),
+              border-color var(--duration-fast) var(--ease-apple);
+}
+
+.rp-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--liquid-glass-clear-highlight), 0 8px 24px rgba(0, 0, 0, 0.06);
+  border-color: rgba(0, 0, 0, 0.14);
+}
+
+[data-theme="dark"] .rp-stat-card {
+  background: var(--liquid-glass-clear-bg, #1C1C1E);
+  border-color: var(--liquid-glass-clear-border, rgba(255, 255, 255, 0.10));
+  box-shadow: var(--liquid-glass-clear-highlight), 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme="dark"] .rp-stat-card:hover {
+  box-shadow: var(--liquid-glass-clear-highlight), 0 8px 24px rgba(0, 0, 0, 0.45);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.rp-stat-card.span-2 {
+  grid-column: span 2;
+}
+
+.rp-stat-card.maturity {
+  background: linear-gradient(135deg, rgba(235, 245, 255, 0.85) 0%, rgba(240, 248, 255, 0.65) 100%);
+  backdrop-filter: var(--liquid-glass-blur);
+  -webkit-backdrop-filter: var(--liquid-glass-blur);
+  border: 1px solid rgba(0, 113, 227, 0.25);
+  box-shadow: inset 0 1.5px 0.5px rgba(255, 255, 255, 0.95), inset 0 0 0 1px rgba(255, 255, 255, 0.45), 0 8px 28px -4px rgba(0, 113, 227, 0.18);
+  position: relative;
+  overflow: hidden;
+  padding: 24px 28px;
+}
+
+.rp-stat-card.maturity:hover {
+  transform: translateY(-2px);
+  box-shadow: inset 0 1.5px 0.5px rgba(255, 255, 255, 0.95), inset 0 0 0 1px rgba(255, 255, 255, 0.55), 0 12px 36px -4px rgba(0, 113, 227, 0.25);
+}
+
+[data-theme="dark"] .rp-stat-card.maturity {
+  background: linear-gradient(135deg, rgba(0, 113, 227, 0.22) 0%, rgba(0, 80, 180, 0.12) 100%);
+  border-color: rgba(41, 151, 255, 0.35);
+  box-shadow: inset 0 1.5px 0.5px rgba(255, 255, 255, 0.25), 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] .rp-stat-card.maturity:hover {
+  box-shadow: inset 0 1.5px 0.5px rgba(255, 255, 255, 0.35), 0 12px 36px rgba(0, 0, 0, 0.55);
+}
+
+.rp-stat-card.maturity::after {
+  display: none;
+}
+
+.rp-maturity-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.rp-stat-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-secondary);
+}
+
+.rp-stat-value {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--color-heading);
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: color var(--duration-fast) var(--ease-out), opacity var(--duration-fast) var(--ease-out);
+}
+
+.rp-stat-value.profit {
+  color: var(--color-accent);
+}
+
+.rp-stat-value.maturity-large {
+  font-size: clamp(1.75rem, 2.75vw, 2.45rem);
+  font-weight: 700;
+  color: var(--color-heading);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-shadow: none;
+  transition: color var(--duration-fast) var(--ease-out), opacity var(--duration-fast) var(--ease-out);
+}
+
+.rp-stat-sub {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  margin-top: 4px;
+}
+
+.rp-stat-caption {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  margin-top: 4px;
+}
+
+/* ── Badges ───────────────────────────────────── */
+.rp-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.rp-badge-accent {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  border: 1px solid rgba(29, 161, 242, 0.25);
+}
+
+.rp-badge-outline {
+  background: transparent;
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+}
+
+.rp-badge-pulse {
+  position: relative;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+  border: 1px solid rgba(29, 161, 242, 0.3);
+}
+
+.rp-badge-pulse::after {
+  display: none;
+}
+
+/* ── Doughnut Chart Card ──────────────────────── */
+.rp-donut-card {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid var(--liquid-glass-border);
+  border-radius: var(--radius-xl, 18px);
+  padding: 22px 26px;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  box-shadow: inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.95), inset 0 0 0 1px rgba(255, 255, 255, 0.40), 0 4px 16px -2px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="dark"] .rp-donut-card {
+  background: rgba(28, 30, 38, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 6px 20px -2px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 500px) {
+  .rp-donut-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 18px 16px;
+  }
+}
+
+.rp-donut-chart-wrap {
+  width: 150px;
+  height: 150px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.rp-donut-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(0deg);
+}
+
+.rp-donut-segment {
+  transition: stroke-dasharray 0.4s var(--ease-out), stroke-dashoffset 0.4s var(--ease-out);
+}
+
+.rp-donut-center-label {
+  font-size: 11.5px;
+  fill: var(--color-text-secondary);
+  font-family: var(--font-body);
+}
+
+.rp-donut-center-val {
+  font-size: 18px;
+  font-weight: bold;
+  fill: var(--color-heading);
+  font-family: var(--font-display);
+}
+
+.rp-donut-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex-grow: 1;
+}
+
+.rp-legend-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rp-legend-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rp-legend-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.rp-legend-dot.dot-invested {
+  background: var(--color-border-hover);
+  border: 1px solid var(--color-border-light);
+}
+
+.rp-legend-dot.dot-profit {
+  background: var(--color-accent);
+  box-shadow: none;
+}
+
+.rp-legend-name {
+  font-size: 0.84375rem;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.rp-legend-pct {
+  margin-left: auto;
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  font-weight: 550;
+}
+
+.rp-legend-amount {
+  font-size: 0.9375rem;
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+  padding-left: calc(11px + 8px);
+}
+
+.rp-legend-amount.accent {
+  color: var(--color-accent);
+}
+
+/* ── Visual Investment Summary Flow ──────────── */
+.rp-summary-flow-card {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 32px;
+  box-shadow: var(--shadow-xs);
+}
+
+[data-theme="dark"] .rp-summary-flow-card {
+  background: var(--liquid-glass-clear-bg, #1C1C1E);
+  border-color: var(--liquid-glass-clear-border, rgba(255, 255, 255, 0.10));
+  box-shadow: var(--liquid-glass-clear-highlight), 0 4px 20px -2px rgba(0, 0, 0, 0.35);
+}
+
+.rp-summary-flow-title {
+  font-size: 1rem;
+  font-weight: var(--weight-semibold, 600);
+  color: var(--color-heading);
+  margin: 0 0 16px 0;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.rp-flow-chain {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.rp-flow-step {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  position: relative;
+  box-sizing: border-box;
+  transition: border-color var(--duration-fast, 0.18s) var(--ease-out);
+}
+
+.rp-flow-step:hover {
+  border-color: rgba(0, 113, 227, 0.35);
+}
+
+[data-theme="dark"] .rp-flow-step {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.12), 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme="dark"] .rp-flow-step:hover {
+  border-color: rgba(41, 151, 255, 0.35);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.20), 0 4px 16px rgba(0, 0, 0, 0.40);
+}
+
+.rp-flow-step.highlight {
+  background: #FFFFFF;
+  border-color: rgba(0, 113, 227, 0.35);
+}
+
+[data-theme="dark"] .rp-flow-step.highlight {
+  background: rgba(41, 151, 255, 0.10);
+  border-color: rgba(41, 151, 255, 0.45);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.25), 0 4px 16px rgba(41, 151, 255, 0.18);
+}
+
+.rp-flow-step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.06);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .rp-flow-step-num {
+  background: rgba(255, 255, 255, 0.10);
+  color: rgba(255, 255, 255, 0.70);
+}
+
+.rp-flow-step.highlight .rp-flow-step-num {
+  background: var(--color-accent);
+  color: #ffffff;
+}
+
+.rp-flow-step-label {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 6px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.rp-flow-step-val {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: var(--weight-bold, 700);
+  color: var(--color-heading);
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.rp-flow-step-val.profit {
+  color: var(--color-accent);
+}
+
+.rp-flow-step-val.maturity {
+  color: var(--color-accent);
+  text-shadow: none;
+}
+
+.rp-flow-step-sub {
+  font-size: 0.71875rem;
+  color: var(--color-text-muted, var(--color-text-secondary));
+  margin-top: auto;
+  padding-top: 8px;
+  line-height: 1.35;
+}
+
+.rp-flow-arrow {
+  color: var(--color-accent);
+  font-size: 1.1rem;
+  font-weight: 700;
+  opacity: 0.75;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  flex-shrink: 0;
+  user-select: none;
+  align-self: center;
+}
+
+@media (max-width: 860px) {
+  .rp-flow-chain {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .rp-flow-step {
+    min-width: 0;
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 12px;
+  }
+  .rp-flow-arrow {
+    text-align: center;
+    transform: rotate(90deg);
+    margin: 4px auto;
+    font-size: 1rem;
+    height: 20px;
+    width: auto;
+    align-self: center;
+  }
+}
+
+/* ── Growth Chart Section ─────────────────────── */
+.rp-growth-chart-container {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 32px;
+  position: relative;
+  box-shadow: var(--shadow-xs);
+}
+
+[data-theme="dark"] .rp-growth-chart-container {
+  background: var(--liquid-glass-clear-bg, #1C1C1E);
+  border-color: var(--liquid-glass-clear-border, rgba(255, 255, 255, 0.10));
+  box-shadow: var(--liquid-glass-clear-highlight), 0 4px 20px -2px rgba(0, 0, 0, 0.35);
+}
+
+.rp-chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.rp-chart-title {
+  font-size: 1rem;
+  font-weight: var(--weight-semibold);
+  color: var(--color-heading);
+  line-height: 1.35;
+}
+
+.rp-chart-badges {
+  display: flex;
+  gap: 14px;
+}
+
+.rp-badge-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.rp-badge-line::before {
+  content: '';
+  width: 16px;
+  height: 3.5px;
+  display: inline-block;
+  border-radius: 2px;
+}
+
+.rp-badge-line.invested-line::before {
+  background: #486581;
+  border-bottom: 1px dashed #ffffff;
+}
+
+.rp-badge-line.value-line::before {
+  background: var(--color-accent);
+  box-shadow: none;
+}
+
+.rp-chart-svg-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: visible;
+}
+
+.rp-growth-svg {
+  width: 100%;
+  height: auto;
+  min-height: 230px;
+  display: block;
+}
+
+.rp-grid-line {
+  stroke: var(--color-border);
+  stroke-width: 1;
+}
+
+.rp-tick-line {
+  stroke: var(--color-border-light);
+  stroke-width: 1;
+}
+
+.rp-axis-text {
+  font-size: 12px;
+  fill: var(--color-text-muted);
+  font-family: var(--font-body);
+}
+
+.rp-chart-point {
+  cursor: pointer;
+  outline: none;
+}
+
+.rp-point-outer {
+  transition: transform 0.2s, r 0.2s;
+  transform-origin: center;
+}
+
+.rp-chart-point:hover .rp-point-outer,
+.rp-chart-point:focus .rp-point-outer {
+  r: 9;
+  fill: rgba(29, 161, 242, 0.4);
+}
+
+/* ── Interactive Chart Tooltip ────────────────── */
+.rp-chart-tooltip {
+  position: absolute;
+  background: rgba(15, 17, 23, 0.95);
+  border: 1px solid var(--color-border-hover);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  box-shadow: var(--shadow-md);
+  pointer-events: none;
+  z-index: 20;
+  transition: opacity 0.15s ease;
+  min-width: 200px;
+  max-width: calc(100vw - 24px);
+  box-sizing: border-box;
+}
+
+.rp-tt-title {
+  font-size: 0.84375rem;
+  font-weight: var(--weight-bold);
+  color: var(--color-heading);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+.rp-tt-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 12.5px;
+  margin-bottom: 4px;
+}
+
+.rp-tt-label {
+  color: var(--color-text-secondary);
+}
+
+.rp-tt-val {
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+  font-size: 13px;
+}
+
+.rp-tt-val.accent {
+  color: var(--color-accent);
+}
+
+.rp-tt-val.profit {
+  color: var(--color-success);
+}
+
+/* ── Year-wise Growth Table ───────────────────── */
+.rp-table-section {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 0;
+  box-shadow: var(--shadow-xs);
+}
+
+[data-theme="dark"] .rp-table-section {
+  background: var(--liquid-glass-clear-bg, #1C1C1E);
+  border-color: var(--liquid-glass-clear-border, rgba(255, 255, 255, 0.10));
+  box-shadow: var(--liquid-glass-clear-highlight), 0 4px 20px -2px rgba(0, 0, 0, 0.35);
+}
+
+.rp-section-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.rp-section-heading-row h3 {
+  font-size: 1.125rem;
+  line-height: 1.3;
+  color: var(--color-heading);
+  margin: 0 0 4px 0;
+  letter-spacing: -0.014em;
+}
+
+.rp-subtext {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.rp-table-responsive {
+  width: 100%;
+  max-height: 480px;
+  overflow: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.rp-growth-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+  font-size: 0.9375rem;
+}
+
+.rp-growth-table thead,
+.rp-amort-table thead,
+.rp-tax-table thead {
+  background: var(--color-bg-alt);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.rp-growth-table th,
+.rp-amort-table th,
+.rp-tax-table th {
+  padding: 14px 18px;
+  font-weight: var(--weight-semibold);
+  font-size: 0.875rem;
+  color: var(--color-heading);
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+  background: var(--color-bg-alt);
+}
+
+.rp-growth-table td,
+.rp-amort-table td,
+.rp-tax-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+/* Sticky first column for effortless mobile scanning */
+@media (max-width: 768px) {
+  .rp-growth-table th:first-child,
+  .rp-growth-table td:first-child,
+  .rp-amort-table th:first-child,
+  .rp-amort-table td:first-child,
+  .rp-tax-table th:first-child,
+  .rp-tax-table td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--color-bg-alt);
+    box-shadow: 1px 0 0 var(--color-border);
+  }
+  .rp-growth-table thead th:first-child,
+  .rp-amort-table thead th:first-child,
+  .rp-tax-table thead th:first-child {
+    z-index: 6;
+    background: var(--color-bg-alt);
+  }
+  .rp-growth-table tr.rp-row-final td:first-child {
+    background: var(--color-surface-hover);
+  }
+  .rp-growth-table tbody tr:hover td:first-child {
+    background: var(--color-surface-hover);
+  }
+}
+
+.rp-growth-table tbody tr:hover {
+  background: var(--color-surface-hover);
+}
+
+.rp-row-final {
+  background: var(--color-surface-hover);
+  font-weight: var(--weight-semibold);
+}
+
+.rp-num {
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rp-num.accent {
+  color: var(--color-accent);
+}
+
+.rp-num.profit {
+  color: var(--color-success);
+}
+
+.rp-year-badge {
+  display: inline-block;
+  font-weight: var(--weight-semibold);
+  font-size: 0.9rem;
+  color: var(--color-heading);
+}
+
+.rp-pill-final {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 3px 8px;
+  background: var(--color-accent);
+  color: #ffffff;
+  font-size: 11px;
+  border-radius: var(--radius-xs);
+  text-transform: uppercase;
+  font-weight: var(--weight-bold);
+}
+
+/* ── Nepal Educational Note ──────────────────── */
+.rp-educational-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 18px 24px;
+  margin-top: 26px;
+}
+
+.rp-edu-text {
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+}
+
+.rp-edu-text strong {
+  color: var(--color-heading);
+}
+
+/* ── Future Calculators Section ──────────────── */
+.rp-future-section {
+  padding: 64px 0;
+}
+
+.rp-future-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 24px;
+}
+
+.rp-future-header h2 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1.15;
+  color: var(--color-heading);
+  margin-bottom: 8px;
+}
+
+.rp-future-header p {
+  color: var(--color-text-secondary);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.rp-calc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+@media (min-width: 1024px) {
+  .rp-calc-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.rp-calc-card {
+  background: var(--card-bg);
+  border: var(--card-border);
+  border-radius: var(--card-radius, 16px);
+  padding: var(--card-padding, 24px);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: border-color var(--duration-normal) var(--ease-apple),
+              transform var(--duration-normal) var(--ease-apple),
+              background-color var(--duration-normal) var(--ease-apple),
+              box-shadow var(--duration-normal) var(--ease-apple);
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--card-highlight), var(--card-shadow-3d);
+}
+
+.rp-calc-card.active-card {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .rp-calc-card.active-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--liquid-glass-border-focus);
+    background: var(--card-bg-hover);
+    box-shadow: var(--card-highlight), var(--card-shadow-3d-hover);
+  }
+
+  .rp-calc-card.active-card:hover .calc-arrow-btn {
+    transform: translateX(4px);
+    background: var(--color-accent);
+    color: #ffffff;
+    border-color: var(--color-accent);
+  }
+}
+
+.rp-calc-card.active-card:active {
+  transform: translateY(0px) scale(0.99);
+  box-shadow: var(--card-highlight), var(--card-shadow-3d-pressed);
+}
+
+.rp-calc-card-title {
+  font-size: 1.125rem;
+  font-weight: var(--weight-semibold);
+  color: var(--color-heading);
+  letter-spacing: -0.014em;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+.rp-calc-card-desc {
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  flex-grow: 1;
+  margin-bottom: 0;
+}
+
+/* ── Calculator Navigation Tabs ───────────────── */
+.rp-calc-nav-bar {
+  background: var(--liquid-glass-bg);
+  backdrop-filter: var(--liquid-glass-blur);
+  -webkit-backdrop-filter: var(--liquid-glass-blur);
+  border-bottom: 1px solid var(--liquid-glass-border);
+  box-shadow: var(--liquid-glass-highlight), var(--shadow-xs);
+  position: sticky;
+  top: var(--nav-height, 60px);
+  z-index: 40;
+  padding: 6px 0;
+  contain: paint;
+  transform: translateZ(0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.rp-calc-tabs-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  padding: 2px 16px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+.rp-calc-tabs-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.rp-calc-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: -0.008em;
+  padding: 5px 13px;
+  min-height: 32px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all var(--duration-fast) var(--ease-apple);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.rp-calc-tab-btn:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.035);
+  color: var(--color-heading);
+}
+
+[data-theme="dark"] .rp-calc-tab-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.rp-calc-tab-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.rp-calc-tab-btn.active {
+  background: #FFFFFF;
+  color: var(--color-heading, #1D1D1F);
+  font-weight: 600;
+  border-color: rgba(0, 0, 0, 0.04);
+  box-shadow: 0 1px 2.5px rgba(0, 0, 0, 0.08), 0 0.5px 1px rgba(0, 0, 0, 0.03);
+}
+
+[data-theme="dark"] .rp-calc-tab-btn.active {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.10);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.rp-tab-bullet {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  margin-right: 2px;
+  flex-shrink: 0;
+}
+
+.rp-calc-tab-btn.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.rp-calc-tab-btn.disabled:hover {
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-text-secondary);
+}
+
+.rp-calc-pane-header {
+  margin-bottom: var(--space-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.rp-pane-title {
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: var(--weight-bold);
+  color: var(--color-heading);
+  margin: 0 0 6px 0;
+  letter-spacing: -0.02em;
+}
+
+.rp-pane-desc {
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ── Rate Change Sensitivity Comparison ───────── */
+.rp-comparison-section {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 26px 28px;
+  margin-bottom: 32px;
+}
+
+.rp-comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+
+@media (max-width: 768px) {
+  .rp-comparison-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rp-comp-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+  transition: transform var(--duration-fast), border-color var(--duration-fast);
+}
+
+.rp-comp-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-border-hover);
+}
+
+.rp-comp-card.active {
+  background: var(--color-surface-elevated);
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.rp-comp-badge {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+}
+
+.rp-comp-rate {
+  font-size: 0.9375rem;
+  font-weight: 550;
+  color: var(--color-text-secondary);
+}
+
+.rp-comp-rate.accent {
+  color: var(--color-accent);
+}
+
+.rp-comp-emi {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--color-heading);
+}
+
+.rp-comp-emi.accent {
+  color: var(--color-accent);
+  text-shadow: none;
+}
+
+.rp-comp-diff {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.rp-comp-interest {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  padding-top: 10px;
+  border-top: 1px solid var(--color-divider);
+  margin-top: auto;
+}
+
+.rp-comp-interest strong {
+  color: var(--color-text);
+}
+
+.rp-edu-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 22px 24px;
+}
+
+.rp-edu-card h4 {
+  font-size: 1.0625rem;
+  font-weight: var(--weight-semibold);
+  color: var(--color-heading);
+  margin: 0 0 8px 0;
+}
+
+.rp-edu-card p {
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+.rp-edu-card strong {
+  color: var(--color-accent);
+}
+
+/* ── Amortization Table Specifics ─────────────── */
+.rp-amort-table td {
+  padding: 14px 18px;
+}
+
+/* ── SWP Frequency Switcher (Apple Segmented Glass Control) ── */
+.rp-freq-switch {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  background: var(--liquid-glass-subtle-bg);
+  backdrop-filter: var(--liquid-glass-subtle-blur);
+  -webkit-backdrop-filter: var(--liquid-glass-subtle-blur);
+  border: 1px solid var(--liquid-glass-subtle-border);
+  border-radius: var(--radius-full);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.45);
+  margin-top: 6px;
+}
+
+.rp-freq-btn {
+  flex: 1;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 550;
+  padding: 6px 14px;
+  min-height: 32px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-apple);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rp-freq-btn:hover {
+  color: var(--color-heading);
+  background: var(--liquid-glass-clear-hover);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.40);
+}
+
+.rp-freq-btn:active {
+  transform: scale(0.96);
+}
+
+.rp-freq-btn.active {
+  background: var(--raised-glass-bg);
+  border-color: var(--raised-glass-border);
+  color: var(--color-heading);
+  font-weight: var(--weight-semibold);
+  box-shadow: var(--raised-glass-highlight), var(--raised-glass-shadow);
+}
+
+/* ── SWP Withdrawal Sustainability Indicator ──── */
+.rp-sustainability-card {
+  border-radius: var(--radius-md);
+  padding: 18px 22px;
+  margin-bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1px solid transparent;
+  transition: all var(--duration-fast);
+}
+
+.rp-sustainability-card.sustainable {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.25);
+}
+
+.rp-sustainability-card.sustainable .rp-sustain-dot {
+  background: #10B981;
+}
+
+.rp-sustainability-card.sustainable .rp-sustain-title {
+  color: var(--color-success);
+}
+
+.rp-sustainability-card.monitor {
+  background: rgba(245, 158, 11, 0.1);
+  border-color: rgba(245, 158, 11, 0.25);
+}
+
+.rp-sustainability-card.monitor .rp-sustain-dot {
+  background: var(--color-warning);
+}
+
+.rp-sustainability-card.monitor .rp-sustain-title {
+  color: var(--color-warning);
+}
+
+.rp-sustainability-card.exhausted {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.rp-sustainability-card.exhausted .rp-sustain-dot {
+  background: var(--color-error);
+}
+
+.rp-sustainability-card.exhausted .rp-sustain-title {
+  color: var(--color-error);
+}
+
+.rp-sustain-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rp-sustain-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.rp-sustain-title {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.02em;
+}
+
+.rp-sustain-desc {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ── Danger & Exhaustion Styles ───────────────── */
+.text-danger {
+  color: var(--color-error) !important;
+}
+
+.rp-badge-danger {
+  background: rgba(239, 68, 68, 0.12);
+  color: var(--color-error);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-weight: var(--weight-semibold);
+}
+
+.rp-row-exhausted {
+  background: rgba(239, 68, 68, 0.05);
+}
+
+.rp-row-exhausted td {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* ── Tax Assessment Type Bar ─────────────────── */
+.rp-tax-type-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  padding-bottom: var(--space-5);
+  margin-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.rp-marital-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  background: var(--liquid-glass-subtle-bg);
+  backdrop-filter: var(--liquid-glass-subtle-blur);
+  -webkit-backdrop-filter: var(--liquid-glass-subtle-blur);
+  border: 1px solid var(--liquid-glass-subtle-border);
+  border-radius: var(--radius-full);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.45);
+}
+
+.rp-marital-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 550;
+  padding: 6px 14px;
+  min-height: 32px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-apple);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rp-marital-btn:hover {
+  color: var(--color-heading);
+  background: var(--liquid-glass-clear-hover);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.40);
+}
+
+.rp-marital-btn:active {
+  transform: scale(0.96);
+}
+
+.rp-marital-btn.active {
+  background: var(--raised-glass-bg);
+  border-color: var(--raised-glass-border);
+  color: var(--color-heading);
+  font-weight: var(--weight-semibold);
+  box-shadow: var(--raised-glass-highlight), var(--raised-glass-shadow);
+}
+
+.rp-tax-preset-btn {
+  background: var(--raised-glass-bg);
+  border: 1px solid var(--raised-glass-border);
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 550;
+  padding: 6px 14px;
+  min-height: 32px;
+  border-radius: var(--radius-full);
+  box-shadow: var(--raised-glass-highlight), var(--raised-glass-shadow);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-apple);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rp-tax-preset-btn:hover {
+  background: var(--raised-glass-bg-hover);
+  border-color: var(--raised-glass-border);
+  color: var(--color-heading);
+  transform: translateY(-1px);
+  box-shadow: var(--raised-glass-highlight), var(--raised-glass-shadow-hover);
+}
+
+.rp-tax-preset-btn:active {
+  transform: scale(0.96);
+  box-shadow: var(--raised-glass-shadow-pressed);
+}
+  transition: all var(--duration-fast);
+}
+
+.rp-tax-preset-btn:hover {
+  border-color: var(--color-border-hover);
+  color: var(--color-heading);
+  background: var(--color-surface-hover);
+}
+
+/* ── Collapsible Deductions Section ───────────── */
+.rp-deductions-container {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  margin-top: var(--space-4);
+  overflow: hidden;
+  transition: border-color var(--duration-fast);
+}
+
+.rp-deductions-container:hover {
+  border-color: var(--color-border-hover);
+}
+
+.rp-deductions-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.rp-chevron {
+  width: 18px;
+  height: 18px;
+  color: var(--color-text-secondary);
+  transition: transform var(--duration-fast);
+}
+
+.rp-deductions-toggle.open .rp-chevron {
+  transform: rotate(180deg);
+}
+
+.rp-deductions-panel {
+  padding: 18px 20px;
+  border-top: 1px solid var(--color-divider);
+  background: var(--color-surface);
+}
+
+.rp-ded-subtext {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  margin: 0 0 16px 0;
+  line-height: 1.6;
+}
+
+.rp-ded-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  min-height: 44px;
+}
+
+.rp-ded-field .rp-field-label {
+  flex: 1;
+  margin: 0;
+}
+
+.rp-ded-hint {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  font-style: italic;
+  margin-top: 4px;
+}
+
+/* ── Tax Breakdown Table ──────────────────────── */
+.rp-tax-table td {
+  padding: 14px 18px;
+}
+
+.rp-slab-active {
+  background: rgba(29, 161, 242, 0.06);
+}
+
+.rp-slab-inactive {
+  opacity: 0.75;
+}
+
+.rp-tax-rate-pill {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+  padding: 3px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-text-secondary);
+}
+
+.rp-tax-rate-pill.active {
+  background: rgba(245, 158, 11, 0.18);
+  color: var(--color-warning);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+/* ── NEPSE Share Calculator Sub-Tabs (Apple Segmented Style) ──── */
+.rp-share-subtabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: rgba(0, 0, 0, 0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: var(--radius-full, 9999px);
+  box-shadow: inset 0 0.5px 1px rgba(0, 0, 0, 0.04);
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  flex-wrap: nowrap;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 24px;
+}
+.rp-share-subtabs::-webkit-scrollbar {
+  display: none;
+}
+
+[data-theme="dark"] .rp-share-subtabs {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0.5px 1px rgba(0, 0, 0, 0.25);
+}
+
+.rp-subtab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: -0.008em;
+  padding: 5px 14px;
+  min-height: 32px;
+  border-radius: var(--radius-full, 9999px);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all var(--duration-fast) var(--ease-apple);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.rp-subtab-btn:hover {
+  background: rgba(0, 0, 0, 0.035);
+  color: var(--color-heading);
+}
+
+[data-theme="dark"] .rp-subtab-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.rp-subtab-btn.active {
+  background: #FFFFFF;
+  color: var(--color-heading, #1D1D1F);
+  font-weight: 600;
+  border-color: rgba(0, 0, 0, 0.04);
+  box-shadow: 0 1px 2.5px rgba(0, 0, 0, 0.08), 0 0.5px 1px rgba(0, 0, 0, 0.03);
+}
+
+[data-theme="dark"] .rp-subtab-btn.active {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.10);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.rp-kitta-btn {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 550;
+  padding: 6px 14px;
+  min-height: 32px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--duration-fast);
+}
+
+.rp-kitta-btn:hover {
+  border-color: var(--color-border-hover);
+  color: var(--color-heading);
+  background: var(--color-surface-hover);
+}
+
+/* ── WACC Specifics ───────────────────────────── */
+.rp-wacc-table td {
+  padding: 14px 18px;
+  vertical-align: middle;
+}
+
+.rp-wacc-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+
+@media (max-width: 900px) {
+  .rp-wacc-summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 540px) {
+  .rp-wacc-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Fixed Deposit & RD Sub-Tabs ──────────────── */
+.rp-fdrd-subtabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: rgba(0, 0, 0, 0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: var(--radius-full, 9999px);
+  box-shadow: inset 0 0.5px 1px rgba(0, 0, 0, 0.04);
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  flex-wrap: nowrap;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 24px;
+}
+.rp-fdrd-subtabs::-webkit-scrollbar {
+  display: none;
+}
+
+[data-theme="dark"] .rp-fdrd-subtabs {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0.5px 1px rgba(0, 0, 0, 0.25);
+}
+
+.rp-fdrd-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: -0.008em;
+  padding: 5px 14px;
+  min-height: 32px;
+  border-radius: var(--radius-full, 9999px);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all var(--duration-fast) var(--ease-apple);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.rp-fdrd-tab-btn:hover {
+  background: rgba(0, 0, 0, 0.035);
+  color: var(--color-heading);
+}
+
+[data-theme="dark"] .rp-fdrd-tab-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.rp-fdrd-tab-btn.active {
+  background: #FFFFFF;
+  color: var(--color-heading, #1D1D1F);
+  font-weight: 600;
+  border-color: rgba(0, 0, 0, 0.04);
+  box-shadow: 0 1px 2.5px rgba(0, 0, 0, 0.08), 0 0.5px 1px rgba(0, 0, 0, 0.03);
+}
+
+[data-theme="dark"] .rp-fdrd-tab-btn.active {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.10);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+/* ── FD vs SIP Educational Comparison Card ─────── */
+.rp-fd-sip-compare-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 22px 26px;
+  margin-top: 22px;
+  transition: border-color var(--duration-fast);
+}
+
+.rp-fd-sip-compare-card:hover {
+  border-color: var(--color-border-hover);
+}
+
+.rp-compare-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+  border: 1px solid rgba(29, 161, 242, 0.25);
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  margin-bottom: 8px;
+}
+
+.rp-compare-title {
+  font-size: 1rem;
+  font-weight: var(--weight-semibold);
+  color: var(--color-heading);
+  margin-bottom: 14px;
+}
+
+.rp-compare-stats {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: var(--color-surface-hover);
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  margin-bottom: 14px;
+}
+
+.rp-compare-stat {
+  flex: 1;
+}
+
+.rp-compare-arrow {
+  color: var(--color-text-secondary);
+  font-size: 1.125rem;
+}
+
+.rp-compare-val {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: var(--weight-bold);
+  color: var(--color-heading);
+  margin-top: 4px;
+}
+
+.rp-compare-note {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+/* ── Retirement & Goal Planner Sub-Tabs (Apple Segmented Style) ─ */
+.rp-retire-subtabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: rgba(0, 0, 0, 0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: var(--radius-full, 9999px);
+  box-shadow: inset 0 0.5px 1px rgba(0, 0, 0, 0.04);
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  flex-wrap: nowrap;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 24px;
+}
+.rp-retire-subtabs::-webkit-scrollbar {
+  display: none;
+}
+
+[data-theme="dark"] .rp-retire-subtabs {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0.5px 1px rgba(0, 0, 0, 0.25);
+}
+
+.rp-retire-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: -0.008em;
+  padding: 5px 14px;
+  min-height: 32px;
+  border-radius: var(--radius-full, 9999px);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all var(--duration-fast) var(--ease-apple);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.rp-retire-tab-btn:hover {
+  background: rgba(0, 0, 0, 0.035);
+  color: var(--color-heading);
+}
+
+[data-theme="dark"] .rp-retire-tab-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.rp-retire-tab-btn.active {
+  background: #FFFFFF;
+  color: var(--color-heading, #1D1D1F);
+  font-weight: 600;
+  border-color: rgba(0, 0, 0, 0.04);
+  box-shadow: 0 1px 2.5px rgba(0, 0, 0, 0.08), 0 0.5px 1px rgba(0, 0, 0, 0.03);
+}
+
+[data-theme="dark"] .rp-retire-tab-btn.active {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.10);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.rp-goal-preset-btn {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 550;
+  padding: 6px 14px;
+  min-height: 32px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--duration-fast);
+}
+
+.rp-goal-preset-btn:hover {
+  border-color: var(--color-border-hover);
+  color: var(--color-heading);
+  background: var(--color-surface-hover);
+}
+
+/* ── Goal Progress Bar Graphic ────────────────── */
+.rp-goal-progress-wrap {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 18px 22px;
+}
+
+.rp-goal-progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.rp-goal-bar-track {
+  display: flex;
+  height: 16px;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
+  margin-bottom: 18px;
+}
+
+.rp-goal-bar-seg {
+  height: 100%;
+  transition: width var(--duration-normal) ease;
+}
+
+.rp-goal-legend-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.rp-goal-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+}
+
+.rp-goal-legend-item .rp-legend-amount {
+  margin-left: auto;
+  font-weight: var(--weight-semibold);
+  font-family: var(--font-display);
+}
+
+/* ── Accessibility & Production Readiness Polish ── */
+
+/* High-Visibility Focus Indicators for Keyboard Navigation */
+.rp-calc-tab-btn:focus-visible,
+.rp-share-subtab-btn:focus-visible,
+.rp-fdrd-tab-btn:focus-visible,
+.rp-retire-tab-btn:focus-visible,
+.rp-goal-preset-btn:focus-visible,
+.rp-loan-type-chip:focus-visible,
+.rp-time-btn:focus-visible,
+.rp-status-btn:focus-visible,
+.rp-cgt-btn:focus-visible,
+.rp-switch-calc-btn:focus-visible,
+.rp-btn-reset:focus-visible,
+.rp-unit-btn:focus-visible,
+.rp-kitta-btn:focus-visible,
+.rp-preset-btn:focus-visible,
+.rp-tax-preset-btn:focus-visible,
+.rp-cagr-mode-btn:focus-visible,
+.rp-cagr-quick-btn:focus-visible,
+.rp-deductions-toggle:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--color-accent) !important;
+  outline-offset: 2px !important;
+}
+
+.rp-number-input:focus-visible {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.rp-slider:focus-visible,
+.rp-range-slider:focus-visible {
+  outline: 2px solid var(--color-accent) !important;
+  outline-offset: 4px !important;
+  border-radius: var(--radius-full);
+}
+
+@media (max-width: 768px) {
+  /* ── Mobile Layout & Hero Polish ─────────────── */
+  .rp-hub-hero {
+    padding: 24px 0 16px;
+  }
+  .rp-hub-badge {
+    margin-bottom: 12px;
+  }
+  .rp-hub-title {
+    font-size: clamp(1.5rem, 6.2vw, 2rem);
+    line-height: 1.15;
+    text-wrap: balance;
+    margin-bottom: 8px;
+  }
+  .rp-hub-desc {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .rp-calc-section-active {
+    padding: 16px 0 32px;
+  }
+
+  /* ── Pane Header & Hierarchy ─────────────────── */
+  .rp-calc-pane-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .rp-pane-title {
+    font-size: clamp(1.25rem, 5vw, 1.5rem);
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  .rp-pane-desc {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  /* ── Standardized Card Padding & Radius ─────── */
+  .rp-calc-controls-card,
+  .rp-donut-card,
+  .rp-summary-flow-card,
+  .rp-growth-chart-container,
+  .rp-table-section,
+  .rp-ltv-card,
+  .rp-cagr-nepal-examples,
+  .rp-nepal-context-box {
+    padding: 16px;
+    border-radius: 16px;
+    border: 1px solid var(--color-border);
+    margin-bottom: 16px;
+  }
+  .rp-calc-layout {
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .rp-stat-card {
+    padding: 16px;
+    border-radius: 16px;
+    border: 1px solid var(--color-border);
+    margin-bottom: 0;
+  }
+  .rp-calc-controls-card {
+    gap: 16px;
+  }
+  .rp-calc-card-header {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 12px;
+  }
+
+  .rp-educational-note {
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid var(--color-border);
+    margin-top: 16px;
+    gap: 12px;
+  }
+  .rp-edu-text {
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+
+  /* ── Input Readability & Touch Targets ───────── */
+  .rp-number-input,
+  .rp-dir-search-input {
+    font-size: 16px !important; /* Prevents iOS Safari auto-zoom on input focus */
+    font-weight: 600;
+  }
+  .rp-input-affix-wrap {
+    min-height: 48px;
+    padding: 0 12px;
+    border-radius: var(--radius-md);
+  }
+  .rp-affix {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .rp-field-label {
+    font-size: 0.9375rem;
+    font-weight: 600;
+  }
+  .rp-range-ticks,
+  .rp-slider-track-labels {
+    font-size: 0.75rem;
+  }
+  .rp-range-slider::-webkit-slider-thumb,
+  .rp-slider::-webkit-slider-thumb {
+    width: 24px;
+    height: 24px;
+  }
+  .rp-range-slider::-moz-range-thumb,
+  .rp-slider::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+  }
+
+  /* ── Button Usability & 44px Touch Heights ───── */
+  .rp-calc-tab-btn,
+  .rp-loan-tab-btn,
+  .rp-fdrd-tab-btn,
+  .rp-retire-tab-btn,
+  .rp-subtab-btn,
+  .rp-preset-btn,
+  .rp-tax-preset-btn,
+  .rp-goal-preset-btn,
+  .rp-unit-btn,
+  .rp-kitta-btn,
+  .rp-cagr-quick-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    font-size: 0.875rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .rp-calc-scroll-btn {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+  }
+
+  /* ── Results & Stat Cards ───────────────────── */
+  .rp-calc-results-card {
+    gap: 16px;
+  }
+  .rp-stat-card {
+    min-height: 88px;
+  }
+  .rp-stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+  }
+  .rp-stat-value {
+    font-size: clamp(1.25rem, 4.8vw, 1.4rem);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .rp-stat-card.maturity {
+    padding: 16px;
+  }
+  .rp-stat-value.maturity-large {
+    font-size: clamp(1.5rem, 6vw, 1.9rem);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+  }
+  .rp-donut-card {
+    gap: 16px;
+    margin-bottom: 0;
+  }
+  .rp-growth-svg {
+    min-height: 180px;
+  }
+
+  /* ── Investment Journey Flow ────────────────── */
+  .rp-flow-chain {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .rp-flow-step {
+    min-width: 0;
+    width: 100%;
+    padding: 16px;
+    border-radius: 12px;
+  }
+  .rp-flow-arrow {
+    text-align: center;
+    transform: rotate(90deg);
+    margin: 4px 0;
+    font-size: 1.1rem;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ── Tables on Mobile ───────────────────────── */
+  .rp-table-section {
+    padding: 16px;
+    margin-bottom: 0;
+  }
+  .rp-section-heading-row {
+    margin-bottom: 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .rp-section-heading-row h3 {
+    font-size: 1.125rem;
+  }
+  .rp-table-responsive {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+  .rp-growth-table th,
+  .rp-growth-table td,
+  .rp-amort-table th,
+  .rp-amort-table td,
+  .rp-tax-table th,
+  .rp-tax-table td {
+    padding: 12px 10px;
+    font-size: 0.8125rem;
+  }
+  .rp-year-badge {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    font-weight: 600;
+  }
+  .rp-growth-table th:first-child,
+  .rp-growth-table td:first-child,
+  .rp-amort-table th:first-child,
+  .rp-amort-table td:first-child,
+  .rp-tax-table th:first-child,
+  .rp-tax-table td:first-child {
+    background: #FFFFFF !important;
+    box-shadow: 1px 0 0 rgba(0, 0, 0, 0.08);
+  }
+  .rp-num {
+    font-size: 0.8125rem;
+  }
+
+  .rp-goal-legend-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  /* ── Segmented Control Button Wrapping ───────── */
+  .rp-tax-type-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .rp-marital-switch {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    width: 100%;
+  }
+  .rp-marital-btn {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+    min-height: 40px;
+  }
+  .rp-tax-type-bar .rp-badge {
+    align-self: flex-start;
+    margin-left: 0 !important;
+  }
+
+  /* Compounding Frequency & Classification: 2x2 grid */
+  [aria-label="FD Compounding Frequency"],
+  [aria-label="Holding Period"],
+  [aria-label="Investor Type"] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+  }
+  .rp-freq-btn {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 8px 10px;
+    font-size: 0.78125rem;
+  }
+}
+
+@media (max-width: 540px) {
+  .rp-field-top,
+  .rp-ded-field {
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .rp-field-top .rp-input-affix-wrap,
+  .rp-ded-field .rp-input-affix-wrap {
+    width: 100%;
+  }
+  .rp-results-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .rp-stat-card.span-2 {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 420px) {
+  /* Holding Period with detailed text stacks cleanly on narrow screens */
+  [aria-label="Holding Period"],
+  [aria-label="Investor Type"] {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Part 9: Loan Calculators Sub-Tabs & Styling ───── */
+.rp-loan-tabs-nav {
+  margin-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 14px;
+}
+
+.rp-loan-tabs-list {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  background: rgba(0, 0, 0, 0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: var(--radius-full, 9999px);
+  box-shadow: inset 0 0.5px 1px rgba(0, 0, 0, 0.04);
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  flex-wrap: nowrap;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.rp-loan-tabs-list::-webkit-scrollbar {
+  display: none;
+}
+
+[data-theme="dark"] .rp-loan-tabs-list {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 0.5px 1px rgba(0, 0, 0, 0.25);
+}
+
+.rp-loan-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: -0.008em;
+  padding: 5px 14px;
+  min-height: 32px;
+  border-radius: var(--radius-full, 9999px);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all var(--duration-fast) var(--ease-apple);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.rp-loan-tab-btn:hover {
+  background: rgba(0, 0, 0, 0.035);
+  color: var(--color-heading);
+}
+
+[data-theme="dark"] .rp-loan-tab-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.rp-loan-tab-btn.active {
+  background: #FFFFFF;
+  color: var(--color-heading, #1D1D1F);
+  font-weight: 600;
+  border-color: rgba(0, 0, 0, 0.04);
+  box-shadow: 0 1px 2.5px rgba(0, 0, 0, 0.08), 0 0.5px 1px rgba(0, 0, 0, 0.03);
+}
+
+[data-theme="dark"] .rp-loan-tab-btn.active {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.10);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.rp-loan-subpane {
+  display: block;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+/* ── LTV Health Indicator & Meter ─────────────────── */
+.rp-ltv-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 22px 26px;
+  margin-top: 24px;
+  margin-bottom: 24px;
+}
+
+.rp-ltv-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.rp-ltv-title-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.rp-ltv-title {
+  font-size: 0.9375rem;
+  font-weight: var(--weight-semibold);
+  color: var(--color-heading);
+}
+
+.rp-ltv-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: var(--radius-full);
+  font-size: 0.8125rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.02em;
+}
+
+.rp-ltv-badge.rp-ltv-green {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--color-success);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.rp-ltv-badge.rp-ltv-yellow {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--color-warning);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+
+.rp-ltv-badge.rp-ltv-red {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--color-error);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+.rp-ltv-meter-track {
+  position: relative;
+  width: 100%;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.09);
+  border-radius: 6px;
+  margin-top: 18px;
+  margin-bottom: 14px;
+  overflow: visible;
+}
+
+.rp-ltv-meter-fill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.rp-ltv-threshold {
+  position: absolute;
+  top: -20px;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+.rp-ltv-threshold::after {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  width: 1px;
+  height: 15px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.rp-ltv-threshold.mark-70 {
+  left: 70%;
+}
+
+.rp-ltv-threshold.mark-85 {
+  left: 85%;
+}
+
+.rp-ltv-legend {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.rp-ltv-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rp-ltv-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.rp-ltv-dot.green {
+  background: #10b981;
+  box-shadow: 0 0 6px #10b981;
+}
+
+.rp-ltv-dot.yellow {
+  background: #f59e0b;
+  box-shadow: 0 0 6px #f59e0b;
+}
+
+.rp-ltv-dot.red {
+  background: #ef4444;
+  box-shadow: 0 0 6px #ef4444;
+}
+
+.rp-ltv-desc {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin: 0 0 10px 0;
+}
+
+.rp-ltv-disclaimer {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+/* ── Quick Tenure Comparison ──────────────────────── */
+.rp-tenure-comp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 768px) {
+  .rp-tenure-comp-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rp-comp-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.rp-comp-card:hover {
+  border-color: var(--color-border-hover);
+  transform: translateY(-2px);
+}
+
+.rp-comp-card.current-active {
+  border-color: var(--color-accent);
+  background: var(--color-surface-elevated);
+  box-shadow: var(--shadow-sm);
+}
+
+.rp-comp-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.rp-comp-years {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: var(--weight-bold);
+  color: var(--color-heading);
+}
+
+.rp-comp-metric {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  padding: 6px 0;
+}
+
+.rp-comp-label {
+  color: var(--color-text-secondary);
+}
+
+.rp-comp-val {
+  font-weight: var(--weight-semibold);
+  color: var(--color-text);
+}
+
+.rp-comp-foot {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--color-border);
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+.rp-tradeoff-note {
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+/* ── Vehicle Type Selector ────────────────────────── */
+.rp-vtype-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.rp-vtype-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 550;
+  padding: 8px 16px;
+  min-height: 36px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.rp-vtype-btn:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-heading);
+  border-color: var(--color-border-hover);
+}
+
+.rp-vtype-btn.active {
+  background: var(--color-surface-elevated);
+  color: var(--color-heading);
+  border-color: var(--color-border-hover);
+  box-shadow: var(--shadow-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.rp-vtype-context-note {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  margin-top: 6px;
+}
+
+.rp-loan-tab-btn:focus-visible,
+.rp-vtype-btn:focus-visible {
+  outline: 2px solid var(--color-accent) !important;
+  outline-offset: 2px !important;
+}
+
+/* ── Part 10: CAGR & Investment Growth Calculator ── */
+.rp-cagr-mode-nav {
+  margin-bottom: var(--space-6);
+}
+
+.rp-cagr-mode-switch {
+  display: inline-flex;
+  background: var(--liquid-glass-subtle-bg);
+  backdrop-filter: var(--liquid-glass-subtle-blur);
+  -webkit-backdrop-filter: var(--liquid-glass-subtle-blur);
+  padding: 4px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--liquid-glass-subtle-border);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.45);
+  gap: 6px;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.rp-cagr-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  min-height: 42px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 550;
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-apple);
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rp-cagr-mode-btn:hover {
+  color: var(--color-heading);
+  background: var(--liquid-glass-clear-hover);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.40);
+}
+
+.rp-cagr-mode-btn:active {
+  transform: scale(0.97);
+}
+
+.rp-cagr-mode-btn.active {
+  background: var(--raised-glass-bg);
+  color: var(--color-heading);
+  border-color: var(--raised-glass-border);
+  box-shadow: var(--raised-glass-highlight), var(--raised-glass-shadow);
+  font-weight: var(--weight-semibold);
+}
+
+.rp-mode-sub {
+  font-size: 0.75rem;
+  opacity: 0.8;
+  font-weight: normal;
+}
+
+@media (max-width: 600px) {
+  .rp-cagr-mode-switch {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 8px;
+  }
+  .rp-cagr-mode-btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+    padding: 10px 14px;
+    font-size: 0.875rem;
+  }
+}
+
+.rp-cagr-duration-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.rp-cagr-dur-col .rp-input-affix-wrap {
+  width: 100%;
+}
+
+.rp-cagr-quick-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: 0.75rem;
+  font-weight: 550;
+  padding: 5px 12px;
+  min-height: 28px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.rp-cagr-quick-btn:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-heading);
+}
+
+.rp-cagr-quick-btn.active {
+  background: var(--color-surface-elevated);
+  border-color: var(--color-border-hover);
+  color: var(--color-heading);
+  font-weight: var(--weight-semibold);
+}
+
+/* Milestones Grid */
+.rp-cagr-milestone-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+
+@media (max-width: 900px) {
+  .rp-cagr-milestone-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 540px) {
+  .rp-cagr-milestone-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rp-cagr-milestone-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+  transition: border-color var(--duration-fast) var(--ease-out);
+  position: relative;
+  overflow: hidden;
+}
+
+.rp-cagr-milestone-card:hover {
+  border-color: var(--color-border-hover);
+}
+
+.rp-ms-year-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  margin-bottom: 8px;
+}
+
+.rp-ms-val {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-heading);
+  margin-bottom: 4px;
+}
+
+.rp-ms-sub {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 6px;
+}
+
+.rp-ms-multiple {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+}
+
+.rp-cagr-disclaimer-note {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-top: 14px;
+  line-height: 1.5;
+}
+
+/* 3-Way Comparison Grid */
+.rp-cagr-comp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+
+@media (max-width: 768px) {
+  .rp-cagr-comp-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rp-cagr-comp-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 22px 26px;
+  transition: all var(--duration-fast) var(--ease-out);
+  position: relative;
+}
+
+.rp-cagr-comp-card:hover {
+  border-color: var(--color-border-hover);
+  transform: translateY(-2px);
+}
+
+.rp-cagr-comp-card.is-winner {
+  border-color: var(--color-success);
+  background: var(--color-surface-hover);
+  box-shadow: 0 0 16px rgba(36, 138, 61, 0.15);
+}
+
+.rp-comp-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  gap: 10px;
+}
+
+.rp-comp-asset-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rp-comp-name {
+  font-family: var(--font-heading);
+  font-size: 0.9375rem;
+  font-weight: var(--weight-semibold);
+  color: var(--color-heading);
+}
+
+.rp-cagr-winner-badge {
+  background: rgba(16, 185, 129, 0.18);
+  color: var(--color-success);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  font-size: 0.75rem;
+  font-weight: var(--weight-bold);
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+.rp-comp-cagr-val {
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: var(--weight-extrabold);
+  color: var(--color-heading);
+  margin-bottom: 18px;
+  line-height: 1;
+}
+
+.rp-comp-cagr-val.accent {
+  color: var(--color-success);
+}
+
+.rp-comp-stats-table {
+  border-top: 1px solid var(--color-border);
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rp-comp-stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+}
+
+.rp-comp-stat-row .rp-num {
+  font-family: var(--font-mono);
+  color: var(--color-text);
+  font-weight: var(--weight-medium);
+}
+
+.rp-nepal-ex-item {
+  background: var(--color-surface-hover);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+.rp-nepal-ex-item p {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Bar Chart Legend */
+.rp-cagr-bar-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.rp-cagr-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+}
+
+.rp-cagr-point:focus {
+  outline: 2px solid var(--color-accent);
+}
+
+.rp-preset-title {
+  font-size: 0.8125rem;
+  font-weight: var(--weight-semibold);
+  color: var(--color-heading);
+  letter-spacing: 0.02em;
+}
+
+.rp-preset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 550;
+  padding: 7px 16px;
+  min-height: 34px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.rp-preset-btn:hover {
+  background: var(--color-surface-hover);
+  color: var(--color-heading);
+  border-color: var(--color-border-hover);
+  transform: translateY(-1px);
+}
+
+.rp-preset-btn.active {
+  background: var(--color-surface-elevated);
+  border-color: var(--color-border-hover);
+  color: var(--color-heading);
+  box-shadow: var(--shadow-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.rp-preset-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Nepal Macro Context Box */
+.rp-nepal-context-box {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-accent);
+  border-radius: var(--radius-lg);
+  padding: 24px 28px;
+  margin-top: 26px;
+}
+
+.rp-context-desc {
+  font-size: 0.9375rem;
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+  margin: 0 0 18px 0;
+}
+
+.rp-inf-point:focus {
+  outline: 2px solid #F59E0B;
+}
+
+/* ==============================================================================
+   PART 12: DUAL-THEME PERFECTION & MOBILE EXCELLENCE (RELEASE CANDIDATE PASS)
+   Apple Design System Alignment: Light & Dark Mode Contrast, 320px-768px Touch
+   ============================================================================== */
+
+/* ── Donut Chart Track Stroke Default ────────────────────── */
+.rp-donut-track {
+  stroke: rgba(255, 255, 255, 0.08);
+}
+
+.rp-donut-invested {
+  stroke: #2a3b5c;
+}
+
+/* ── Light Mode Chart & Surface Refinements ──────────────── */
+[data-theme="light"] .rp-donut-track {
+  stroke: rgba(0, 0, 0, 0.07);
+}
+
+[data-theme="light"] .rp-donut-invested {
+  stroke: #8E8E93;
+}
+
+[data-theme="light"] .rp-chart-line-invested {
+  stroke: #6E6E73;
+}
+
+[data-theme="light"] .rp-grid-line {
+  stroke: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .rp-tick-line {
+  stroke: rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="light"] .rp-axis-text {
+  fill: #6E6E73;
+}
+
+[data-theme="light"] .rp-chart-tooltip {
+  background: rgba(255, 255, 255, 0.97);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.1);
+  color: #1D1D1F;
+}
+
+[data-theme="light"] .rp-tt-title {
+  color: #1D1D1F;
+  border-bottom-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .rp-tt-label {
+  color: #56565C;
+}
+
+[data-theme="light"] .rp-tt-val {
+  color: #1D1D1F;
+}
+
+[data-theme="light"] .rp-input-affix-wrap {
+  background: rgba(255, 255, 255, 0.70);
+  border-color: var(--liquid-glass-border);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.03), 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+[data-theme="light"] .rp-input-affix-wrap:focus-within {
+  background: rgba(255, 255, 255, 0.90);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(29, 161, 242, 0.18), inset 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+[data-theme="light"] .rp-calc-nav-bar {
+  background: var(--liquid-glass-bg);
+  border-bottom-color: var(--liquid-glass-border);
+}
+
+[data-theme="light"] .rp-calc-tab-btn.active {
+  background: #FFFFFF;
+  color: #1D1D1F;
+  border-color: rgba(0, 0, 0, 0.04);
+  box-shadow: 0 1px 2.5px rgba(0, 0, 0, 0.08), 0 0.5px 1px rgba(0, 0, 0, 0.03);
+}
+
+[data-theme="light"] .rp-summary-flow-card {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid var(--liquid-glass-border);
+  box-shadow: var(--liquid-glass-highlight), var(--liquid-glass-shadow-sm);
+}
+
+[data-theme="light"] .rp-legend-dot.dot-invested {
+  background: #8E8E93;
+  border-color: #6E6E73;
+}
+
+/* ── Mobile-First Touch Ergonomics (320px-480px) ─────────── */
+@media (max-width: 480px) {
+  .rp-field-top {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    min-height: auto;
+  }
+
+  .rp-field-top .rp-field-label {
+    width: 100%;
+    margin-bottom: 2px;
+  }
+
+  .rp-field-top .rp-input-affix-wrap {
+    width: 100%;
+    min-width: 100%;
+  }
+
+  .rp-range-slider,
+  .rp-slider {
+    height: 6px;
+  }
+
+  .rp-range-slider::-webkit-slider-thumb,
+  .rp-slider::-webkit-slider-thumb {
+    width: 22px;
+    height: 22px;
+  }
+
+  .rp-range-slider::-moz-range-thumb,
+  .rp-slider::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+  }
+
+  .rp-stat-value.maturity-large {
+    font-size: clamp(1.35rem, 5.5vw, 2.1rem);
+  }
+
+  .rp-calc-wrapper {
+    padding: 16px 12px;
+  }
+
+  .rp-calc-controls-card {
+    padding: 18px 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .rp-calc-wrapper {
+    padding: 10px 8px;
+    border-radius: 12px;
+  }
+
+  .rp-calc-controls-card,
+  .rp-calc-results-card {
+    padding: 14px 10px;
+    min-width: 0;
+  }
+
+  .rp-calc-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rp-freq-switch {
+    grid-template-columns: 1fr;
+  }
+
+  .rp-stat-card {
+    padding: 14px 12px;
+    min-width: 0;
+  }
+}
+
+/* ── Calculator Directory Category Filter Bar ──── */
+.rp-directory-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 auto 32px auto;
+  max-width: 900px;
+}
+
+.rp-dir-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-apple);
+  white-space: nowrap;
+}
+
+.rp-dir-filter-btn:hover {
+  color: var(--color-heading);
+  border-color: var(--color-accent);
+  background: var(--color-surface-hover);
+}
+
+.rp-dir-filter-btn.active {
+  color: #ffffff;
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(29, 161, 242, 0.35);
+}
+
+.rp-calc-card[data-category] {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rp-calc-tab-btn,
+  .rp-loan-tab-btn,
+  .rp-subtab-btn,
+  .rp-fdrd-tab-btn,
+  .rp-retire-tab-btn {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* ==============================================================================
+   LIQUID GLASS v4.0 — COMPLETE CALCULATOR SUITE REDESIGN
+   Inspired by bilalgursen/liquid-glass v4.0 (liquidglass.onemorethink.dev)
+   - Frosted / hybrid / clear adaptive glass material hierarchy
+   - Floating glass Tab Bar with spring-animated travelling GlassLens
+   - Sleek resting RangeSlider pill -> clear refractive lens while dragging
+   - Blue-tinted luminous focal Maturity Hero Card
+   - Cohesive GlassButtonGroup presets & GlassSearch directory bar
+   - Open ambient canvas (no outer nested box soup), sticky results column
+   ============================================================================== */
+
+/* ── Atmospheric Ambient Backdrop for True Glass Refraction ── */
+#calculators-hero,
+.rp-calc-section-active,
+.rp-future-section {
+  position: relative;
+  z-index: 1;
+}
+
+#calculator-display-section,
+#future-calculators,
+.rp-calc-pane {
+  scroll-margin-top: calc(var(--nav-height, 60px) + 86px);
+}
+
+html:not([data-theme="dark"]) body:has(#calculators-hero) {
+  background-color: #FFFFFF;
+  background-image: none;
+  background-attachment: scroll;
+}
+
+[data-theme="dark"] body:has(#calculators-hero) {
+  background-color: #050912;
+  background-image: none;
+  background-attachment: scroll;
+}
+
+html:not([data-theme="dark"]) body:has(#calculators-hero)::before,
+[data-theme="dark"] body:has(#calculators-hero)::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+html:not([data-theme="dark"]) body:has(#calculators-hero)::before {
+  display: none;
+}
+
+[data-theme="dark"] body:has(#calculators-hero)::before {
+  background:
+    radial-gradient(60% 42% at 14% 8%, rgba(0, 113, 227, 0.09) 0%, rgba(0, 113, 227, 0) 66%),
+    radial-gradient(48% 36% at 86% 14%, rgba(102, 92, 255, 0.06) 0%, rgba(102, 92, 255, 0) 68%),
+    #050912;
+}
+
+/* Pure white footer and neutral content-glass tokens on /calculators (light mode only) */
+html:not([data-theme="dark"]) body:has(#calculators-hero) .footer {
+  background: #FFFFFF;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-top: 1px solid var(--color-border);
+  box-shadow: none;
+}
+
+html:not([data-theme="dark"]) body.is-calculators-v4.is-content-glass-page,
+html:not([data-theme="dark"]) body:has(#calculators-hero).is-content-glass-page {
+  --cg-bg: #FFFFFF;
+  --cg-nested: #FFFFFF;
+  --cg-pill: #FFFFFF;
+  --cg-border: rgba(0, 0, 0, 0.08);
+  --cg-border-hover: rgba(0, 113, 227, 0.35);
+  --cg-blur: none;
+  --cg-blur-soft: none;
+  --cg-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  --cg-shadow-hover: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+html:not([data-theme="dark"]) body:has(#calculators-hero) .rp-flow-step.highlight {
+  background: #FFFFFF;
+  border-color: rgba(0, 113, 227, 0.35);
+  box-shadow: none;
+}
+
+html:not([data-theme="dark"]) body:has(#calculators-hero) .rp-table-section {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: var(--shadow-xs);
+}
+
+/* ── Editorial Airy Hero ── */
+.rp-hub-hero {
+  background: #FFFFFF;
+  border-bottom: none;
+  padding: 48px 0 32px;
+}
+
+.rp-hub-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--color-text-secondary);
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 9999px;
+  margin-bottom: 16px;
+}
+
+[data-theme="dark"] .rp-hub-badge {
+  color: rgba(241, 245, 249, 0.92);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.22),
+    0 8px 24px -8px rgba(0, 0, 0, 0.55);
+}
+
+.rp-hub-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #0071E3;
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .rp-hub-badge-dot {
+  background: #38A8FF;
+  box-shadow: 0 0 0 3px rgba(56, 168, 255, 0.24);
+}
+
+.rp-hub-title {
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.rp-hub-desc {
+  max-width: 60ch;
+  font-size: clamp(1rem, 1.25vw, 1.0625rem);
+  line-height: 1.5;
+  letter-spacing: -0.008em;
+}
+
+/* ── Floating Tab Bar ── */
+.rp-calc-nav-bar {
+  position: sticky;
+  top: var(--nav-height, 54px);
+  z-index: 42;
+  background: #FFFFFF;
+  border: none;
+  box-shadow: none;
+  padding: 8px 0 16px;
+  pointer-events: none;
+  contain: none;
+}
+
+.rp-calc-nav-shell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 4px;
+  border-radius: 9999px;
+  pointer-events: auto;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-xs);
+  overflow: hidden;
+}
+
+[data-theme="dark"] .rp-calc-nav-shell {
+  background: linear-gradient(180deg, rgba(26, 34, 54, 0.74) 0%, rgba(12, 18, 34, 0.68) 100%);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.24),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.36),
+    0 16px 40px -10px rgba(0, 0, 0, 0.66),
+    0 4px 16px -4px rgba(0, 113, 227, 0.18);
+}
+
+.rp-calc-tabs-wrapper {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 2px;
+  overflow-x: auto;
+  padding: 2px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  max-width: 100%;
+}
+
+.rp-calc-scroll-btn {
+  flex: 0 0 32px;
+  z-index: 4;
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  border: 1px solid var(--color-border);
+  background: #FFFFFF;
+  color: #1D1D1F;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-xs);
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.rp-calc-scroll-btn[hidden] {
+  display: none;
+}
+
+.rp-calc-scroll-btn:hover {
+  background: #FFFFFF;
+  border-color: rgba(0, 113, 227, 0.35);
+  color: #0071E3;
+}
+
+[data-theme="dark"] .rp-calc-scroll-btn {
+  background: rgba(28, 38, 62, 0.88);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.28), 0 6px 14px rgba(0, 0, 0, 0.55);
+}
+
+.rp-tab-bullet {
+  display: none !important;
+}
+
+.rp-calc-tab-btn {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  padding: 7px 16px;
+  min-height: 36px;
+  font-size: 0.84375rem;
+  font-weight: 500;
+  color: #475569;
+  border-radius: 9999px;
+  transition: color 180ms ease;
+}
+
+.rp-calc-tab-btn:hover:not(:disabled) {
+  background: transparent !important;
+  color: #0F172A;
+}
+
+.rp-calc-tab-btn.active {
+  background: transparent !important;
+  color: #0F172A;
+  font-weight: 600;
+  box-shadow: none !important;
+}
+
+[data-theme="dark"] .rp-calc-tab-btn {
+  color: rgba(226, 232, 240, 0.72);
+}
+
+[data-theme="dark"] .rp-calc-tab-btn:hover:not(:disabled),
+[data-theme="dark"] .rp-calc-tab-btn.active {
+  color: #FFFFFF;
+}
+
+/* Fallback active style ONLY when JS lens isn't attached */
+.rp-calc-tabs-wrapper:not([data-lg-lens-group]) .rp-calc-tab-btn.active,
+[data-lg-lens-group="0"] .active {
+  background: rgba(255, 255, 255, 0.92) !important;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12) !important;
+}
+
+/* ── Travelling Spring-Physics Liquid Glass Lens (GlassLens v4.0) ── */
+[data-lg-lens-group="1"] {
+  position: relative;
+  isolation: isolate;
+}
+
+[data-lg-lens-group="1"] > :not(.rp-lg-lens):not([data-lg-v4-canvas]) {
+  position: relative;
+  z-index: 1;
+}
+
+.rp-lg-lens {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 9999px;
+  transform-origin: center center;
+  opacity: 0;
+  will-change: transform, width, height;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(242, 248, 255, 0.86) 100%);
+  border: 0.75px solid rgba(255, 255, 255, 0.98);
+  box-shadow:
+    inset 0 2px 1.5px #FFFFFF,
+    inset 0 -1.5px 2px rgba(100, 148, 220, 0.18),
+    0 0 0 0.5px rgba(15, 23, 42, 0.08),
+    0 6px 18px -4px rgba(15, 23, 42, 0.18),
+    0 2px 6px -2px rgba(0, 113, 227, 0.14);
+  transition:
+    background 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    opacity 180ms ease;
+}
+
+/* While travelling: lifts into CLEAR refractive liquid glass with subtle prism rim! */
+.rp-lg-lens[data-moving="1"] {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.12) 50%,
+    rgba(205, 232, 255, 0.28) 100%
+  );
+  backdrop-filter: blur(2px) saturate(210%) brightness(1.05);
+  -webkit-backdrop-filter: blur(2px) saturate(210%) brightness(1.05);
+  border-color: rgba(255, 255, 255, 0.98);
+  box-shadow:
+    inset 0 2px 2px #FFFFFF,
+    inset 2px 0 3px rgba(0, 200, 255, 0.26),
+    inset -2px 0 3px rgba(165, 130, 255, 0.26),
+    inset 0 -2px 3px rgba(0, 120, 255, 0.28),
+    0 0 0 0.6px rgba(15, 23, 42, 0.10),
+    0 12px 28px -6px rgba(15, 23, 42, 0.24),
+    0 4px 12px -2px rgba(0, 113, 227, 0.20);
+}
+
+[data-theme="dark"] .rp-lg-lens {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(120, 178, 255, 0.16) 100%);
+  border-color: rgba(255, 255, 255, 0.34);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.40),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.26),
+    0 6px 18px -4px rgba(0, 0, 0, 0.56),
+    0 0 14px -4px rgba(41, 151, 255, 0.38);
+}
+
+[data-theme="dark"] .rp-lg-lens[data-moving="1"] {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.08) 52%,
+    rgba(96, 192, 255, 0.22) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.52);
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.62),
+    inset 2px 0 3px rgba(0, 220, 255, 0.32),
+    inset -2px 0 3px rgba(175, 130, 255, 0.30),
+    0 12px 30px -6px rgba(0, 0, 0, 0.72),
+    0 0 22px -2px rgba(41, 151, 255, 0.48);
+}
+
+/* Ensure buttons inside lens-enabled segmented controls stay transparent over the lens */
+[data-lg-lens-group="1"] > :is(
+  .rp-unit-btn,
+  .rp-freq-btn,
+  .rp-marital-btn,
+  .rp-cagr-mode-btn,
+  .rp-loan-tab-btn,
+  .rp-fdrd-tab-btn,
+  .rp-retire-tab-btn,
+  .rp-subtab-btn
+) {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* ── Open Airy Canvas (Remove Nested Outer Wrapper Box Soup) ── */
+.rp-calc-section-active {
+  padding: 32px 0 64px;
+}
+
+.rp-calc-pane-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  margin-bottom: 24px;
+  gap: 16px;
+}
+
+.rp-calc-pane-header > div:not(.rp-calc-actions-group) {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.rp-pane-title {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  line-height: 1.15;
+}
+
+.rp-pane-desc {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  margin-top: 4px;
+}
+
+@media (max-width: 640px) {
+  .rp-calc-pane-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+/* Strip outer box soup so cards sit cleanly on pure white canvas */
+.rp-calc-wrapper {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 0;
+  margin-bottom: 0;
+}
+
+/* Balanced Grid with Sticky Results Column on Desktop */
+.rp-calc-layout {
+  align-items: start;
+  gap: 24px;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+}
+
+@media (min-width: 960px) {
+  .rp-calc-results-card {
+    position: sticky;
+    top: calc(var(--nav-height, 54px) + 72px);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 959px) {
+  .rp-calc-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+
+/* ── Clean Focal Metric Card (Pure White Surface, Crisp Brand Hairline) ── */
+.rp-stat-card.maturity {
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 113, 227, 0.28);
+  border-radius: 16px;
+  box-shadow: var(--shadow-xs);
+  padding: 24px;
+}
+
+.rp-stat-card.maturity:hover {
+  transform: none;
+  border-color: rgba(0, 113, 227, 0.45);
+  box-shadow: var(--shadow-sm);
+}
+
+.rp-stat-card.maturity .rp-stat-label {
+  color: #0055B3;
+}
+
+.rp-stat-card.maturity .rp-stat-value.maturity-large {
+  color: var(--color-heading);
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.rp-stat-card.maturity .rp-stat-caption {
+  color: var(--color-text-secondary);
+}
+
+.rp-stat-card.maturity .rp-badge-pulse {
+  background: rgba(0, 113, 227, 0.08);
+  color: #0055B3;
+  border-color: rgba(0, 113, 227, 0.2);
+}
+
+[data-theme="dark"] .rp-stat-card.maturity {
+  background:
+    radial-gradient(120% 90% at 15% 0%, rgba(120, 195, 255, 0.26) 0%, rgba(0, 0, 0, 0) 58%),
+    linear-gradient(145deg, rgba(0, 113, 227, 0.34) 0%, rgba(18, 58, 128, 0.42) 60%, rgba(44, 48, 118, 0.34) 100%) !important;
+  border: 1px solid rgba(140, 204, 255, 0.38) !important;
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.36),
+    inset -2px -2px 8px rgba(0, 0, 0, 0.36),
+    0 22px 48px -12px rgba(0, 0, 0, 0.65),
+    0 0 28px -6px rgba(0, 113, 227, 0.36) !important;
+}
+
+[data-theme="dark"] .rp-stat-card.maturity .rp-stat-label {
+  color: #82C8FF;
+}
+
+[data-theme="dark"] .rp-stat-card.maturity .rp-stat-value.maturity-large {
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .rp-stat-card.maturity .rp-stat-caption {
+  color: rgba(226, 232, 240, 0.78);
+}
+
+[data-theme="dark"] .rp-stat-card.maturity .rp-badge-pulse {
+  background: rgba(255, 255, 255, 0.14);
+  color: #BEE3FF;
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+/* ── GlassCounter Tick Animation on Result Values ── */
+@keyframes rpCounterTick {
+  0% {
+    opacity: 0.68;
+    transform: translateY(3px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.rp-counter-tick {
+  animation: rpCounterTick 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rp-preset-btn,
+.rp-tax-preset-btn,
+.rp-goal-preset-btn,
+.rp-cagr-quick-btn,
+.rp-kitta-btn {
+  background: rgba(255, 255, 255, 0.66);
+  backdrop-filter: blur(18px) saturate(200%);
+  -webkit-backdrop-filter: blur(18px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.90);
+  color: #1E293B;
+  box-shadow:
+    inset 0 1.5px 1px #FFFFFF,
+    0 3px 10px -4px rgba(15, 23, 42, 0.14);
+}
+
+[data-theme="dark"] :is(.rp-preset-btn, .rp-tax-preset-btn, .rp-goal-preset-btn, .rp-cagr-quick-btn, .rp-kitta-btn) {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #E2E8F0;
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.18),
+    0 4px 12px -4px rgba(0, 0, 0, 0.45);
+}
+
+/* ── Directory Section: Clean White Canvas ── */
+.rp-future-section {
+  background: #FFFFFF;
+  border-top: 1px solid var(--color-border);
+  padding: 64px 0;
+}
+
+[data-theme="dark"] .rp-future-section {
+  background: transparent;
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+.rp-dir-badge {
+  margin-bottom: 16px;
+}
+
+.rp-future-header {
+  margin-bottom: 24px;
+}
+
+.rp-future-header h2 {
+  font-size: clamp(1.75rem, 2.5vw, 2rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.022em;
+}
+
+.rp-directory-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+/* Search Bar */
+.rp-dir-search-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0 16px;
+  min-height: 48px;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-xs);
+  transition: box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.rp-dir-search-wrap:focus-within {
+  border-color: rgba(0, 113, 227, 0.55);
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.14);
+}
+
+[data-theme="dark"] .rp-dir-search-wrap {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.20),
+    0 12px 32px -10px rgba(0, 0, 0, 0.55);
+}
+
+[data-theme="dark"] .rp-dir-search-wrap:focus-within {
+  border-color: rgba(96, 192, 255, 0.52);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.26),
+    0 0 0 2px rgba(41, 151, 255, 0.34),
+    0 12px 32px -10px rgba(0, 113, 227, 0.32);
+}
+
+.rp-dir-search-icon {
+  color: #64748B;
+  flex-shrink: 0;
+  margin-right: 10px;
+}
+
+[data-theme="dark"] .rp-dir-search-icon {
+  color: rgba(203, 213, 225, 0.72);
+}
+
+.rp-dir-search-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  outline: none;
+  box-shadow: none;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  color: #0F172A;
+  padding: 10px 0;
+}
+
+.rp-dir-search-input::placeholder {
+  color: #64748B;
+}
+
+.rp-dir-search-input::-webkit-search-cancel-button {
+  display: none;
+}
+
+[data-theme="dark"] .rp-dir-search-input {
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .rp-dir-search-input::placeholder {
+  color: rgba(203, 213, 225, 0.58);
+}
+
+.rp-dir-search-clear {
+  width: 26px;
+  height: 26px;
+  border-radius: 9999px;
+  border: none;
+  background: rgba(15, 23, 42, 0.08);
+  color: #334155;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.rp-dir-search-clear[hidden] {
+  display: none;
+}
+
+[data-theme="dark"] .rp-dir-search-clear {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+
+/* Sleek individual frosted filter pills (NO giant bloated 2-row stadium wrapper!) */
+.rp-directory-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 !important;
+  max-width: 100%;
+  padding: 2px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.rp-dir-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border-radius: 9999px;
+  font-size: 0.84375rem;
+  font-weight: 550;
+  color: #334155;
+  background: rgba(255, 255, 255, 0.66);
+  border: 1px solid rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(20px) saturate(200%);
+  -webkit-backdrop-filter: blur(20px) saturate(200%);
+  box-shadow:
+    inset 0 1.5px 1px #FFFFFF,
+    0 5px 14px -6px rgba(15, 23, 42, 0.14),
+    0 0 0 0.5px rgba(15, 23, 42, 0.06);
+  transform: translate(var(--lg-pull-x, 0px), var(--lg-pull-y, 0px));
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms ease, color 180ms ease, box-shadow 200ms ease;
+}
+
+.rp-dir-filter-btn:hover {
+  color: #0F172A;
+  background: rgba(255, 255, 255, 0.88);
+  border-color: rgba(255, 255, 255, 1);
+}
+
+[data-theme="dark"] .rp-dir-filter-btn {
+  color: rgba(226, 232, 240, 0.82);
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.16),
+    0 6px 16px -6px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .rp-dir-filter-btn:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.13);
+}
+
+/* Empty search state */
+.rp-dir-empty {
+  text-align: center;
+  padding: 40px 24px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(22px) saturate(200%);
+  -webkit-backdrop-filter: blur(22px) saturate(200%);
+  max-width: 480px;
+  margin: 0 auto 24px;
+}
+
+.rp-dir-empty[hidden] {
+  display: none;
+}
+
+.rp-dir-empty p {
+  margin-bottom: 14px;
+  color: var(--color-text-secondary);
+}
+
+.rp-dir-reset-btn {
+  padding: 9px 18px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: linear-gradient(180deg, #007AFF 0%, #0066DC 100%);
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.45), 0 6px 16px -4px rgba(0, 113, 227, 0.42);
+}
+
+[data-theme="dark"] .rp-dir-empty {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.rp-calc-card .calc-arrow-btn {
+  transform: translate(var(--lg-pull-x, 0px), var(--lg-pull-y, 0px));
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms ease, color 180ms ease;
+}
+
+/* ── Mobile Polish ── */
+@media (max-width: 767px) {
+  .rp-calc-nav-bar {
+    top: calc(var(--nav-height, 56px) + 6px);
+  }
+
+  .rp-calc-nav-shell {
+    width: 100%;
+    padding: 4px;
+  }
+
+  .rp-calc-tab-btn {
+    padding: 6px 14px;
+    min-height: 34px;
+    font-size: 0.8125rem;
+  }
+
+  .rp-stat-card.maturity {
+    padding: 20px 20px;
+  }
+
+  .rp-directory-filter-bar {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    width: 100%;
+    padding: 4px 2px 8px !important;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .rp-directory-filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rp-dir-filter-btn {
+    flex-shrink: 0;
+  }
+}
+
+/* ── Accessibility: Reduced Motion, Transparency & Contrast ── */
+@media (prefers-reduced-motion: reduce) {
+  .rp-lg-lens,
+  .rp-lg-thumb,
+  .rp-counter-tick,
+  .rp-view-all-btn,
+  .rp-dir-filter-btn,
+  .rp-calc-scroll-btn,
+  .rp-calc-card .calc-arrow-btn {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+  .rp-lg-thumb {
+    transform: translate(-50%, -50%) !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .rp-calc-nav-shell,
+  .rp-hub-badge,
+  .rp-dir-search-wrap,
+  .rp-dir-filter-btn,
+  .rp-stat-card.maturity {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: var(--color-surface) !important;
+  }
+  [data-theme="dark"] :is(.rp-calc-nav-shell, .rp-hub-badge, .rp-dir-search-wrap, .rp-dir-filter-btn, .rp-stat-card.maturity) {
+    background: #141926 !important;
+  }
+}
+
+@keyframes rpCopyCheckPop {
+  0% { transform: scale(0.5); opacity: 0; }
+  70% { transform: scale(1.16); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ── GlassSearch Keyboard Hint & Live Result Count ── */
+.rp-dir-search-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: 7px;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #64748B;
+  background: rgba(15, 23, 42, 0.05);
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.rp-dir-search-kbd[hidden] {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .rp-dir-search-kbd {
+    display: none;
+  }
+}
+
+[data-theme="dark"] .rp-dir-search-kbd {
+  color: rgba(203, 213, 225, 0.72);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: none;
+}
+
+.rp-dir-result-status {
+  margin: -6px 0 0;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.rp-dir-result-status[hidden] {
+  display: none;
+}
+
+/* ── Liquid Glass Checkboxes (Tax Statutory Provisions) ── */
+.rp-special-rules-card .rp-checkbox-label input[type="checkbox"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  border-radius: 6px;
+  border: 1px solid rgba(15, 23, 42, 0.20);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(235, 242, 252, 0.82) 100%);
+  box-shadow:
+    inset 0 1.5px 1px #FFFFFF,
+    inset 0 -1px 2px rgba(15, 23, 42, 0.06),
+    0 2px 6px rgba(15, 23, 42, 0.08);
+  cursor: pointer;
+  position: relative;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms ease, border-color 180ms ease, box-shadow 200ms ease;
+}
+
+.rp-special-rules-card .rp-checkbox-label input[type="checkbox"]:hover {
+  transform: scale(1.06);
+  border-color: rgba(0, 113, 227, 0.45);
+}
+
+.rp-special-rules-card .rp-checkbox-label input[type="checkbox"]:active {
+  transform: scale(0.95);
+}
+
+.rp-special-rules-card .rp-checkbox-label input[type="checkbox"]:checked {
+  background: linear-gradient(180deg, #3BA1FF 0%, #0071E3 100%);
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.52),
+    0 4px 12px -2px rgba(0, 113, 227, 0.45);
+}
+
+.rp-special-rules-card .rp-checkbox-label input[type="checkbox"]:checked::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid #FFFFFF;
+  border-width: 0 2.2px 2.2px 0;
+  transform: rotate(45deg);
+}
+
+.rp-special-rules-card .rp-checkbox-label input[type="checkbox"]:focus-visible {
+  outline: 2px solid #3291FF;
+  outline-offset: 2px;
+}
+
+[data-theme="dark"] .rp-special-rules-card .rp-checkbox-label input[type="checkbox"]:not(:checked) {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.18), 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* ── Frosted Glass Tables & Flow Steps Polish ── */
+.rp-table-responsive thead th {
+  background: rgba(15, 23, 42, 0.035);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+[data-theme="dark"] .rp-table-responsive thead th {
+  background: rgba(255, 255, 255, 0.05);
+  border-bottom-color: rgba(255, 255, 255, 0.10);
+}
+
+.rp-table-responsive tbody tr {
+  transition: background 150ms ease;
+}
+
+.rp-table-responsive tbody tr:hover {
+  background: rgba(0, 113, 227, 0.045);
+}
+
+[data-theme="dark"] .rp-table-responsive tbody tr:hover {
+  background: rgba(41, 151, 255, 0.08);
+}
+
+.rp-table-responsive td {
+  font-variant-numeric: tabular-nums;
+}
+
+.rp-flow-step {
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+}
+
+[data-theme="dark"] .rp-flow-step {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.14), 0 6px 16px -6px rgba(0, 0, 0, 0.45);
+}
+
+/* ── Reduced Motion Coverage for New Controls ── */
+@media (prefers-reduced-motion: reduce) {
+  .rp-calc-copy-btn,
+  .rp-calc-copy-btn[data-state="copied"] .rp-copy-check,
+  .rp-special-rules-card .rp-checkbox-label input[type="checkbox"],
+  .rp-table-responsive tbody tr {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* ── CRITICAL FIX: Prevent Table Clipping, Phantom Scrollbars & Overflow Bleed ── */
+.rp-calc-pane {
+  overflow-x: clip;
+}
+
+.rp-table-section,
+.rp-growth-chart-container {
+  scroll-margin-top: calc(var(--nav-height, 60px) + 86px);
+}
+
+/* Pure CSS table wrapper on pure white canvas */
+html body.is-calculators-v4 .rp-table-responsive {
+  position: relative;
+  width: 100%;
+  max-height: 540px;
+  overflow-y: auto;
+  overflow-x: auto;
+  overscroll-behavior: auto;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  box-shadow: none;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(15, 23, 42, 0.22) transparent;
+}
+
+[data-theme="dark"] body.is-calculators-v4 .rp-table-responsive {
+  background: linear-gradient(180deg, rgba(22, 28, 44, 0.84) 0%, rgba(14, 19, 32, 0.80) 100%) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.16),
+    0 16px 40px -12px rgba(0, 0, 0, 0.55) !important;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+html body.is-calculators-v4 .rp-table-responsive table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 0;
+  background: transparent;
+}
+
+html body.is-calculators-v4 .rp-table-responsive tbody td {
+  border-bottom: 1px solid rgba(15, 23, 42, 0.065);
+}
+
+[data-theme="dark"] body.is-calculators-v4 .rp-table-responsive tbody td {
+  border-bottom-color: rgba(255, 255, 255, 0.075);
+}
+
+html body.is-calculators-v4 .rp-table-responsive tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Sticky table header */
+html body.is-calculators-v4 .rp-table-responsive thead th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: #FFFFFF;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="dark"] body.is-calculators-v4 .rp-table-responsive thead th {
+  background: rgba(19, 26, 42, 0.95) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Sleek thin rounded scrollbar inside tables (only appears when content overflows) */
+.rp-table-responsive::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.rp-table-responsive::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 10px;
+}
+.rp-table-responsive::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.18);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.rp-table-responsive::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.32);
+  background-clip: padding-box;
+}
+[data-theme="dark"] .rp-table-responsive::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.20);
+  background-clip: padding-box;
+}
+
+/* Clean white surface for repeating & secondary cards on /calculators (light mode) */
+html:not([data-theme="dark"]) body.is-calculators-v4 :is(
+  .rp-chart-card,
+  .rp-summary-flow-card,
+  .rp-ltv-card,
+  .rp-sustainability-card,
+  .rp-fd-sip-compare-card,
+  .rp-flat-rate-notice-card,
+  .rp-special-rules-card,
+  .rp-statutory-disclaimer-box,
+  .rp-statutory-notice-box,
+  .rp-deductions-container,
+  .rp-comp-card,
+  .rp-cagr-comp-card,
+  .rp-cagr-milestone-card,
+  .rp-edu-card,
+  .rp-nepal-ex-item,
+  .rp-comparison-section,
+  .rp-calc-card,
+  .rp-tax-type-bar
+) {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: var(--shadow-xs);
+}
+
+[data-theme="dark"] body.is-calculators-v4 :is(
+  .rp-chart-card,
+  .rp-summary-flow-card,
+  .rp-ltv-card,
+  .rp-sustainability-card,
+  .rp-fd-sip-compare-card,
+  .rp-flat-rate-notice-card,
+  .rp-special-rules-card,
+  .rp-statutory-disclaimer-box,
+  .rp-statutory-notice-box,
+  .rp-deductions-container,
+  .rp-comp-card,
+  .rp-cagr-comp-card,
+  .rp-cagr-milestone-card,
+  .rp-edu-card,
+  .rp-nepal-ex-item,
+  .rp-comparison-section,
+  .rp-calc-card,
+  .rp-tax-type-bar
+) {
+  background: linear-gradient(180deg, rgba(24, 31, 48, 0.78) 0%, rgba(15, 20, 34, 0.72) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 22px;
+  backdrop-filter: blur(22px) saturate(195%);
+  -webkit-backdrop-filter: blur(22px) saturate(195%);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.16),
+    0 16px 38px -12px rgba(0, 0, 0, 0.52);
+}
+
+/* Prevent horizontal scrollbar clipping on sub-tab bars (keep shadow clean inside) */
+body.is-calculators-v4 :is(.rp-loan-tabs-nav, .rp-fdrd-subtabs, .rp-retire-subtabs, .rp-share-subtabs) {
+  overflow-x: auto;
+  overflow-y: visible;
+  scrollbar-width: none;
+  padding: 5px;
+}
+
+/* Hide legacy CSS slider thumbs inside any tab before WebGL2 lazy-mounts */
+body.is-calculators-v4 .rp-calc-pane:not(.active) .rp-lg-thumb {
+  display: none !important;
+}
+
+/* Keep educational section optimized without hiding the calculators directory */
+body.is-calculators-v4 .rp-edu-section {
+  content-visibility: auto;
+  contain-intrinsic-size: 520px;
+}
+
+/* Primary cards on /calculators — clean white surfaces with crisp hairlines */
+html:not([data-theme="dark"]) body.is-calculators-v4 :is(
+  .rp-calc-controls-card,
+  .rp-stat-card:not(.maturity),
+  .rp-donut-card
+) {
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: var(--shadow-xs);
+}
+
+[data-theme="dark"] body.is-calculators-v4 :is(
+  .rp-calc-controls-card,
+  .rp-stat-card:not(.maturity),
+  .rp-donut-card
+) {
+  background: linear-gradient(180deg, rgba(24, 31, 48, 0.84) 0%, rgba(15, 20, 34, 0.78) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 24px;
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.16),
+    0 16px 38px -14px rgba(0, 0, 0, 0.56);
+}
+
+/* Kill ALL nested backdrop-filter layers inside glass cards & tables (GPU compositor win) */
+body.is-calculators-v4 :is(
+  .rp-badge,
+  .rp-preset-btn,
+  .rp-tax-preset-btn,
+  .rp-goal-preset-btn,
+  .rp-cagr-quick-btn,
+  .rp-kitta-btn,
+  .rp-unit-switch,
+  .rp-freq-switch,
+  .rp-flow-step,
+  .rp-calc-card .calc-arrow-btn,
+  .rp-table-responsive thead th,
+  .rp-stat-card .rp-badge,
+  .rp-calc-controls-card .rp-input-affix-wrap,
+  .rp-slider-glass-tooltip,
+  .rp-calc-scroll-btn
+) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Crisp sticky table header */
+html:not([data-theme="dark"]) body.is-calculators-v4 .rp-table-responsive thead th {
+  background: #FFFFFF;
+}
+[data-theme="dark"] body.is-calculators-v4 .rp-table-responsive thead th {
+  background: rgba(19, 26, 42, 0.98) !important;
+}
+
+/* Keep repeating grid/directory cards lighter (no per-card GPU blur target) */
+body.is-calculators-v4 :is(
+  .rp-edu-card,
+  .rp-calc-card,
+  .rp-nepal-ex-item,
+  .rp-cagr-milestone-card,
+  .rp-comp-card,
+  .rp-cagr-comp-card
+) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html:not([data-theme="dark"]) body.is-calculators-v4 :is(
+  .rp-edu-card,
+  .rp-calc-card,
+  .rp-nepal-ex-item,
+  .rp-cagr-milestone-card,
+  .rp-comp-card,
+  .rp-cagr-comp-card
+) {
+  background: #FFFFFF;
+}
+
+[data-theme="dark"] body.is-calculators-v4 :is(
+  .rp-edu-card,
+  .rp-calc-card,
+  .rp-nepal-ex-item,
+  .rp-cagr-milestone-card,
+  .rp-comp-card,
+  .rp-cagr-comp-card
+) {
+  background: linear-gradient(180deg, rgba(24, 31, 48, 0.94) 0%, rgba(15, 20, 34, 0.92) 100%);
+}
+
+/* Tabular crispness on every KPI figure */
+body.is-calculators-v4 .rp-stat-value {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Prevent scroll jank from non-active tab panes & ensure instant crisp switching */
+body.is-calculators-v4 .rp-calc-pane.active {
+  contain: layout style;
+}
+
+/* Solid crisp tooltip surface (no blur stutter while dragging) */
+html:not([data-theme="dark"]) body.is-calculators-v4 .rp-slider-glass-tooltip {
+  background: rgba(255, 255, 255, 0.96);
+}
+[data-theme="dark"] body.is-calculators-v4 .rp-slider-glass-tooltip {
+  background: rgba(24, 31, 48, 0.96);
+}
+
+/* Clean white input boxes inside light cards */
+html:not([data-theme="dark"]) body.is-calculators-v4 .rp-calc-controls-card .rp-input-affix-wrap {
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  box-shadow: none;
+}
+html:not([data-theme="dark"]) body.is-calculators-v4 .rp-calc-controls-card .rp-input-affix-wrap:focus-within {
+  background: #FFFFFF;
+  border-color: rgba(0, 113, 227, 0.55);
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.12);
+}
+[data-theme="dark"] body.is-calculators-v4 .rp-calc-controls-card .rp-input-affix-wrap {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.24);
+}
+[data-theme="dark"] body.is-calculators-v4 .rp-calc-controls-card .rp-input-affix-wrap:focus-within {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(41, 151, 255, 0.65);
+  box-shadow: 0 0 0 3px rgba(41, 151, 255, 0.18);
+}
+
+/* Cleaner scrollbar/border polish on calculator growth tables */
+body.is-calculators-v4 .rp-table-responsive {
+  max-height: 640px !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(15, 23, 42, 0.16) transparent;
+}
+[data-theme="dark"] body.is-calculators-v4 .rp-table-responsive {
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+/* ============================================================================
+   LIQUID GLASS v4.0 FINAL POLISH, AUTHENTICITY & ZERO-LAG GPU BUDGET
+   Aligned with bilalgursen/liquid-glass v4.0 (MIT)
+   ============================================================================ */
+
+/* 1. Eliminate ALL compositor backdrop-filter bloat from inactive tabs & nested elements */
+body.is-calculators-v4 .rp-calc-pane:not(.active),
+body.is-calculators-v4 .rp-calc-pane:not(.active) * {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+body.is-calculators-v4 :is(
+  .rp-marital-switch,
+  .rp-deductions-container,
+  .rp-special-rules-card,
+  .rp-statutory-disclaimer-box,
+  .rp-statutory-notice-box,
+  .rp-flat-rate-notice-card,
+  .rp-ltv-card,
+  .rp-sustainability-card,
+  .rp-fd-sip-compare-card,
+  .rp-dir-filter-btn,
+  .rp-calc-actions-group .rp-view-all-btn,
+  .rp-calc-card .rp-badge-live,
+  .rp-stat-card.maturity .rp-badge-pulse,
+  .rp-dir-empty
+) {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+/* WebGL2 GlassSearch takes over background & shadow cleanly when ready */
+body.is-calculators-v4 .rp-dir-search-wrap[data-glass-host][data-glass-ready] {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+body.is-calculators-v4 .rp-dir-search-wrap[data-glass-host][data-glass-ready]:focus-within {
+  box-shadow: 0 0 0 2px rgba(0, 113, 227, 0.36) !important;
+}
+[data-theme="dark"] body.is-calculators-v4 .rp-dir-search-wrap[data-glass-host][data-glass-ready]:focus-within {
+  box-shadow: 0 0 0 2px rgba(41, 151, 255, 0.45) !important;
+}
+
+/* 2. Authentic v4.0 GlassTabs Segmented Capsule for Directory Category Filters */
+body.is-calculators-v4 .rp-directory-filter-bar[data-lg-lens-group="1"] {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center;
+  gap: 2px;
+  padding: 5px !important;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.76) 0%, rgba(242, 247, 255, 0.62) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.92) !important;
+  box-shadow:
+    inset 0 1.5px 1px #FFFFFF,
+    inset 0 -1px 2px rgba(100, 145, 210, 0.14),
+    0 0 0 0.75px rgba(15, 23, 42, 0.08),
+    0 10px 26px -10px rgba(15, 23, 42, 0.16) !important;
+  backdrop-filter: blur(22px) saturate(200%);
+  -webkit-backdrop-filter: blur(22px) saturate(200%);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+[data-theme="dark"] body.is-calculators-v4 .rp-directory-filter-bar[data-lg-lens-group="1"] {
+  background: linear-gradient(180deg, rgba(26, 34, 54, 0.78) 0%, rgba(12, 18, 34, 0.72) 100%) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.22),
+    0 12px 30px -10px rgba(0, 0, 0, 0.56) !important;
+}
+body.is-calculators-v4 .rp-directory-filter-bar[data-lg-lens-group="1"] > .rp-dir-filter-btn {
+  position: relative;
+  z-index: 2;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  color: #475569 !important;
+  padding: 7px 14px;
+  min-height: 36px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transform: none;
+}
+body.is-calculators-v4 .rp-directory-filter-bar[data-lg-lens-group="1"] > .rp-dir-filter-btn:hover {
+  color: #0F172A !important;
+}
+body.is-calculators-v4 .rp-directory-filter-bar[data-lg-lens-group="1"] > .rp-dir-filter-btn.active {
+  color: #0F172A !important;
+  font-weight: 620;
+}
+[data-theme="dark"] body.is-calculators-v4 .rp-directory-filter-bar[data-lg-lens-group="1"] > .rp-dir-filter-btn {
+  color: rgba(203, 213, 225, 0.78) !important;
+}
+[data-theme="dark"] body.is-calculators-v4 .rp-directory-filter-bar[data-lg-lens-group="1"] > .rp-dir-filter-btn:hover,
+[data-theme="dark"] body.is-calculators-v4 .rp-directory-filter-bar[data-lg-lens-group="1"] > .rp-dir-filter-btn.active {
+  color: #FFFFFF !important;
+}
+html:not([data-theme="dark"]) body.is-calculators-v4 .rp-directory-filter-bar[data-lg-lens-group="1"] > .rp-lg-lens:not([data-moving="1"]) {
+  background: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+[data-theme="dark"] body.is-calculators-v4 .rp-directory-filter-bar[data-lg-lens-group="1"] > .rp-lg-lens:not([data-moving="1"]) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.10) 100%);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.28),
+    0 0 0 0.75px rgba(255, 255, 255, 0.14),
+    0 6px 16px -4px rgba(0, 0, 0, 0.52);
+}
+body.is-calculators-v4 :is(.rp-preset-btn, .rp-tax-preset-btn, .rp-goal-preset-btn, .rp-cagr-quick-btn, .rp-kitta-btn) {
+  padding: 5px 11px;
+  font-size: 0.8125rem;
+  min-height: 30px;
+  border-radius: 9999px;
+  white-space: nowrap;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+body.is-calculators-v4 :is(.rp-preset-btn, .rp-tax-preset-btn, .rp-goal-preset-btn, .rp-cagr-quick-btn, .rp-kitta-btn):hover {
+  background: #FFFFFF;
+  border-color: rgba(0, 113, 227, 0.30);
+  color: #0066CC;
+  transform: translateY(-1px);
+}
+body.is-calculators-v4 :is(.rp-preset-btn, .rp-tax-preset-btn, .rp-goal-preset-btn, .rp-cagr-quick-btn, .rp-kitta-btn):active {
+  transform: scale(0.95);
+}
+[data-theme="dark"] body.is-calculators-v4 :is(.rp-preset-btn, .rp-tax-preset-btn, .rp-goal-preset-btn, .rp-cagr-quick-btn, .rp-kitta-btn) {
+  background: rgba(255, 255, 255, 0.065);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  color: rgba(226, 232, 240, 0.90);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+[data-theme="dark"] body.is-calculators-v4 :is(.rp-preset-btn, .rp-tax-preset-btn, .rp-goal-preset-btn, .rp-cagr-quick-btn, .rp-kitta-btn):hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(96, 184, 255, 0.38);
+  color: #FFFFFF;
+}
+
+/* Keep floating WhatsApp capsule compact on tablet so it never covers input fields */
+@media (max-width: 960px) {
+  body.is-calculators-v4 .advisor-capsule-link {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    min-height: 46px;
+    padding: 0;
+    justify-content: center;
+    gap: 0;
+  }
+  body.is-calculators-v4 .advisor-capsule-label {
+    display: none;
+  }
+}
+
+/* 4. Harmonize Hero Metric Card Badge (e.g. "Annual Tax Liability" on blue card) */
+body.is-calculators-v4 .rp-stat-card.maturity .rp-badge {
+  background: rgba(255, 255, 255, 0.72) !important;
+  color: #0055B3 !important;
+  border: 1px solid rgba(255, 255, 255, 0.92) !important;
+  box-shadow: inset 0 1px 0.5px #FFFFFF, 0 2px 8px -2px rgba(0, 113, 227, 0.14);
+}
+body.is-calculators-v4 .rp-stat-card.maturity .rp-badge-amber,
+body.is-calculators-v4 .rp-stat-card.maturity .rp-badge[style*="warning"],
+body.is-calculators-v4 .rp-stat-card.maturity .rp-badge[style*="amber"],
+body.is-calculators-v4 #tax-calculator .rp-stat-card.maturity .rp-badge {
+  background: rgba(255, 248, 235, 0.86) !important;
+  color: #9A5B00 !important;
+  border-color: rgba(217, 119, 6, 0.24) !important;
+}
+[data-theme="dark"] body.is-calculators-v4 .rp-stat-card.maturity .rp-badge {
+  background: rgba(255, 255, 255, 0.14) !important;
+  color: #D2ECFF !important;
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  box-shadow: none;
+}
+[data-theme="dark"] body.is-calculators-v4 #tax-calculator .rp-stat-card.maturity .rp-badge {
+  background: rgba(245, 158, 11, 0.22) !important;
+  color: #FCD34D !important;
+  border-color: rgba(251, 191, 36, 0.34) !important;
+}
+
+/* Clean desktop spacing on cards, controls, results, donut, and tables */
+@media (min-width: 960px) {
+  body.is-calculators-v4 .rp-calc-controls-card {
+    padding: 24px;
+    gap: 24px;
+  }
+  body.is-calculators-v4 .rp-calc-card-header {
+    padding-bottom: 16px;
+  }
+  body.is-calculators-v4 .rp-stat-card {
+    padding: 24px;
+  }
+  body.is-calculators-v4 .rp-donut-card {
+    padding: 24px;
+    gap: 24px;
+  }
+  body.is-calculators-v4 .rp-growth-table th,
+  body.is-calculators-v4 .rp-growth-table td,
+  body.is-calculators-v4 .rp-amort-table th,
+  body.is-calculators-v4 .rp-amort-table td,
+  body.is-calculators-v4 .rp-tax-table th,
+  body.is-calculators-v4 .rp-tax-table td {
+    padding: 12px 16px;
+  }
+}
+
+/* 5. Directory Cards Alignment & Hover */
+body.is-calculators-v4 .rp-calc-card.active-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+body.is-calculators-v4 .rp-calc-card.active-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 113, 227, 0.35);
+  box-shadow: var(--shadow-md);
+}
+[data-theme="dark"] body.is-calculators-v4 .rp-calc-card.active-card:hover {
+  border-color: rgba(96, 184, 255, 0.32);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.22),
+    0 22px 48px -12px rgba(0, 0, 0, 0.65);
+}
+
+/* 6. Sleek Liquid Glass Accordion Polish (Tax Deductions & Expandables) */
+body.is-calculators-v4 .rp-deductions-toggle {
+  transition: background 180ms ease;
+}
+body.is-calculators-v4 .rp-deductions-toggle .rp-chevron {
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+body.is-calculators-v4 .rp-deductions-toggle.open .rp-chevron {
+  transform: rotate(180deg);
+}
+
+/* 7. Mobile Touch Polish: Keep floating advisor capsule tidy so slider endpoints stay reachable */
+@media (max-width: 480px) {
+  body.is-calculators-v4 .rp-directory-filter-bar[data-lg-lens-group="1"] {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  body.is-calculators-v4 .advisor-capsule-float {
+    bottom: 14px !important;
+    right: 12px !important;
+  }
+  body.is-calculators-v4 .rp-calc-section-active {
+    padding-bottom: 56px;
+  }
+}
+
+/* 8. Respect reduced motion on new v4.0 transitions */
+@media (prefers-reduced-motion: reduce) {
+  body.is-calculators-v4 .rp-calc-card.active-card,
+  body.is-calculators-v4 .rp-calc-card-icon,
+  body.is-calculators-v4 .rp-deductions-toggle .rp-chevron,
+  body.is-calculators-v4 :is(.rp-preset-btn, .rp-tax-preset-btn, .rp-goal-preset-btn, .rp-cagr-quick-btn, .rp-kitta-btn) {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* ============================================================================
+   UNIFIED LIQUID GLASS v4.0 DESIGN SYSTEM — ALL 9 CALCULATORS & ALL SUB-TABS
+   SIP · Loans (Home/Personal/Vehicle) · SWP · Tax · NEPSE Share (4 modes)
+   FD & RD (2 modes) · Retirement & Goal (2 modes) · Inflation · CAGR
+   ============================================================================ */
+
+/* A. Eliminate empty blank voids in shorter controls cards (Share, Tax, FD, Inflation, CAGR) */
+body.is-calculators-v4 .rp-calc-layout {
+  align-items: start;
+}
+
+/* B. Balanced typography — zero orphan digits/words across every KPI & header */
+body.is-calculators-v4 :is(.rp-stat-sub, .rp-stat-label, .rp-stat-caption, .rp-pane-title, .rp-calc-card-header h3) {
+  text-wrap: balance;
+}
+body.is-calculators-v4 .rp-maturity-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+body.is-calculators-v4 .rp-maturity-header > .rp-badge {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* C. Unified GlassTabs v4.0 Geometry across EVERY sub-tab bar & segmented switch */
+body.is-calculators-v4 .rp-loan-tabs-nav {
+  border-bottom: none !important;
+  padding: 0 !important;
+  margin-bottom: 24px;
+  overflow: visible !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+body.is-calculators-v4 :is(
+  .rp-loan-tabs-list,
+  .rp-share-subtabs,
+  .rp-fdrd-subtabs,
+  .rp-retire-subtabs,
+  .rp-cagr-mode-switch,
+  .rp-marital-switch,
+  .rp-unit-switch,
+  .rp-freq-switch
+) {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center;
+  gap: 2px;
+  padding: 4px !important;
+  border-radius: 9999px !important;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.045) 0%, rgba(15, 23, 42, 0.025) 100%) !important;
+  border: 1px solid rgba(15, 23, 42, 0.065) !important;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.05) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+[data-theme="dark"] body.is-calculators-v4 :is(
+  .rp-loan-tabs-list,
+  .rp-share-subtabs,
+  .rp-fdrd-subtabs,
+  .rp-retire-subtabs,
+  .rp-cagr-mode-switch,
+  .rp-marital-switch,
+  .rp-unit-switch,
+  .rp-freq-switch
+) {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* Fix FD & RD compounding frequency wrapping bug (single clean horizontal row!) */
+body.is-calculators-v4 .rp-freq-switch {
+  display: flex !important;
+  width: 100%;
+  justify-content: space-between;
+}
+body.is-calculators-v4 .rp-freq-btn {
+  flex: 1 0 auto;
+  white-space: nowrap;
+  padding: 6px 12px;
+  min-height: 32px;
+  font-size: 0.8125rem;
+}
+
+/* Uniform button reset inside ALL lens groups so resting lens frames text symmetrically */
+body.is-calculators-v4 :is(
+  .rp-loan-tabs-list,
+  .rp-share-subtabs,
+  .rp-fdrd-subtabs,
+  .rp-retire-subtabs,
+  .rp-cagr-mode-switch,
+  .rp-marital-switch,
+  .rp-unit-switch,
+  .rp-freq-switch
+) > button {
+  position: relative;
+  z-index: 2;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  border-radius: 9999px !important;
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: #475569;
+  font-weight: 560;
+  min-height: 34px;
+  padding: 6px 15px;
+  transition: color 160ms ease;
+}
+body.is-calculators-v4 :is(
+  .rp-loan-tabs-list,
+  .rp-share-subtabs,
+  .rp-fdrd-subtabs,
+  .rp-retire-subtabs,
+  .rp-cagr-mode-switch,
+  .rp-marital-switch,
+  .rp-unit-switch,
+  .rp-freq-switch
+) > button:hover {
+  color: #0F172A;
+}
+body.is-calculators-v4 :is(
+  .rp-loan-tabs-list,
+  .rp-share-subtabs,
+  .rp-fdrd-subtabs,
+  .rp-retire-subtabs,
+  .rp-cagr-mode-switch,
+  .rp-marital-switch,
+  .rp-unit-switch,
+  .rp-freq-switch
+) > button.active {
+  color: #0F172A !important;
+  font-weight: 620;
+}
+[data-theme="dark"] body.is-calculators-v4 :is(
+  .rp-loan-tabs-list,
+  .rp-share-subtabs,
+  .rp-fdrd-subtabs,
+  .rp-retire-subtabs,
+  .rp-cagr-mode-switch,
+  .rp-marital-switch,
+  .rp-unit-switch,
+  .rp-freq-switch
+) > button {
+  color: rgba(203, 213, 225, 0.78);
+}
+[data-theme="dark"] body.is-calculators-v4 :is(
+  .rp-loan-tabs-list,
+  .rp-share-subtabs,
+  .rp-fdrd-subtabs,
+  .rp-retire-subtabs,
+  .rp-cagr-mode-switch,
+  .rp-marital-switch,
+  .rp-unit-switch,
+  .rp-freq-switch
+) > button:hover,
+[data-theme="dark"] body.is-calculators-v4 :is(
+  .rp-loan-tabs-list,
+  .rp-share-subtabs,
+  .rp-fdrd-subtabs,
+  .rp-retire-subtabs,
+  .rp-cagr-mode-switch,
+  .rp-marital-switch,
+  .rp-unit-switch,
+  .rp-freq-switch
+) > button.active {
+  color: #FFFFFF !important;
+}
+
+/* Uniform resting pill lens inside ALL sub-tab bars (light & dark) */
+html:not([data-theme="dark"]) body.is-calculators-v4 [data-lg-lens-group="1"] > .rp-lg-lens:not([data-moving="1"]) {
+  background: #FFFFFF;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.06);
+}
+[data-theme="dark"] body.is-calculators-v4 [data-lg-lens-group="1"] > .rp-lg-lens:not([data-moving="1"]) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(255, 255, 255, 0.10) 100%);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.28),
+    0 0 0 0.75px rgba(255, 255, 255, 0.14),
+    0 6px 16px -4px rgba(0, 0, 0, 0.50);
+}
+
+/* Mode sub-labels inside Inflation & CAGR capsule switches */
+body.is-calculators-v4 .rp-mode-sub {
+  opacity: 0.68;
+  font-weight: 450;
+  font-size: 0.8em;
+}
+body.is-calculators-v4 .rp-cagr-mode-btn {
+  padding: 8px 18px;
+}
+
+/* D. Compact Liquid Glass Template Docks (Inflation Real-Life Examples & Goal Templates) */
+body.is-calculators-v4 :is(.rp-inflation-presets-wrap, .rp-goal-presets-bar) {
+  display: inline-flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 10px 16px;
+  margin-bottom: 24px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-xs);
+}
+body.is-calculators-v4 :is(.rp-inflation-presets-wrap .rp-preset-pills, .rp-goal-presets-bar .rp-goal-presets-list) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+[data-theme="dark"] body.is-calculators-v4 :is(.rp-inflation-presets-wrap, .rp-goal-presets-bar) {
+  background: linear-gradient(180deg, rgba(24, 31, 48, 0.82) 0%, rgba(15, 20, 34, 0.76) 100%);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.16), 0 12px 28px -12px rgba(0, 0, 0, 0.48);
+}
+
+/* E. SWP Semantic Liquid Glass Sustainability Card */
+body.is-calculators-v4 .rp-sustainability-card {
+  border-radius: 22px;
+  padding: 18px 20px;
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.75), 0 10px 24px -12px rgba(15, 23, 42, 0.12);
+}
+body.is-calculators-v4 .rp-sustainability-card.sustainable {
+  background: linear-gradient(155deg, rgba(236, 253, 245, 0.90) 0%, rgba(209, 250, 229, 0.70) 100%);
+  border-color: rgba(16, 185, 129, 0.28);
+}
+body.is-calculators-v4 .rp-sustainability-card.monitor,
+body.is-calculators-v4 .rp-sustainability-card.caution,
+body.is-calculators-v4 .rp-sustainability-card.warning {
+  background: linear-gradient(155deg, rgba(255, 251, 235, 0.92) 0%, rgba(254, 243, 199, 0.72) 100%);
+  border-color: rgba(245, 158, 11, 0.30);
+}
+body.is-calculators-v4 .rp-sustainability-card.exhausted,
+body.is-calculators-v4 .rp-sustainability-card.danger {
+  background: linear-gradient(155deg, rgba(254, 242, 242, 0.92) 0%, rgba(254, 226, 226, 0.72) 100%);
+  border-color: rgba(239, 68, 68, 0.28);
+}
+[data-theme="dark"] body.is-calculators-v4 .rp-sustainability-card {
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.14), 0 12px 26px -12px rgba(0, 0, 0, 0.50);
+}
+[data-theme="dark"] body.is-calculators-v4 .rp-sustainability-card.sustainable {
+  background: linear-gradient(155deg, rgba(6, 78, 59, 0.42) 0%, rgba(6, 52, 42, 0.48) 100%);
+  border-color: rgba(52, 211, 153, 0.30);
+}
+[data-theme="dark"] body.is-calculators-v4 .rp-sustainability-card.monitor,
+[data-theme="dark"] body.is-calculators-v4 .rp-sustainability-card.caution,
+[data-theme="dark"] body.is-calculators-v4 .rp-sustainability-card.warning {
+  background: linear-gradient(155deg, rgba(120, 53, 15, 0.38) 0%, rgba(82, 36, 10, 0.46) 100%);
+  border-color: rgba(251, 191, 36, 0.30);
+}
+[data-theme="dark"] body.is-calculators-v4 .rp-sustainability-card.exhausted,
+[data-theme="dark"] body.is-calculators-v4 .rp-sustainability-card.danger {
+  background: linear-gradient(155deg, rgba(127, 29, 29, 0.38) 0%, rgba(88, 20, 20, 0.46) 100%);
+  border-color: rgba(248, 113, 113, 0.30);
+}
+
+/* F. Vehicle Loan Type Selector Pills (Liquid Glass v4.0) */
+body.is-calculators-v4 .rp-vtype-btn {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  color: #334155;
+  box-shadow: inset 0 1.5px 1px #FFFFFF, 0 0 0 0.75px rgba(15, 23, 42, 0.08), 0 4px 12px -4px rgba(15, 23, 42, 0.10);
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+body.is-calculators-v4 .rp-vtype-btn:hover {
+  background: #FFFFFF;
+  color: #0F172A;
+  transform: translateY(-1px);
+}
+body.is-calculators-v4 .rp-vtype-btn.active {
+  background: linear-gradient(180deg, rgba(224, 240, 255, 0.96) 0%, rgba(199, 226, 255, 0.88) 100%);
+  border-color: rgba(0, 113, 227, 0.42);
+  color: #0055B3;
+  font-weight: 620;
+  box-shadow: inset 0 1.5px 1px #FFFFFF, 0 0 0 1px rgba(0, 113, 227, 0.22), 0 6px 16px -6px rgba(0, 113, 227, 0.28);
+}
+[data-theme="dark"] body.is-calculators-v4 .rp-vtype-btn {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: rgba(226, 232, 240, 0.84);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.14);
+}
+[data-theme="dark"] body.is-calculators-v4 .rp-vtype-btn.active {
+  background: linear-gradient(180deg, rgba(0, 113, 227, 0.42) 0%, rgba(0, 82, 180, 0.48) 100%);
+  border-color: rgba(120, 195, 255, 0.48);
+  color: #FFFFFF;
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.30), 0 6px 18px -6px rgba(0, 113, 227, 0.40);
+}
+
+/* G. Tax Calculator Top Assessment Bar & Share Lots Glass Polish */
+body.is-calculators-v4 .rp-tax-type-bar {
+  border-radius: 22px;
+  padding: 12px 18px;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+body.is-calculators-v4 .rp-deductions-container {
+  border-radius: 20px;
+  background: rgba(248, 250, 253, 0.82);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: inset 0 1px 0 #FFFFFF;
+}
+[data-theme="dark"] body.is-calculators-v4 .rp-deductions-container {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.11);
+  box-shadow: none;
+}
+
+/* H. Mobile Sub-Tabs & Controls Polish across ALL 9 calculators */
+@media (max-width: 1023px) {
+  body.is-calculators-v4 .rp-dir-search-input {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 767px) {
+  body.is-calculators-v4 .rp-hub-hero {
+    padding: 24px 0 16px;
+  }
+  body.is-calculators-v4 .rp-calc-nav-bar {
+    position: static;
+    padding: 8px 0 12px;
+  }
+  body.is-calculators-v4 .rp-calc-nav-shell {
+    padding: 4px;
+    gap: 4px;
+  }
+  body.is-calculators-v4 .rp-calc-tab-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    font-size: 0.875rem;
+  }
+  body.is-calculators-v4 .rp-calc-scroll-btn {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+  }
+  body.is-calculators-v4 .rp-calc-section-active {
+    padding: 16px 0 32px;
+  }
+  body.is-calculators-v4 .rp-calc-controls-card {
+    padding: 16px;
+    gap: 16px;
+  }
+  body.is-calculators-v4 .rp-future-section {
+    padding: 32px 0 48px;
+  }
+  body.is-calculators-v4 .rp-future-header {
+    margin-bottom: 16px;
+  }
+  body.is-calculators-v4 .rp-directory-controls {
+    margin-bottom: 24px;
+  }
+  body.is-calculators-v4 .rp-dir-search-clear {
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+  }
+  body.is-calculators-v4 .rp-calc-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  body.is-calculators-v4 .rp-calc-card {
+    padding: 16px;
+  }
+  body.is-calculators-v4 .rp-table-section {
+    padding: 16px;
+    margin-bottom: 0;
+  }
+  body.is-calculators-v4 .rp-table-responsive {
+    overscroll-behavior-x: contain;
+  }
+  body.is-calculators-v4 :is(.rp-loan-tabs-list, .rp-share-subtabs, .rp-fdrd-subtabs, .rp-retire-subtabs, .rp-cagr-mode-switch) {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  body.is-calculators-v4 :is(.rp-loan-tabs-list, .rp-share-subtabs, .rp-fdrd-subtabs, .rp-retire-subtabs, .rp-cagr-mode-switch, .rp-unit-switch, .rp-freq-switch) > button {
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+  body.is-calculators-v4 .rp-loan-tabs-list {
+    justify-content: space-between;
+  }
+  body.is-calculators-v4 .rp-loan-tabs-list > .rp-loan-tab-btn {
+    padding: 8px 10px !important;
+    font-size: 0.8125rem !important;
+    flex: 1 1 auto !important;
+    justify-content: center;
+  }
+  body.is-calculators-v4 .rp-fdrd-subtabs > button,
+  body.is-calculators-v4 .rp-retire-subtabs > button {
+    flex: 1 1 0;
+    padding: 8px 8px;
+    font-size: 0.8125rem;
+    justify-content: center;
+  }
+  body.is-calculators-v4 .rp-freq-switch {
+    grid-template-columns: none !important;
+    flex-direction: row !important;
+    justify-content: flex-start;
+  }
+  body.is-calculators-v4 .rp-inflation-presets-wrap,
+  body.is-calculators-v4 .rp-goal-presets-bar {
+    width: 100%;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+  }
+  body.is-calculators-v4 .rp-maturity-header {
+    flex-wrap: wrap;
+  }
+  body.is-calculators-v4 .advisor-capsule-float {
+    bottom: max(12px, env(safe-area-inset-bottom, 12px));
+    right: max(12px, env(safe-area-inset-right, 12px));
+  }
+  body.is-calculators-v4 .advisor-capsule-link {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  html:not([data-theme="dark"]) body:has(#calculators-hero) .footer-section {
+    background: #FFFFFF;
+    border-color: var(--color-border);
+    box-shadow: none;
+  }
+  body:has(#calculators-hero) .footer-bottom {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 16px));
+  }
+}
+
+/* Fix Tax marital switch pill stretching when stacked on narrow phones */
+@media (max-width: 600px) {
+  body.is-calculators-v4 .rp-marital-switch {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    border-radius: 16px !important;
+    gap: 8px;
+    padding: 8px !important;
+  }
+  body.is-calculators-v4 .rp-marital-switch > .rp-marital-btn {
+    width: 100%;
+    min-height: 44px;
+    border-radius: 12px !important;
+    justify-content: center;
+  }
+  body.is-calculators-v4 .rp-marital-switch > .rp-lg-lens {
+    border-radius: 12px !important;
+  }
+  body.is-calculators-v4 .rp-tax-type-bar {
+    padding: 16px;
+  }
+}
+
+/* Compact phone landscape (e.g. 844x390) */
+@media (max-height: 500px) and (orientation: landscape) {
+  body.is-calculators-v4 .rp-hub-hero {
+    padding: 16px 0 12px;
+  }
+  body.is-calculators-v4 .rp-calc-nav-bar {
+    position: static;
+    padding: 8px 0;
+  }
+  body.is-calculators-v4 .rp-calc-section-active {
+    padding: 16px 0 32px;
+  }
+  body.is-calculators-v4 .rp-calc-tab-btn,
+  body.is-calculators-v4 .rp-calc-scroll-btn {
+    min-height: 44px;
+  }
+  body.is-calculators-v4 .rp-calc-scroll-btn {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* I. Ensure sub-tab controls render crisp with zero flicker when switching inside reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  body.is-calculators-v4 .rp-vtype-btn,
+  body.is-calculators-v4 [data-lg-lens-group="1"] > button {
+    transition: none !important;
+    transform: none !important;
+  }
+}

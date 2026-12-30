@@ -1,0 +1,27 @@
+.DS_Store
+.vscode/
+
+# Dependencies
+node_modules/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Build outputs
+coverage/
+dist/
+.next/
+
+# IDE / Agent tooling
+.agents/
+skills-lock.json
+.claude/
+agent/
+.playwright-mcp/
+tests/screenshots/
+screenshots/
+scratch/
+_ai-workspace/
+*.map

@@ -1,0 +1,1825 @@
+/* ============================================================================
+   risePaisa — Flagship Courses Page (/courses): Whole-Page Liquid Glass v4.0
+   Complete architectural redesign on a pure #FFFFFF white canvas (and obsidian
+   #060608 dark mode). Zero new features or buttons.
+   Optical rendering powered by bilalgursen/liquid-glass v4.0 (WebGL2, MIT).
+   ============================================================================ */
+
+:root {
+  --cd-w-canvas: #ffffff;
+  --cd-w-ink: #09090b;
+  --cd-w-ink-2: #374151;
+  --cd-w-muted: #6b7280;
+  --cd-w-accent: #0071e3;
+  --cd-w-emerald: #14b852;
+  --cd-w-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --cd-w-divider: rgba(15, 23, 42, 0.08);
+
+  /* Pure #FFFFFF Luminous Floating Liquid Glass Tokens */
+  --cd-w-divider: rgba(15, 23, 42, 0.10);
+  --cd-w-ink-2: #1f2937;
+  --cd-w-muted: #4b5563;
+  --cd-w-sheet-bg: linear-gradient(
+    162deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(250, 252, 255, 0.88) 54%,
+    rgba(241, 245, 251, 0.90) 100%
+  );
+  --cd-w-sheet-rim:
+    inset 0 2px 1px rgba(255, 255, 255, 1),
+    inset 1.5px 0 1px rgba(255, 255, 255, 0.92),
+    inset 0 -2px 3px rgba(15, 23, 42, 0.068),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.88),
+    0 0 0 0.75px rgba(15, 23, 42, 0.115),
+    0 1px 2px rgba(15, 23, 42, 0.055),
+    0 12px 26px -10px rgba(15, 23, 42, 0.13),
+    0 24px 48px -18px rgba(15, 23, 42, 0.11);
+  --cd-w-sheet-rim-float:
+    inset 0 2px 1px rgba(255, 255, 255, 1),
+    inset 1.5px 0 1px rgba(255, 255, 255, 0.95),
+    inset 0 -2px 3px rgba(15, 23, 42, 0.072),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.90),
+    0 0 0 0.75px rgba(15, 23, 42, 0.125),
+    0 2px 4px rgba(15, 23, 42, 0.06),
+    0 16px 34px -10px rgba(15, 23, 42, 0.15),
+    0 32px 60px -20px rgba(15, 23, 42, 0.13);
+  --cd-w-sheet-rim-hover:
+    inset 0 2px 1px rgba(255, 255, 255, 1),
+    inset 1.5px 0 1px rgba(255, 255, 255, 0.96),
+    inset 0 -2px 3px rgba(15, 23, 42, 0.085),
+    0 0 0 0.75px rgba(15, 23, 42, 0.17),
+    0 4px 10px rgba(15, 23, 42, 0.075),
+    0 20px 42px -12px rgba(15, 23, 42, 0.18);
+  --cd-w-pill-bg: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.99) 0%,
+    rgba(243, 246, 251, 0.90) 100%
+  );
+  --cd-w-pill-rim:
+    inset 0 2px 0.75px rgba(255, 255, 255, 1),
+    inset 1px 0 0 rgba(255, 255, 255, 0.88),
+    inset 0 -1.5px 2px rgba(15, 23, 42, 0.075),
+    0 0 0 0.75px rgba(15, 23, 42, 0.13),
+    0 1px 2px rgba(15, 23, 42, 0.065),
+    0 8px 18px -6px rgba(15, 23, 42, 0.15);
+  --cd-w-pill-rim-hover:
+    inset 0 2px 1px rgba(255, 255, 255, 1),
+    inset 1px 0 0 rgba(255, 255, 255, 0.95),
+    inset 0 -2px 2.5px rgba(15, 23, 42, 0.095),
+    0 0 0 0.75px rgba(15, 23, 42, 0.19),
+    0 2px 4px rgba(15, 23, 42, 0.075),
+    0 14px 28px -8px rgba(15, 23, 42, 0.20);
+  --cd-w-droplet-rim:
+    inset 0 2px 0.75px rgba(255, 255, 255, 1),
+    inset 0 -1.5px 2px rgba(15, 23, 42, 0.09),
+    0 0 0 0.75px rgba(15, 23, 42, 0.13),
+    0 2px 4px rgba(15, 23, 42, 0.06),
+    0 6px 14px -5px rgba(15, 23, 42, 0.15);
+}
+
+[data-theme="dark"] {
+  --cd-w-canvas: #0b0c10;
+  --cd-w-ink: #f8fafc;
+  --cd-w-ink-2: #d1d5db;
+  --cd-w-muted: #9ca3af;
+  --cd-w-divider: rgba(255, 255, 255, 0.10);
+  --cd-w-sheet-bg: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.058) 0%,
+    rgba(20, 22, 30, 0.56) 46%,
+    rgba(14, 16, 22, 0.62) 100%
+  );
+  --cd-w-sheet-rim:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.045),
+    0 0 0 0.5px rgba(255, 255, 255, 0.085),
+    0 2px 6px rgba(0, 0, 0, 0.42),
+    0 18px 42px -14px rgba(0, 0, 0, 0.80);
+  --cd-w-sheet-rim-float:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.05),
+    0 0 0 0.5px rgba(255, 255, 255, 0.095),
+    0 4px 10px rgba(0, 0, 0, 0.48),
+    0 24px 56px -14px rgba(0, 0, 0, 0.86);
+  --cd-w-sheet-rim-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 0 0 0.5px rgba(255, 255, 255, 0.14),
+    0 6px 14px rgba(0, 0, 0, 0.52),
+    0 22px 48px -12px rgba(0, 0, 0, 0.88);
+  --cd-w-pill-bg: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.095) 0%,
+    rgba(255, 255, 255, 0.036) 100%
+  );
+  --cd-w-pill-rim:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 0 0 0.5px rgba(255, 255, 255, 0.105),
+    0 2px 5px rgba(0, 0, 0, 0.40),
+    0 10px 24px -8px rgba(0, 0, 0, 0.72);
+  --cd-w-pill-rim-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 0 0 0.5px rgba(255, 255, 255, 0.165),
+    0 4px 10px rgba(0, 0, 0, 0.48),
+    0 14px 30px -8px rgba(0, 0, 0, 0.78);
+  --cd-w-droplet-rim:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 0 0 0.5px rgba(255, 255, 255, 0.105),
+    0 4px 12px -4px rgba(0, 0, 0, 0.62);
+}
+
+/* ── Mobile-Native Platform Hygiene ── */
+html:has(#course-page) {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+body:has(#course-page) {
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.is-courses-v4 :is(
+  .cd-module-header,
+  .cd-faq-header,
+  .cd-expand-toggle-btn,
+  .cd-free-demo-pill,
+  .cd-pay-tag,
+  #buy-course-whatsapp-btn,
+  #ask-question-btn,
+  #mobile-bar-whatsapp-btn
+) {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+body.is-courses-v4 :is(
+  .cd-expand-toggle-btn,
+  .cd-free-demo-pill,
+  #buy-course-whatsapp-btn,
+  #ask-question-btn,
+  #mobile-bar-whatsapp-btn
+):active {
+  transform: scale(0.97);
+}
+
+/* ── Pure #FFFFFF White Background (Light Mode) ── */
+html:not([data-theme="dark"]):has(#course-page),
+html:not([data-theme="dark"]) body:has(#course-page),
+html:not([data-theme="dark"]) body:has(#course-page) #app,
+html:not([data-theme="dark"]) body.is-courses-v4 .cd-page,
+html:not([data-theme="dark"]):has(#course-page) .cd-page,
+html:not([data-theme="dark"]):has(#course-page) #footer-container,
+html:not([data-theme="dark"]):has(#course-page) .footer {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+}
+
+html[data-theme="dark"]:has(#course-page) {
+  color-scheme: dark;
+}
+
+html[data-theme="dark"]:has(#course-page),
+html[data-theme="dark"] body:has(#course-page),
+html[data-theme="dark"] body:has(#course-page) #app,
+html[data-theme="dark"] body.is-courses-v4 .cd-page,
+html[data-theme="dark"]:has(#course-page) .cd-page,
+html[data-theme="dark"]:has(#course-page) #footer-container,
+html[data-theme="dark"]:has(#course-page) .footer {
+  background-color: #0b0c10 !important;
+  background-image: none !important;
+}
+
+html body.is-courses-v4 .cd-page,
+html:has(#course-page) .cd-page {
+  position: relative;
+  min-height: 100svh;
+  padding-top: clamp(26px, 3.5vw, 48px);
+  padding-bottom: clamp(64px, 8vw, 96px);
+  overflow-x: clip;
+  isolation: isolate;
+}
+
+/* Disable tinted aurora pseudo-element in light mode so background is 100% pure #FFFFFF */
+html:not([data-theme="dark"]) body.is-courses-v4 .cd-page::before,
+html:not([data-theme="dark"]):has(#course-page) .cd-page::before {
+  display: none !important;
+  content: none !important;
+  background: none !important;
+}
+
+/* Keep dark-mode optical depth glow untouched */
+html[data-theme="dark"] body.is-courses-v4 .cd-page::before,
+html[data-theme="dark"]:has(#course-page) .cd-page::before {
+  content: "" !important;
+  position: fixed !important;
+  inset: 0 !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  opacity: 1 !important;
+  filter: none !important;
+  display: block !important;
+  transform: translateZ(0) !important;
+  background:
+    linear-gradient(148deg, #000000 0%, #000000 42%, #000000 76%, #000000 100%) !important;
+}
+
+.cd-ambient-grid {
+  display: none !important;
+}
+
+/* Floating Liquid Glass Navbar (Scoped to /courses) */
+html:not([data-theme="dark"]):has(#course-page) :is(.navbar, .navbar.scrolled) {
+  background: rgba(255, 255, 255, 0.88) !important;
+  background-image: none !important;
+  backdrop-filter: blur(24px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07) !important;
+}
+
+html:has(#course-page) :is(.nav-auth-btn, .theme-toggle-btn, .tablet-account-btn, .nav-toggle):not([data-glass-ready]) {
+  background: var(--cd-w-pill-bg) !important;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow: var(--cd-w-pill-rim) !important;
+  backdrop-filter: blur(20px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(165%) !important;
+}
+
+html:has(#course-page) :is(#theme-toggle-btn-desktop, #theme-toggle-btn-mobile, #nav-signin-btn, #tablet-account-btn, #nav-toggle) {
+  flex-shrink: 0 !important;
+}
+
+html:has(#course-page) :is(#theme-toggle-btn-desktop, #theme-toggle-btn-mobile) {
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+html:has(#course-page) :is(#theme-toggle-btn-desktop, #theme-toggle-btn-mobile) .theme-icon {
+  z-index: 2;
+}
+
+html:has(#course-page) :is(#theme-toggle-btn-desktop, #theme-toggle-btn-mobile) svg {
+  width: 17px !important;
+  height: 17px !important;
+}
+
+html:has(#course-page) :is(#nav-signin-btn, #tablet-account-btn) :is(svg, span) {
+  position: relative;
+  z-index: 2;
+}
+
+html:not([data-theme="dark"]):has(#course-page) .nav-active-pill { display: none !important; }
+
+html:has(#course-page) #navbar .nav-cta {
+  color: #ffffff !important;
+  transition: transform 150ms var(--cd-w-ease), filter 150ms ease !important;
+}
+
+html:has(#course-page) #navbar .nav-cta:not([data-glass-ready]) {
+  background: linear-gradient(180deg, #0b7cf0 0%, #005bbd 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.36) !important;
+  box-shadow:
+    inset 0 1.5px 0.75px rgba(255, 255, 255, 0.56),
+    0 8px 20px -6px rgba(0, 99, 204, 0.45) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html:has(#course-page) #navbar .nav-cta:hover {
+    filter: brightness(1.07);
+    transform: translateY(-1px);
+  }
+}
+
+html:not([data-theme="dark"]):has(#course-page) .mobile-quick-btn.active {
+  background: linear-gradient(180deg, #0b7cf0 0%, #005bbd 100%) !important;
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.46),
+    0 3px 8px -2px rgba(0, 99, 204, 0.38) !important;
+}
+
+html[data-theme="dark"]:has(#course-page) .mobile-quick-btn.active {
+  background: linear-gradient(180deg, #1b86f5 0%, #0060c7 100%) !important;
+  color: #ffffff !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 4px 12px -2px rgba(0, 113, 227, 0.46) !important;
+}
+
+html:not([data-theme="dark"]):has(#course-page) .nav-link:not(.active) {
+  color: #1f2937 !important;
+}
+
+html:not([data-theme="dark"]):has(#course-page) .nav-link.active {
+  color: #09090b !important;
+  font-weight: 600 !important;
+}
+
+/* Smoked Obsidian Dark Navbar */
+html[data-theme="dark"]:has(#course-page) :is(.navbar, .navbar.scrolled) {
+  background: rgba(11, 12, 16, 0.84) !important;
+  background-image: none !important;
+  backdrop-filter: blur(30px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(180%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
+  box-shadow: 0 12px 34px -16px rgba(0, 0, 0, 0.85) !important;
+}
+
+html[data-theme="dark"]:has(#course-page) :is(.nav-auth-btn, .theme-toggle-btn, .tablet-account-btn, .nav-toggle):not([data-glass-ready]) {
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+html[data-theme="dark"]:has(#course-page) :is(#theme-toggle-btn-desktop, #theme-toggle-btn-mobile) {
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"]:has(#course-page) .nav-link:not(.active) {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"]:has(#course-page) .nav-link.active {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+html[data-theme="dark"]:has(#course-page) .nav-active-pill { display: none !important; }
+
+/* Footer Social Glass Droplets */
+html:has(#course-page) .footer .footer-social a {
+  border-radius: 9999px !important;
+  color: var(--cd-w-ink) !important;
+  transition: transform 150ms var(--cd-w-ease) !important;
+}
+
+html:has(#course-page) .footer .footer-social a:not([data-glass-ready]) {
+  background: var(--cd-w-pill-bg) !important;
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow: var(--cd-w-droplet-rim) !important;
+}
+
+html:has(#course-page) .footer .footer-social a svg {
+  position: relative;
+  z-index: 2;
+}
+
+html:has(#course-page) #footer-container,
+html:has(#course-page) .footer {
+  position: relative;
+  z-index: 2;
+  display: block;
+}
+
+html:not([data-theme="dark"]):has(#course-page) .footer {
+  background: rgba(255, 255, 255, 0.38) !important;
+  backdrop-filter: blur(22px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.72) !important;
+}
+
+html[data-theme="dark"]:has(#course-page) .footer {
+  background: rgba(8, 12, 22, 0.42) !important;
+  backdrop-filter: blur(24px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(165%) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.09) !important;
+}
+
+/* ── Container & Redesigned Asymmetric Split Grid ── */
+html body.is-courses-v4 .cd-container,
+html:has(#course-page) .cd-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1260px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+@media (min-width: 768px) {
+  html body.is-courses-v4 .cd-container,
+  html:has(#course-page) .cd-container {
+    padding-left: max(24px, env(safe-area-inset-left, 0px));
+    padding-right: max(24px, env(safe-area-inset-right, 0px));
+  }
+}
+
+@media (min-width: 1024px) {
+  html body.is-courses-v4 .cd-container,
+  html:has(#course-page) .cd-container {
+    max-width: var(--container-xl, 1200px);
+    padding-left: max(40px, env(safe-area-inset-left, 0px));
+    padding-right: max(40px, env(safe-area-inset-right, 0px));
+  }
+
+  html body.is-courses-v4 .cd-layout-grid,
+  html:has(#course-page) .cd-layout-grid {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 48px;
+    align-items: start;
+  }
+
+  html body.is-courses-v4 .cd-sidebar-column,
+  html:has(#course-page) .cd-sidebar-column {
+    position: sticky;
+    top: calc(var(--nav-height, 54px) + 24px);
+  }
+}
+
+/* Strip legacy fills on outer wrappers */
+body.is-courses-v4 :is(
+  .cd-intro-block,
+  .cd-demo-section,
+  .cd-highlights-section,
+  .cd-curriculum-section,
+  .cd-supporting-section,
+  .cd-outcomes-block,
+  .cd-faq-block
+) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* ── WebGL2 Liquid Glass Host Contract (Page + Navbar + Footer + Sticky Bar) ── */
+html:has(#course-page) :is(.cd-page, #navbar, .footer, #mobile-sticky-bar) [data-glass-host] {
+  position: relative;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html:has(#course-page) :is(.cd-page, #navbar, .footer, #mobile-sticky-bar) [data-glass-host] > canvas[data-lg-v4-canvas] {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  display: block;
+}
+
+html:has(#course-page) :is(.cd-page, #navbar, .footer, #mobile-sticky-bar) [data-glass-host]:focus-visible {
+  outline: 2px solid var(--cd-w-accent);
+  outline-offset: 2px;
+}
+
+/* Drop ALL competing CSS backgrounds, borders, shadows & blurs once real WebGL2 glass draws */
+html:has(#course-page) :is(.cd-page, #navbar, .footer, #mobile-sticky-bar) [data-glass-host][data-glass-ready] {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Keep overflow visible on every WebGL2 host so bevels, dispersion & shadows bloom cleanly */
+html:has(#course-page) :is(
+  #navbar .nav-link,
+  #navbar .mobile-quick-actions,
+  #theme-toggle-btn-desktop,
+  #nav-signin-btn,
+  #navbar .nav-cta,
+  #theme-toggle-btn-mobile,
+  #tablet-account-btn,
+  #nav-toggle,
+  .footer .footer-social a,
+  .cd-demo-glass-bezel,
+  #purchase-card,
+  .cd-compact-highlights,
+  .cd-highlight-icon,
+  .cd-outcome-card,
+  .cd-outcome-icon-circle,
+  #curriculum-accordion,
+  #course-faq-accordion,
+  .cd-lesson-free-demo,
+  .cd-disclaimer-box,
+  .cd-pay-tag,
+  .cd-free-demo-pill,
+  #cd-expand-all-btn,
+  #ask-question-btn,
+  #buy-course-whatsapp-btn,
+  #mobile-bar-whatsapp-btn
+) {
+  overflow: visible !important;
+}
+
+/* Keep CTA children crisp above the WebGL2 glass canvas */
+html:has(#course-page) :is(#buy-course-whatsapp-btn, #ask-question-btn, #mobile-bar-whatsapp-btn, #cd-expand-all-btn, .cd-free-demo-pill) > :not(canvas) {
+  position: relative;
+  z-index: 2;
+}
+
+/* Gentle entry motion (pure transform + opacity, zero layout shift) */
+@keyframes cdGlassRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html body.is-courses-v4 .cd-intro-block {
+    animation: cdGlassRise 340ms var(--cd-w-ease) both;
+  }
+  html body.is-courses-v4 .cd-demo-glass-bezel {
+    animation: cdGlassRise 380ms var(--cd-w-ease) 40ms both;
+  }
+  html body.is-courses-v4 #purchase-card {
+    animation: cdGlassRise 400ms var(--cd-w-ease) 60ms both;
+  }
+  html body.is-courses-v4 .cd-compact-highlights {
+    animation: cdGlassRise 420ms var(--cd-w-ease) 90ms both;
+  }
+}
+
+/* ── Monumental Editorial Course Title ── */
+html body.is-courses-v4 .cd-intro-block,
+html:has(#course-page) .cd-intro-block {
+  padding: 0 !important;
+  margin-bottom: 24px;
+}
+
+html body.is-courses-v4 .cd-hero-title,
+html:has(#course-page) .cd-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.75vw, 2.35rem);
+  font-weight: 700;
+  letter-spacing: -0.032em;
+  line-height: 1.12;
+  color: var(--cd-w-ink);
+  margin: 0;
+  text-wrap: balance;
+}
+
+html body.is-courses-v4 .cd-hero-title:has(+ .cd-hero-subtitle) {
+  margin-bottom: 12px;
+}
+
+html body.is-courses-v4 .cd-hero-subtitle {
+  font-size: clamp(1rem, 1.2vw, 1.0625rem);
+  line-height: 1.55;
+  color: var(--cd-w-ink-2);
+  max-width: 64ch;
+  margin: 0;
+}
+
+/* ── Section Rhythm ── */
+html body.is-courses-v4 .cd-demo-section {
+  margin-bottom: 24px;
+}
+
+html body.is-courses-v4 .cd-highlights-section {
+  margin-bottom: 48px;
+}
+
+html body.is-courses-v4 .cd-outcomes-block {
+  margin-top: 48px;
+}
+
+html body.is-courses-v4 .cd-curriculum-section {
+  margin-bottom: 48px;
+}
+
+html body.is-courses-v4 .cd-section-header {
+  margin-bottom: 16px;
+}
+
+html body.is-courses-v4 .cd-section-heading,
+html:has(#course-page) .cd-section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 2.1vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: var(--cd-w-ink);
+}
+
+/* ── Concentric Liquid Glass Video Bezel (6px Light / 4px Smoked Dark) ── */
+html body.is-courses-v4 .cd-demo-glass-bezel,
+html:has(#course-page) .cd-demo-glass-bezel {
+  padding: 8px;
+  border-radius: 26px;
+  border: 1px solid transparent;
+  overflow: visible;
+}
+
+html body.is-courses-v4 .cd-demo-glass-bezel:not([data-glass-ready]),
+html:has(#course-page) .cd-demo-glass-bezel:not([data-glass-ready]) {
+  background: var(--cd-w-sheet-bg);
+  border-color: rgba(255, 255, 255, 0.88);
+  box-shadow: var(--cd-w-sheet-rim-float);
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+}
+
+html[data-theme="dark"] body.is-courses-v4 .cd-demo-glass-bezel:not([data-glass-ready]),
+html[data-theme="dark"]:has(#course-page) .cd-demo-glass-bezel:not([data-glass-ready]) {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+html body.is-courses-v4 .cd-demo-video-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  --media-border-radius: 18px;
+  --media-video-border-radius: 18px;
+  overflow: hidden;
+  border: none;
+  box-shadow: 0 0 0 0.5px rgba(15, 23, 42, 0.10);
+  background: #0b0c10;
+}
+
+html body.is-courses-v4 .cd-demo-video-wrapper video-skin {
+  border-radius: 18px;
+  --media-border-radius: 18px;
+  --media-video-border-radius: 18px;
+}
+
+html[data-theme="dark"] body.is-courses-v4 .cd-demo-video-wrapper,
+html[data-theme="dark"] body.is-courses-v4 .cd-demo-video-wrapper video-skin {
+  border-radius: 16px;
+  --media-border-radius: 16px;
+  --media-video-border-radius: 16px;
+}
+
+/* ── Unified Single-Sheet Floating Liquid Glass Material ── */
+html body.is-courses-v4 :is(
+  #purchase-card,
+  .cd-compact-highlights,
+  .cd-outcome-card,
+  #curriculum-accordion,
+  #course-faq-accordion,
+  .cd-disclaimer-box
+):not([data-glass-ready]) {
+  background: var(--cd-w-sheet-bg) !important;
+  border: 1px solid rgba(255, 255, 255, 0.88) !important;
+  box-shadow: var(--cd-w-sheet-rim) !important;
+  backdrop-filter: blur(24px) saturate(165%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(165%) !important;
+}
+
+html[data-theme="dark"] body.is-courses-v4 :is(
+  #purchase-card,
+  .cd-compact-highlights,
+  .cd-outcome-card,
+  #curriculum-accordion,
+  #course-faq-accordion,
+  .cd-disclaimer-box
+):not([data-glass-ready]) {
+  border-color: rgba(255, 255, 255, 0.13) !important;
+}
+
+html body.is-courses-v4 #purchase-card,
+html body.is-courses-v4 .cd-compact-highlights,
+html body.is-courses-v4 .cd-outcome-card,
+html body.is-courses-v4 #curriculum-accordion,
+html body.is-courses-v4 #course-faq-accordion,
+html body.is-courses-v4 .cd-disclaimer-box {
+  transition: transform 200ms var(--cd-w-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html body.is-courses-v4 .cd-outcome-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--cd-w-sheet-rim-hover) !important;
+  }
+}
+
+/* ── Unified Glass Metrics Strip (Unified 20px Floating Glass Capsule) ── */
+html body.is-courses-v4 #course-page .cd-compact-highlights {
+  display: grid;
+  grid-template-columns: 0.94fr 1.24fr 1.04fr;
+  gap: 0;
+  border-radius: 20px;
+  padding: 6px;
+}
+
+html body.is-courses-v4 #course-page .cd-compact-highlights .cd-highlight-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 16px;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transform: none !important;
+}
+
+html body.is-courses-v4 #course-page .cd-compact-highlights .cd-highlight-card + .cd-highlight-card {
+  border-left: 1px solid var(--cd-w-divider) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html body.is-courses-v4 #course-page .cd-compact-highlights .cd-highlight-card:hover {
+    background: transparent !important;
+    border-top: 0 !important;
+    border-right: 0 !important;
+    border-bottom: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+}
+
+/* Sculpted Liquid Glass Icon Droplets */
+html body.is-courses-v4 .cd-highlight-icon,
+html body.is-courses-v4 .cd-outcome-icon-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #0066cc;
+  border: 1px solid transparent;
+}
+
+html body.is-courses-v4 :is(.cd-highlight-icon, .cd-outcome-icon-circle):not([data-glass-ready]) {
+  background: var(--cd-w-pill-bg);
+  border-color: rgba(255, 255, 255, 0.90);
+  box-shadow: var(--cd-w-droplet-rim);
+}
+
+html[data-theme="dark"] body.is-courses-v4 .cd-highlight-icon,
+html[data-theme="dark"] body.is-courses-v4 .cd-outcome-icon-circle {
+  color: #60a5fa;
+}
+
+html[data-theme="dark"] body.is-courses-v4 :is(.cd-highlight-icon, .cd-outcome-icon-circle):not([data-glass-ready]) {
+  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(147, 197, 253, 0.20);
+}
+
+html body.is-courses-v4 :is(.cd-highlight-icon, .cd-outcome-icon-circle) svg {
+  position: relative;
+  z-index: 2;
+}
+
+html body.is-courses-v4 .cd-highlight-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+}
+
+html body.is-courses-v4 .cd-highlight-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+html body.is-courses-v4 .cd-highlight-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+html body.is-courses-v4 .cd-highlight-body strong {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.24;
+  color: var(--cd-w-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+html body.is-courses-v4 .cd-highlight-body span {
+  font-size: 12px;
+  line-height: 1.32;
+  color: var(--cd-w-muted);
+}
+
+/* ── Bento-Sculpted Learning Outcomes (2x2 Airy Liquid Glass Tiles) ── */
+html body.is-courses-v4 .cd-outcomes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+html body.is-courses-v4 .cd-outcome-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  border-radius: 20px;
+  padding: 24px;
+}
+
+html body.is-courses-v4 .cd-outcome-icon-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+
+html body.is-courses-v4 .cd-outcome-icon-circle svg {
+  width: 20px;
+  height: 20px;
+}
+
+html body.is-courses-v4 .cd-outcome-title {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: var(--cd-w-ink);
+  margin: 0 0 8px;
+  text-wrap: balance;
+}
+
+html body.is-courses-v4 .cd-outcome-desc {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--cd-w-ink-2);
+  margin: 0;
+}
+
+/* ── Curriculum Header & Expand All GlassButton ── */
+html body.is-courses-v4 .cd-curriculum-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+html body.is-courses-v4 .cd-expand-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 9999px;
+  border: 1px solid transparent !important;
+  color: var(--cd-w-ink) !important;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: transform 150ms var(--cd-w-ease), color 150ms ease;
+}
+
+html body.is-courses-v4 .cd-expand-toggle-btn:not([data-glass-ready]) {
+  background: var(--cd-w-pill-bg) !important;
+  border-color: rgba(255, 255, 255, 0.88) !important;
+  box-shadow: var(--cd-w-pill-rim) !important;
+}
+
+html[data-theme="dark"] body.is-courses-v4 .cd-expand-toggle-btn {
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] body.is-courses-v4 .cd-expand-toggle-btn:not([data-glass-ready]) {
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html body.is-courses-v4 .cd-expand-toggle-btn:hover {
+    transform: translateY(-1px);
+  }
+}
+
+/* ── Single-Sheet Unified Curriculum Glass Container (iOS 26 / visionOS style!) ── */
+html body.is-courses-v4 #curriculum-accordion,
+html body.is-courses-v4 .cd-curriculum-accordion {
+  border-radius: 20px !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0 !important;
+  overflow: visible !important;
+}
+
+html body.is-courses-v4 #course-page #curriculum-accordion .cd-module-item {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  overflow: hidden;
+}
+
+html body.is-courses-v4 #course-page #curriculum-accordion .cd-module-item + .cd-module-item {
+  border-top: 1px solid var(--cd-w-divider) !important;
+}
+
+html body.is-courses-v4 #curriculum-accordion .cd-module-header {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  color: var(--cd-w-ink);
+  padding: 16px 24px;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html body.is-courses-v4 #curriculum-accordion .cd-module-header:hover {
+    background: rgba(15, 23, 42, 0.032);
+  }
+
+  html[data-theme="dark"] body.is-courses-v4 #curriculum-accordion .cd-module-header:hover {
+    background: rgba(255, 255, 255, 0.055);
+  }
+}
+
+html body.is-courses-v4 .cd-module-name {
+  color: var(--cd-w-ink);
+  font-size: 15px;
+  font-weight: 660;
+  letter-spacing: -0.018em;
+}
+
+html body.is-courses-v4 .cd-module-duration {
+  color: var(--cd-w-muted);
+  font-size: 12.8px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+html body.is-courses-v4 .cd-module-chevron,
+html body.is-courses-v4 .cd-faq-chevron {
+  transition: transform 220ms var(--cd-w-ease);
+}
+
+html body.is-courses-v4 .cd-module-body {
+  padding: 0 10px 12px;
+}
+
+html body.is-courses-v4 .cd-lessons-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+html body.is-courses-v4 .cd-lesson-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-radius: 15px;
+  padding: 11px 14px;
+  background: transparent;
+  border: none;
+  transition: background-color 140ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html body.is-courses-v4 .cd-lesson-row:hover {
+    background: rgba(15, 23, 42, 0.04);
+  }
+
+  html[data-theme="dark"] body.is-courses-v4 .cd-lesson-row:hover {
+    background: rgba(255, 255, 255, 0.06);
+  }
+}
+
+/* Lifted Floating Liquid Glass Free Demo Row */
+html body.is-courses-v4 .cd-lesson-free-demo:not([data-glass-ready]) {
+  background: var(--cd-w-pill-bg) !important;
+  border: 1px solid rgba(255, 255, 255, 0.88) !important;
+  box-shadow: var(--cd-w-droplet-rim) !important;
+}
+
+html[data-theme="dark"] body.is-courses-v4 .cd-lesson-free-demo:not([data-glass-ready]) {
+  background: linear-gradient(90deg, rgba(59, 130, 246, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%) !important;
+  border: 1px solid rgba(147, 197, 253, 0.20) !important;
+}
+
+html body.is-courses-v4 .cd-lesson-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: nowrap;
+  min-width: 0;
+  flex: 1;
+}
+
+html body.is-courses-v4 .cd-lesson-title-link {
+  min-width: 0;
+  text-decoration: none;
+}
+
+html body.is-courses-v4 .cd-lesson-title {
+  color: var(--cd-w-ink);
+  font-size: 13.8px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Jewel Optical Blue Liquid Glass Free Demo Badge */
+html body.is-courses-v4 .cd-free-demo-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 9999px;
+  font-size: 11.5px;
+  font-weight: 660;
+  letter-spacing: -0.005em;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-decoration: none;
+  color: #ffffff !important;
+  border: 1px solid transparent !important;
+  transition: transform 140ms var(--cd-w-ease), filter 140ms ease;
+}
+
+html body.is-courses-v4 .cd-free-demo-pill:not([data-glass-ready]) {
+  background: linear-gradient(180deg, #0b7cf0 0%, #005bbd 100%) !important;
+  border-color: rgba(255, 255, 255, 0.36) !important;
+  box-shadow: 0 6px 14px -4px rgba(0, 99, 204, 0.45) !important;
+}
+
+/* ── Single-Sheet Unified FAQ Glass Container (Unified 20px) ── */
+html body.is-courses-v4 #course-faq-accordion,
+html body.is-courses-v4 .cd-faq-list {
+  border-radius: 20px !important;
+  padding: 4px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0 !important;
+  overflow: visible !important;
+}
+
+html body.is-courses-v4 #course-page #course-faq-accordion .cd-faq-item {
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html body.is-courses-v4 #course-page #course-faq-accordion .cd-faq-item + .cd-faq-item {
+  border-top: 1px solid var(--cd-w-divider) !important;
+}
+
+html body.is-courses-v4 #course-faq-accordion .cd-faq-header {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  color: var(--cd-w-ink);
+  padding: 16px 24px;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html body.is-courses-v4 #course-faq-accordion .cd-faq-header:hover {
+    background: rgba(15, 23, 42, 0.032);
+  }
+
+  html[data-theme="dark"] body.is-courses-v4 #course-faq-accordion .cd-faq-header:hover {
+    background: rgba(255, 255, 255, 0.055);
+  }
+}
+
+html body.is-courses-v4 .cd-faq-q {
+  color: var(--cd-w-ink);
+  font-size: 15px;
+  font-weight: 660;
+  letter-spacing: -0.018em;
+}
+
+html body.is-courses-v4 .cd-faq-body {
+  padding: 0 20px 18px;
+}
+
+html body.is-courses-v4 .cd-faq-a {
+  color: var(--cd-w-ink-2);
+  font-size: 14px;
+  line-height: 1.62;
+  max-width: 68ch;
+  margin: 0;
+}
+
+html body.is-courses-v4 .cd-faq-a a,
+html body.is-courses-v4 .cd-disclaimer-text a {
+  color: var(--cd-w-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ── Educational Disclaimer Glass Callout ── */
+html body.is-courses-v4 .cd-disclaimer-box {
+  border-radius: 20px;
+  padding: 18px 24px;
+  margin-top: 24px !important;
+}
+
+html body.is-courses-v4 .cd-disclaimer-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+html body.is-courses-v4 .cd-disclaimer-icon {
+  color: var(--cd-w-accent);
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+html body.is-courses-v4 .cd-disclaimer-label {
+  color: var(--cd-w-ink);
+  font-size: 13.2px;
+  font-weight: 680;
+  letter-spacing: -0.012em;
+}
+
+html body.is-courses-v4 .cd-disclaimer-text {
+  color: var(--cd-w-muted);
+  font-size: 12.8px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ── Showpiece Floating Right Enrollment Glass Slab ── */
+html body.is-courses-v4 #purchase-card,
+html body.is-courses-v4 .cd-purchase-card {
+  border-radius: 20px;
+  padding: 24px;
+}
+
+html body.is-courses-v4 .cd-card-thumb-container {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--cd-w-divider);
+  box-shadow: none;
+  margin: 0 0 24px;
+}
+
+html body.is-courses-v4 .cd-card-thumb-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+html[data-theme="dark"] body.is-courses-v4 .cd-card-thumb-container {
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.72);
+}
+
+html[data-theme="dark"] body.is-courses-v4 .cd-card-thumb-img {
+  filter: brightness(0.92) contrast(1.03);
+}
+
+html body.is-courses-v4 .cd-card-price-section {
+  margin-bottom: 18px;
+  padding: 0 2px;
+}
+
+html body.is-courses-v4 .cd-card-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+html body.is-courses-v4 .cd-card-currency {
+  font-size: 14px;
+  font-weight: 680;
+  letter-spacing: 0.03em;
+  color: var(--cd-w-muted);
+}
+
+html body.is-courses-v4 .cd-card-price-number {
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 3.2vw, 2.95rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  color: var(--cd-w-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Paired 10px-apart GlassButtons with native COHESION pull-to-melt! */
+html body.is-courses-v4 .cd-purchase-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+html body.is-courses-v4 #buy-course-whatsapp-btn.btn-whatsapp,
+html body.is-courses-v4 #mobile-bar-whatsapp-btn.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px !important;
+  min-height: 48px !important;
+  padding: 0 24px !important;
+  border-radius: 9999px !important;
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em;
+  color: #ffffff !important;
+  text-decoration: none;
+  border: 1px solid transparent !important;
+  transition: transform 150ms var(--cd-w-ease), filter 150ms ease !important;
+}
+
+html body.is-courses-v4 #buy-course-whatsapp-btn.btn-whatsapp:not([data-glass-ready]),
+html body.is-courses-v4 #mobile-bar-whatsapp-btn.btn-whatsapp:not([data-glass-ready]) {
+  background: linear-gradient(180deg, #109443 0%, #0b7a35 100%) !important;
+  border-color: rgba(255, 255, 255, 0.34) !important;
+  box-shadow: 0 10px 24px -6px rgba(11, 122, 53, 0.48) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html body.is-courses-v4 #buy-course-whatsapp-btn.btn-whatsapp:hover,
+  html body.is-courses-v4 #mobile-bar-whatsapp-btn.btn-whatsapp:hover {
+    filter: brightness(1.06);
+    transform: translateY(-1.5px);
+  }
+}
+
+html body.is-courses-v4 #ask-question-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px !important;
+  min-height: 48px !important;
+  padding: 0 24px !important;
+  border-radius: 9999px !important;
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em;
+  color: var(--cd-w-ink) !important;
+  text-decoration: none;
+  border: 1px solid transparent !important;
+  transition: transform 150ms var(--cd-w-ease) !important;
+}
+
+html body.is-courses-v4 #ask-question-btn:not([data-glass-ready]) {
+  background: var(--cd-w-pill-bg) !important;
+  border-color: rgba(255, 255, 255, 0.88) !important;
+  box-shadow: var(--cd-w-pill-rim) !important;
+}
+
+html[data-theme="dark"] body.is-courses-v4 #ask-question-btn {
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] body.is-courses-v4 #ask-question-btn:not([data-glass-ready]) {
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html body.is-courses-v4 #ask-question-btn:hover {
+    transform: translateY(-1.5px);
+  }
+}
+
+/* Open Hairline Payment Rails Row (Liquid Glass Micro Droplets, zero box-in-a-box) */
+html body.is-courses-v4 #purchase-card .cd-card-payments-accepted,
+html body.is-courses-v4 .cd-card-payments-accepted,
+html[data-theme="dark"] body:is(.is-courses-page, :has(#course-page)) .cd-card-payments-accepted {
+  background: transparent !important;
+  background-image: none !important;
+  border-top: 1px solid var(--cd-w-divider) !important;
+  border-bottom: 1px solid var(--cd-w-divider) !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 15px 2px !important;
+  margin-bottom: 18px !important;
+}
+
+html body.is-courses-v4 .cd-payments-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 620;
+  letter-spacing: 0.04em;
+  color: var(--cd-w-muted);
+  margin-bottom: 10px;
+}
+
+html body.is-courses-v4 .cd-payments-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+html body.is-courses-v4 .cd-pay-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 620;
+  color: var(--cd-w-ink);
+  border: 1px solid transparent !important;
+}
+
+html body.is-courses-v4 .cd-pay-tag:not([data-glass-ready]) {
+  background: var(--cd-w-pill-bg) !important;
+  border-color: rgba(255, 255, 255, 0.90) !important;
+  box-shadow: var(--cd-w-droplet-rim) !important;
+}
+
+html[data-theme="dark"] body.is-courses-v4 .cd-pay-tag:not([data-glass-ready]) {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Included Checklist */
+html body.is-courses-v4 .cd-card-included-section {
+  padding: 0 2px;
+}
+
+html body.is-courses-v4 .cd-included-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  color: var(--cd-w-ink);
+  margin-bottom: 12px;
+}
+
+html body.is-courses-v4 .cd-included-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+html body.is-courses-v4 .cd-included-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.6px;
+  line-height: 1.4;
+  color: var(--cd-w-ink-2);
+}
+
+html body.is-courses-v4 .cd-check-bullet {
+  color: var(--cd-w-accent);
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+html body.is-courses-v4 .cd-check-bullet svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* ── Floating Scroll / Mobile Purchase Capsule ── */
+html body.is-courses-v4 .cd-mobile-sticky-bar {
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  border-radius: 9999px;
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.92) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 1) !important;
+  box-shadow: var(--cd-w-sheet-rim-float) !important;
+  backdrop-filter: blur(22px) saturate(140%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(140%) !important;
+}
+
+html[data-theme="dark"] body.is-courses-v4 .cd-mobile-sticky-bar {
+  background: rgba(16, 16, 20, 0.62) !important;
+  border-color: rgba(255, 255, 255, 0.20) !important;
+}
+
+body.has-mobile-menu .cd-mobile-sticky-bar,
+body.is-fullscreen .cd-mobile-sticky-bar,
+body.rp-mobile-fs-active .cd-mobile-sticky-bar,
+body:has(.mobile-menu.open) .cd-mobile-sticky-bar,
+body:has(.search-modal-overlay.open) .cd-mobile-sticky-bar {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateX(-50%) translateY(120%) !important;
+}
+
+/* ── Overflow & Long-Word Safety (320px → 4K) ── */
+body.is-courses-v4 :is(
+  .cd-hero-title,
+  .cd-hero-subtitle,
+  .cd-highlight-body,
+  .cd-outcome-text,
+  .cd-module-meta-left,
+  .cd-module-name,
+  .cd-lesson-left,
+  .cd-lesson-title,
+  .cd-faq-q,
+  .cd-disclaimer-text
+) {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+/* ── Tablet & Mobile Responsive Perfection ── */
+@media (max-width: 1023px) {
+  html body.is-courses-v4 #course-page {
+    padding-top: 16px;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+
+  html body.is-courses-v4 #course-page .cd-layout-grid {
+    gap: 24px;
+  }
+
+  html body.is-courses-v4 #course-page .cd-intro-block,
+  html body.is-courses-v4 #course-page .cd-demo-section,
+  html body.is-courses-v4 #course-page .cd-sidebar-column,
+  html body.is-courses-v4 #course-page .cd-highlights-section,
+  html body.is-courses-v4 #course-page .cd-curriculum-section {
+    margin-bottom: 0;
+  }
+
+  html body.is-courses-v4 #course-page .cd-outcomes-block {
+    margin-top: 24px;
+  }
+
+  html body.is-courses-v4 #course-page .cd-curriculum-section,
+  html body.is-courses-v4 #course-page .cd-supporting-section {
+    margin-top: 0;
+  }
+
+  html body.is-courses-v4 #course-page .cd-curriculum-header .cd-section-heading {
+    font-size: clamp(1.375rem, 2.1vw, 1.75rem);
+  }
+
+  html body.is-courses-v4 #course-page .cd-expand-toggle-btn {
+    height: 44px;
+    min-height: 44px;
+    padding: 0 16px;
+    font-size: 13px;
+  }
+
+  html body.is-courses-v4 #purchase-card,
+  html body.is-courses-v4 #course-page .cd-purchase-card {
+    border-radius: 20px;
+    padding: 24px;
+  }
+
+  html body.is-courses-v4 #course-page .cd-free-demo-pill {
+    min-height: 44px;
+    height: 44px;
+    padding: 0 16px;
+    font-size: 12.5px;
+    box-shadow: none !important;
+  }
+
+  /* Keep sticky capsule aligned to page padding & safe area */
+  html body.is-courses-v4 #mobile-sticky-bar.cd-mobile-sticky-bar {
+    bottom: max(16px, env(safe-area-inset-bottom, 0px));
+    width: calc(100% - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+    max-width: 480px;
+    padding: 0;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: 0 8px 24px -8px rgba(20, 184, 82, 0.45) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  html body.is-courses-v4 #mobile-sticky-bar.cd-mobile-sticky-bar .cd-sticky-buy-btn {
+    width: 100%;
+    height: 48px !important;
+    min-height: 48px !important;
+    font-size: 15px !important;
+  }
+}
+
+/* Tablet: balanced 3-column highlights strip (prevents 2+1 orphan row) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  html body.is-courses-v4 #course-page .cd-compact-highlights {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-radius: 16px;
+    padding: 4px;
+  }
+
+  html body.is-courses-v4 #course-page .cd-compact-highlights .cd-highlight-card:last-child {
+    grid-column: auto;
+  }
+
+  html body.is-courses-v4 #course-page .cd-compact-highlights .cd-highlight-card + .cd-highlight-card {
+    border-left: 1px solid var(--cd-w-divider) !important;
+    border-top: 0 !important;
+  }
+
+  html body.is-courses-v4 #mobile-sticky-bar.cd-mobile-sticky-bar {
+    width: calc(100% - 48px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+  }
+}
+
+@media (max-width: 767px) {
+  /* Compact, overlap-free mobile navbar across 320px–767px */
+  html:has(#course-page) .navbar-inner {
+    gap: 6px !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  html:has(#course-page) .nav-logo {
+    flex-shrink: 0 !important;
+  }
+
+  html:has(#course-page) .mobile-quick-actions {
+    gap: 2px !important;
+    padding: 3px !important;
+    margin: 0 auto !important;
+    flex-shrink: 1 !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  html:has(#course-page) .mobile-quick-btn {
+    padding: 0 7px !important;
+    font-size: 10.6px !important;
+    height: 29px !important;
+    min-height: 29px !important;
+    flex-shrink: 0 !important;
+  }
+
+  html:has(#course-page) .mobile-nav-cluster {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+  }
+
+  html:has(#course-page) :is(#theme-toggle-btn-mobile, #nav-toggle) {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    min-height: 34px !important;
+    flex-shrink: 0 !important;
+  }
+
+  html body.is-courses-v4 #course-page .cd-container {
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  html body.is-courses-v4 #course-page .cd-hero-title {
+    font-size: clamp(1.06rem, 5.25vw, 1.8rem);
+    letter-spacing: -0.028em;
+    line-height: 1.15;
+  }
+
+  html body.is-courses-v4 #course-page .cd-section-heading,
+  html body.is-courses-v4 #course-page .cd-curriculum-header .cd-section-heading {
+    font-size: clamp(1.25rem, 5.2vw, 1.375rem);
+    line-height: 1.25;
+  }
+
+  html body.is-courses-v4 #course-page .cd-demo-glass-bezel {
+    padding: 6px;
+    border-radius: 22px;
+  }
+
+  html[data-theme="dark"] body.is-courses-v4 #course-page .cd-demo-glass-bezel {
+    padding: 4px;
+    border-radius: 20px;
+  }
+
+  html body.is-courses-v4 #course-page .cd-demo-video-wrapper,
+  html body.is-courses-v4 #course-page .cd-demo-video-wrapper video-skin {
+    border-radius: 16px;
+    --media-border-radius: 16px;
+    --media-video-border-radius: 16px;
+  }
+
+  html body.is-courses-v4 #purchase-card,
+  html body.is-courses-v4 #course-page .cd-purchase-card {
+    border-radius: 20px;
+    padding: 20px 16px;
+  }
+
+  html body.is-courses-v4 #course-page .cd-compact-highlights {
+    grid-template-columns: 1fr;
+    border-radius: 20px;
+    padding: 0;
+    margin-bottom: 0;
+  }
+
+  html body.is-courses-v4 #course-page .cd-compact-highlights .cd-highlight-card + .cd-highlight-card {
+    border-left: 0 !important;
+    border-top: 1px solid var(--cd-w-divider) !important;
+  }
+
+  html body.is-courses-v4 #course-page .cd-compact-highlights .cd-highlight-card {
+    padding: 14px 16px;
+    gap: 12px;
+  }
+
+  html body.is-courses-v4 #course-page .cd-highlight-body strong {
+    font-size: 15px;
+  }
+
+  html body.is-courses-v4 #course-page .cd-highlight-body span {
+    font-size: 13px;
+  }
+
+  html body.is-courses-v4 #course-page .cd-outcomes-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  html body.is-courses-v4 #course-page .cd-outcome-card {
+    border-radius: 20px;
+    padding: 16px;
+    gap: 12px;
+  }
+
+  html body.is-courses-v4 #course-page .cd-outcome-icon-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+
+  html body.is-courses-v4 #course-page .cd-outcome-desc {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  html body.is-courses-v4 #curriculum-accordion,
+  html body.is-courses-v4 #course-faq-accordion {
+    border-radius: 20px !important;
+    padding: 0 !important;
+  }
+
+  html body.is-courses-v4 #curriculum-accordion .cd-module-header,
+  html body.is-courses-v4 #course-faq-accordion .cd-faq-header {
+    padding: 14px 16px;
+    min-height: 52px;
+  }
+
+  html body.is-courses-v4 #course-page .cd-module-name,
+  html body.is-courses-v4 #course-page .cd-faq-q {
+    font-size: 15.5px;
+    line-height: 1.35;
+  }
+
+  html body.is-courses-v4 #course-page .cd-module-body {
+    padding: 0 12px 12px;
+  }
+
+  html body.is-courses-v4 #course-page .cd-lesson-row {
+    padding: 10px 8px;
+    min-height: 44px;
+    gap: 8px;
+  }
+
+  html body.is-courses-v4 #course-page .cd-lesson-free-demo {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  html body.is-courses-v4 #course-page .cd-lesson-left {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+
+  html body.is-courses-v4 #course-page .cd-lesson-title {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  html body.is-courses-v4 #course-page .cd-free-demo-pill {
+    min-height: 44px;
+    height: 44px;
+    padding: 0 18px;
+    margin-left: 0;
+    font-size: 13px;
+    box-shadow: none !important;
+  }
+
+  html body.is-courses-v4 #course-page .cd-faq-body {
+    padding: 0 16px 16px;
+  }
+
+  html body.is-courses-v4 #course-page .cd-faq-a {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  html body.is-courses-v4 #course-page .cd-included-item {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  html body.is-courses-v4 #course-page .cd-disclaimer-box {
+    border-radius: 20px;
+    padding: 16px;
+    margin-top: 24px !important;
+  }
+
+  html body.is-courses-v4 #course-page .cd-disclaimer-text {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  html body.is-courses-v4 #course-page :is(
+    .cd-outcome-card,
+    #curriculum-accordion,
+    #course-faq-accordion,
+    .cd-disclaimer-box
+  ) {
+    contain: layout style;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+/* Narrow phones (320-390px): balanced 2x2 payment tags (zero orphan pill) */
+@media (max-width: 414px) {
+  html body.is-courses-v4 #course-page .cd-payments-tags {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  html body.is-courses-v4 #course-page .cd-pay-tag {
+    justify-content: center;
+    height: 34px;
+    font-size: 12px;
+  }
+
+  html body.is-courses-v4 #buy-course-whatsapp-btn.btn-whatsapp {
+    font-size: 14px !important;
+    padding: 0 16px !important;
+  }
+}
+
+/* Landscape phones: keep sticky capsule comfortable (>=44px tap target) */
+@media (max-height: 500px) and (orientation: landscape) {
+  html body.is-courses-v4 #mobile-sticky-bar.cd-mobile-sticky-bar {
+    bottom: max(12px, env(safe-area-inset-bottom, 0px));
+    width: auto;
+    min-width: 240px;
+    max-width: calc(100% - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+  }
+
+  html body.is-courses-v4 #mobile-sticky-bar.cd-mobile-sticky-bar .cd-sticky-buy-btn {
+    height: 44px !important;
+    min-height: 44px !important;
+    padding: 0 24px !important;
+    font-size: 14px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body.is-courses-v4 :is(
+    .cd-outcome-card,
+    .cd-expand-toggle-btn,
+    .cd-free-demo-pill,
+    .cd-module-collapse,
+    .cd-faq-collapse,
+    .cd-module-chevron,
+    .cd-faq-chevron,
+    .cd-mobile-sticky-bar,
+    #buy-course-whatsapp-btn,
+    #ask-question-btn
+  ) {
+    transition: none !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  html body.is-courses-v4 :is(
+    #purchase-card,
+    .cd-compact-highlights,
+    .cd-outcome-card,
+    #curriculum-accordion,
+    #course-faq-accordion,
+    .cd-disclaimer-box,
+    .cd-demo-glass-bezel,
+    #ask-question-btn,
+    .cd-expand-toggle-btn,
+    .cd-mobile-sticky-bar
+  ) {
+    background: var(--cd-w-canvas) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}

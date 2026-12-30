@@ -1,0 +1,67 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Helper function: verifies administrative authorization via Cloud Firestore
+    function isAdmin() {
+      return request.auth != null &&
+        firestore.exists(/databases/(default)/documents/admins/$(request.auth.uid));
+    }
+
+    // Course learning resources: only administrators can upload, overwrite, or delete
+    match /courses/{courseSlug}/resources/{fileName} {
+      // Authenticated users can read learning resources
+      allow read: if request.auth != null;
+
+      // Only authorized administrators can upload or delete files
+      allow write: if isAdmin()
+                   && request.resource.size <= 25 * 1024 * 1024
+                   && (
+                     request.resource.contentType.matches('application/pdf') ||
+                     request.resource.contentType.matches('text/csv') ||
+                     request.resource.contentType.matches('application/vnd.openxmlformats-officedocument.*') ||
+                     request.resource.contentType.matches('application/vnd.ms-excel') ||
+                     request.resource.contentType.matches('application/msword') ||
+                     request.resource.contentType.matches('application/zip') ||
+                     request.resource.contentType.matches('text/html') ||
+                     request.resource.contentType.matches('text/plain')
+                   );
+
+      allow delete: if isAdmin();
+    }
+
+    // Course and lesson images (posters, thumbnails, instructor avatars):
+    match /courses/{courseSlug}/images/{fileName} {
+      // Publicly viewable on the website
+      allow read: if true;
+
+      // Only authorized administrators can upload, overwrite, or delete images
+      allow write: if isAdmin()
+                   && request.resource.size <= 5 * 1024 * 1024
+                   && request.resource.contentType.matches('image/.*');
+
+      allow delete: if isAdmin();
+    }
+
+    // Resource images (thumbnails, screenshots):
+    match /resources/{resourceSlug}/images/{fileName} {
+      allow read: if true;
+      allow write: if isAdmin()
+                   && request.resource.size <= 5 * 1024 * 1024
+                   && request.resource.contentType.matches('image/.*');
+      allow delete: if isAdmin();
+    }
+
+    // Downloadable resource files (PDF, XLSX, CSV, ZIP, docs):
+    match /resources/{resourceSlug}/files/{fileName} {
+      allow read: if true;
+      allow write: if isAdmin()
+                   && request.resource.size <= 50 * 1024 * 1024;
+      allow delete: if isAdmin();
+    }
+
+    // Default deny catch-all
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,600 @@
+/* ==============================================================================
+   risePaisa - Premium Apple-Inspired Design System Tokens & Semantic Variables
+   Designed for Clarity, Restraint, Typography, Spacing, and Financial Authority
+   ============================================================================== */
+
+:root,
+[data-theme="light"] {
+  /* ── Apple Canvas & Surface Architecture (Light Mode) ────── */
+  --color-canvas:              #FFFFFF;  /* Pure gallery white */
+  --color-canvas-parchment:    #F5F5F7;  /* Apple signature off-white parchment */
+  --color-bg:                  #FFFFFF;  /* Default page background: clean gallery white */
+  --color-bg-alt:              #F5F5F7;  /* Alternating section canvas */
+  --color-bg-subtle:           #E5E5EA;  /* Sub-canvas / table header */
+  
+  /* Layered Surfaces (Clean Solid Content Surfaces) */
+  --color-surface:             #FFFFFF;  /* Primary card surface */
+  --color-surface-hover:       #FFFFFF;
+  --color-surface-active:      #F5F5F7;
+  --color-surface-elevated:    var(--liquid-glass-sheet-bg);  /* Modals, popovers, dropdowns */
+  --color-surface-subtle:      rgba(0, 0, 0, 0.035);
+  --color-surface-card:        #FFFFFF;  /* Utility cards */
+  --color-surface-pearl:       #FAFAFC;  /* Ghost pill capsule fill */
+  --color-surface-tile-1:      #272729;  /* Museum dark tile */
+  --color-surface-tile-2:      #2A2A2C;  /* Elevated dark tile card */
+  --color-surface-tile-3:      #1D1D1F;  /* Deep contrast surface */
+  --color-surface-black:       #000000;  /* Cinematic void */
+
+  /* ── Action & Brand Accent (Apple Action Blue) ────────────── */
+  --color-primary:             #0071E3;  /* Apple Action Blue */
+  --color-primary-hover:       #0077ED;
+  --color-primary-active:      #0062C4;
+  --color-primary-light:       #EBF5FF;  /* Pale sky blue tint */
+  --color-primary-text:        #0055A5;  /* Deep Action Blue: 6.88:1 contrast */
+  --color-primary-subtle:      rgba(0, 113, 227, 0.08);
+  --color-primary-on-dark:     #2997FF;  /* Brighter blue on dark surfaces */
+  --color-accent:              #0071E3;
+  --color-accent-hover:        #0077ED;
+  --color-accent-active:       #0062C4;
+  --color-accent-dark:         #0055A5;
+  --color-accent-subtle:       rgba(0, 113, 227, 0.08);
+  --color-accent-glow:         transparent;
+  --focus-ring:                rgba(0, 113, 227, 0.35);
+
+  /* ── Navigation & Outline State Tokens ───────────────────── */
+  --nav-item-active-bg:        rgba(0, 113, 227, 0.08);
+  --nav-item-active-text:      #0071E3;
+  --nav-item-active-bullet:    #0071E3;
+  --nav-item-hover-bg:         rgba(0, 0, 0, 0.04);
+  --nav-item-hover-text:       #1D1D1F;
+
+  /* ── Typography: Apple Near-Black Ink Hierarchy ──────────── */
+  --color-white:               #FFFFFF;
+  --color-heading:             #1D1D1F;  /* Photographic near-black */
+  --color-text:                #1D1D1F;  /* Primary body read */
+  --color-text-secondary:      #6E6E73;  /* Subtitles & supporting paragraphs */
+  --color-text-muted:          #86868B;  /* Metadata, timestamps, fine print */
+  --color-ink:                 #1D1D1F;
+  --color-ink-secondary:       #6E6E73;
+  --color-ink-muted:           #86868B;
+  --color-ink-on-dark:         #FFFFFF;
+  --color-ink-muted-dark:      #A1A1A6;
+
+  /* ── Hairline Borders & Dividers ─────────────────────────── */
+  --color-hairline:            rgba(0, 0, 0, 0.08);
+  --color-hairline-subtle:     rgba(0, 0, 0, 0.04);
+  --color-border:              rgba(0, 0, 0, 0.08);
+  --color-border-light:        rgba(0, 0, 0, 0.04);
+  --color-border-hover:        rgba(0, 0, 0, 0.14);
+  --color-border-focus:        rgba(0, 113, 227, 0.6);
+  --color-divider:             rgba(0, 0, 0, 0.06);
+
+  /* ── Navbar Chrome: Apple Frosted Glass ──────────────────── */
+  --nav-bg:                    rgba(255, 255, 255, 0.80);
+  --nav-bg-scrolled:           rgba(255, 255, 255, 0.88);
+  --nav-link-color:            rgba(29, 29, 31, 0.85);
+  --nav-link-hover:            #0071E3;
+
+  /* ── Card System Defaults (Clear Content Surfaces: Opaque) ── */
+  --card-bg:                   #FFFFFF;
+  --card-bg-hover:             #FFFFFF;
+  --card-border:               1px solid rgba(0, 0, 0, 0.08);
+  --card-border-hover:         1px solid rgba(0, 0, 0, 0.14);
+  --card-backdrop:             none;
+  --card-radius:               var(--radius-xl, 18px);
+
+  /* ── Form Controls & Inputs ──────────────────────────────── */
+  --input-bg:                  #FFFFFF;
+  --input-bg-focus:            #FFFFFF;
+  --input-border:              rgba(0, 0, 0, 0.12);
+
+  /* ── Elevation: Apple Signature Product Depth ────────────── */
+  --shadow-xs:                 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-sm:                 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-md:                 0 4px 14px rgba(0, 0, 0, 0.05);
+  --shadow-lg:                 0 10px 28px rgba(0, 0, 0, 0.07);
+  --shadow-xl:                 0 20px 48px rgba(0, 0, 0, 0.09);
+  --shadow-card:               0 1px 3px rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  --shadow-card-hover:         0 4px 16px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.10);
+  --shadow-product:            0 14px 40px -10px rgba(0, 0, 0, 0.18), 0 4px 14px -2px rgba(0, 0, 0, 0.08);
+  --shadow-modal:              0 24px 60px rgba(0, 0, 0, 0.18);
+
+  /* ── Semantic Financial Status ───────────────────────────── */
+  --color-success:             #248A3D;
+  --color-warning:             #B25000;
+  --color-error:               #D70015;
+  --color-danger:              #D70015;
+  --color-info:                #0071E3;
+
+  /* ── Controls & Scrollbars ───────────────────────────────── */
+  --color-scrollbar-thumb:     rgba(0, 0, 0, 0.18);
+  --color-scrollbar-thumb-hover: rgba(0, 0, 0, 0.32);
+  --slider-track-bg:           rgba(0, 0, 0, 0.08);
+
+  /* ── Authentic Apple Liquid Glass System (Light Mode) ───────── */
+  /* Regular Liquid Glass (Primary Navigation, Modals, Floating Bars, Flyouts) */
+  --liquid-glass-bg:           linear-gradient(180deg, rgba(255, 255, 255, 0.70) 0%, rgba(255, 255, 255, 0.46) 55%, rgba(255, 255, 255, 0.58) 100%);
+  --liquid-glass-bg-hover:     rgba(255, 255, 255, 0.82);
+  --liquid-glass-bg-active:    rgba(245, 247, 252, 0.90);
+  --liquid-glass-bg-scrolled:  linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(250, 252, 255, 0.72) 100%);
+  --liquid-glass-border:       rgba(0, 0, 0, 0.07);
+  --liquid-glass-border-subtle: rgba(0, 0, 0, 0.05);
+  --liquid-glass-highlight:    inset 0 1px 0.5px rgba(255, 255, 255, 0.95), inset 0 -0.5px 0.5px rgba(0, 0, 0, 0.03);
+  --liquid-glass-blur:         blur(28px) saturate(210%) brightness(102%) contrast(102%);
+  --liquid-glass-shadow:       0 8px 24px -2px rgba(0, 0, 0, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+  --liquid-glass-shadow-lg:    0 16px 36px -4px rgba(0, 0, 0, 0.07), 0 2px 6px rgba(0, 0, 0, 0.03);
+  --liquid-glass-shadow-sm:    0 4px 16px rgba(0, 0, 0, 0.04);
+
+  /* Clear Liquid Glass (Transient Overlays, Floating Controls, Knobs, Pills) */
+  --liquid-glass-clear-bg:     rgba(255, 255, 255, 0.65);
+  --liquid-glass-clear-hover:  rgba(255, 255, 255, 0.80);
+  --liquid-glass-clear-border: rgba(255, 255, 255, 0.75);
+  --liquid-glass-clear-highlight: inset 0 1px 0.5px rgba(255, 255, 255, 0.95), inset 0 0 0 1px rgba(255, 255, 255, 0.50);
+  --liquid-glass-clear-blur:   blur(18px) saturate(180%);
+  --liquid-glass-clear-shadow: 0 6px 20px -4px rgba(0, 0, 0, 0.06);
+
+  /* Subtle Translucent Material (Pills, Chips, Quick Actions) */
+  --liquid-glass-subtle-bg:    rgba(255, 255, 255, 0.55);
+  --liquid-glass-subtle-hover: rgba(255, 255, 255, 0.70);
+  --liquid-glass-subtle-border: rgba(0, 0, 0, 0.05);
+  --liquid-glass-subtle-blur:  blur(14px) saturate(160%);
+
+  /* Elevated Glass Sheet / Dialog Surface (Light) */
+  --liquid-glass-sheet-bg:     rgba(255, 255, 255, 0.82);
+  --liquid-glass-sheet-border: rgba(255, 255, 255, 0.85);
+  --liquid-glass-sheet-highlight: inset 0 1.5px 0.5px 0 #FFFFFF, inset 0 0 0 1px rgba(255, 255, 255, 0.60);
+  --liquid-glass-sheet-blur:   blur(28px) saturate(190%);
+  --liquid-glass-sheet-shadow: 0 20px 48px -8px rgba(15, 23, 42, 0.10), 0 4px 14px -2px rgba(15, 23, 42, 0.04);
+
+  /* ── 1. Drawer Surface Material (Apple Frosted Liquid Glass Sheet) ── */
+  --liquid-glass-drawer-bg:        linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(248, 250, 255, 0.76) 100%);
+  --liquid-glass-drawer-border:    rgba(255, 255, 255, 0.75);
+  --liquid-glass-drawer-blur:      blur(24px) saturate(180%);
+  --liquid-glass-drawer-shadow:    -14px 0 40px -4px rgba(15, 23, 42, 0.12), -4px 0 12px -2px rgba(15, 23, 42, 0.04);
+  --liquid-glass-drawer-highlight: inset 1px 0 0.5px rgba(255, 255, 255, 0.85);
+  --liquid-glass-drawer-overlay:   rgba(15, 23, 42, 0.22);
+
+  /* ── 1b. Dropdown Surface Material (Apple Floating Liquid Glass Panel) ── */
+  --liquid-glass-dropdown-bg:        linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(246, 249, 255, 0.88) 100%);
+  --liquid-glass-dropdown-border:    rgba(255, 255, 255, 0.95);
+  --liquid-glass-dropdown-blur:      blur(28px) saturate(210%) brightness(102%);
+  --liquid-glass-dropdown-shadow:    inset 0 1.5px 0.5px #FFFFFF, inset 0 0 0 1px rgba(255, 255, 255, 0.70), 0 20px 48px -6px rgba(15, 23, 42, 0.22), 0 8px 20px -2px rgba(15, 23, 42, 0.10);
+
+  /* ── 2. Raised Glass Buttons & Control Capsules (Light Theme) ── */
+  --raised-glass-bg:               linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(246, 248, 254, 0.74) 100%);
+  --raised-glass-bg-hover:         #ffffff;
+  --raised-glass-bg-active:        linear-gradient(180deg, rgba(235, 240, 250, 0.90) 0%, rgba(246, 248, 254, 0.85) 100%);
+  --raised-glass-border:           rgba(255, 255, 255, 0.90);
+  --raised-glass-border-lower:     rgba(0, 0, 0, 0.06);
+  --raised-glass-highlight:        inset 0 1.5px 0.5px #ffffff, inset 0 0 0 1px rgba(255, 255, 255, 0.75);
+  --raised-glass-shadow:           0 4px 14px -2px rgba(15, 23, 42, 0.06), 0 1.5px 4px -1px rgba(15, 23, 42, 0.04);
+  --raised-glass-shadow-hover:     0 6px 20px -3px rgba(15, 23, 42, 0.10), 0 2px 6px -1px rgba(15, 23, 42, 0.05);
+  --raised-glass-shadow-pressed:   0 1px 3px rgba(15, 23, 42, 0.08), inset 0 1.5px 2px rgba(0, 0, 0, 0.06);
+
+  /* ── 3. Raised Glass Nav Items (Drawer & Menus) ── */
+  --raised-nav-item-bg:            linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(248, 249, 254, 0.72) 100%);
+  --raised-nav-item-bg-hover:      #ffffff;
+  --raised-nav-item-bg-active:     linear-gradient(180deg, rgba(0, 113, 227, 0.12) 0%, rgba(0, 113, 227, 0.06) 100%);
+  --raised-nav-item-border:        rgba(255, 255, 255, 0.88);
+  --raised-nav-item-border-active: rgba(0, 113, 227, 0.32);
+  --raised-nav-item-highlight:     inset 0 1px 0.5px rgba(255, 255, 255, 0.95);
+  --raised-nav-item-shadow:        0 2px 6px rgba(15, 23, 42, 0.04);
+
+  /* ── 4. Raised WhatsApp Action (Vibrant Physical Green Glass) ── */
+  --raised-wa-bg:                  linear-gradient(180deg, #28D264 0%, #1DB956 100%);
+  --raised-wa-bg-hover:            linear-gradient(180deg, #2CE26B 0%, #1EC158 100%);
+  --raised-wa-highlight:           inset 0 1.5px 0.5px rgba(255, 255, 255, 0.50), inset 0 -1.5px 1px rgba(0, 0, 0, 0.16), inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+  --raised-wa-shadow:              0 6px 18px -3px rgba(27, 179, 82, 0.28), 0 2px 6px -1px rgba(0, 0, 0, 0.08);
+
+  /* ── 5. Raised Primary Action (Apple Action Blue Glass) ── */
+  --raised-primary-bg:             linear-gradient(180deg, #0a84ff 0%, #0066cc 100%);
+  --raised-primary-bg-hover:       linear-gradient(180deg, #1f8eff 0%, #0071e3 100%);
+  --raised-primary-highlight:      inset 0 1.5px 0.5px rgba(255, 255, 255, 0.40), inset 0 -1.5px 1px rgba(0, 0, 0, 0.20), inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  --raised-primary-shadow:         0 6px 20px -3px rgba(0, 113, 227, 0.38), 0 2px 6px -1px rgba(0, 0, 0, 0.12);
+
+  /* ── 6. Raised Dark / Utility Action (Apple Ink Glass) ── */
+  --raised-dark-bg:                linear-gradient(180deg, #2c2c2e 0%, #1d1d1f 100%);
+  --raised-dark-bg-hover:          linear-gradient(180deg, #3a3a3c 0%, #242426 100%);
+  --raised-dark-highlight:         inset 0 1.5px 0.5px rgba(255, 255, 255, 0.28), inset 0 -1.5px 1px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  --raised-dark-shadow:            0 4px 14px -2px rgba(0, 0, 0, 0.25), 0 1.5px 4px -1px rgba(0, 0, 0, 0.15);
+
+  /* ── 7. Raised Outline & Ghost Controls ── */
+  --raised-outline-bg:             rgba(255, 255, 255, 0.65);
+  --raised-outline-bg-hover:       rgba(255, 255, 255, 0.95);
+  --raised-outline-border:         rgba(0, 0, 0, 0.12);
+  --raised-outline-border-hover:   rgba(0, 113, 227, 0.35);
+  --raised-outline-highlight:      inset 0 1.5px 0.5px #ffffff, inset 0 0 0 1px rgba(255, 255, 255, 0.60);
+  --raised-outline-shadow:         0 2px 8px -1px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --raised-outline-shadow-hover:   0 4px 14px -2px rgba(0, 113, 227, 0.15), 0 1.5px 4px rgba(15, 23, 42, 0.06);
+
+  /* ── 8. Material C: Elevated Content Card System ── */
+  --card-highlight:                inset 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.95), inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+  --card-shadow-3d:                0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 18px -2px rgba(15, 23, 42, 0.06), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  --card-shadow-3d-hover:          0 2px 6px rgba(15, 23, 42, 0.04), 0 14px 32px -4px rgba(15, 23, 42, 0.10), 0 0 0 1px rgba(0, 113, 227, 0.20);
+  --card-shadow-3d-pressed:        0 1px 2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04), inset 0 1px 2px rgba(0, 0, 0, 0.04);
+
+  /* ── 9. Material D: Media & Image Framing ── */
+  --media-frame-border:            rgba(0, 0, 0, 0.08);
+  --media-frame-highlight:         inset 0 1.5px 0.5px rgba(255, 255, 255, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.20);
+  --media-frame-shadow:            0 4px 16px -3px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
+  --media-frame-shadow-hover:      0 8px 24px -4px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(0, 0, 0, 0.06);
+
+  /* ── 10. Form Controls: Inset Tactile Depth & Focus ── */
+  --input-inset-shadow:            inset 0 1.5px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --input-focus-ring-shadow:       0 0 0 3.5px var(--focus-ring), inset 0 1px 2px rgba(0, 0, 0, 0.02);
+  --slider-track-inset-shadow:     inset 0 1.5px 3px rgba(0, 0, 0, 0.14), 0 1px 1px rgba(255, 255, 255, 0.60);
+  --slider-thumb-physical-shadow:  0 3px 10px rgba(0, 0, 0, 0.22), 0 1px 3px rgba(0, 0, 0, 0.12);
+  --slider-thumb-highlight:        inset 0 1.5px 0.5px #ffffff, inset 0 -1px 0.5px rgba(0, 0, 0, 0.10);
+
+  /* Legacy aliases for backward compatibility */
+  --glass-bg:                  var(--liquid-glass-bg);
+  --glass-border:              var(--liquid-glass-border);
+  --glass-blur:                var(--liquid-glass-blur);
+}
+
+[data-theme="dark"] {
+  /* ── Apple Canvas & Surface Architecture (Dark Mode) ─────── */
+  --color-canvas:              #000000;  /* Pure OLED black void */
+  --color-canvas-parchment:    #111113;  /* Dark neutral parchment */
+  --color-bg:                  #000000;  /* Pure OLED black page background */
+  --color-bg-alt:              rgba(18, 18, 20, 0.92);  /* Secondary neutral canvas */
+  --color-bg-subtle:           rgba(28, 28, 30, 0.92);  /* Sub-canvas / table header */
+  
+  /* Layered Surfaces (Liquid Glass Translucent Architecture) */
+  --color-surface:             var(--card-bg);  /* Elevated card surface */
+  --color-surface-hover:       var(--card-bg-hover);
+  --color-surface-active:      var(--liquid-glass-bg-active);
+  --color-surface-elevated:    var(--liquid-glass-sheet-bg);  /* Modals, popovers, dropdowns */
+  --color-surface-subtle:      rgba(255, 255, 255, 0.04);
+  --color-surface-card:        var(--card-bg);
+  --color-surface-pearl:       #2C2C2E;  /* Ghost pill capsule fill */
+  --color-surface-tile-1:      #1D1D1F;
+  --color-surface-tile-2:      #252527;
+  --color-surface-tile-3:      #161617;
+  --color-surface-black:       #000000;
+  
+  /* ── Action & Brand Accent (Sky Link Blue) ───────────────── */
+  --color-primary:             #2997FF;  /* Brighter Action Blue on dark */
+  --color-primary-hover:       #47A5FF;
+  --color-primary-active:      #1D80E2;
+  --color-primary-light:       #38BDF8;
+  --color-primary-text:        #38BDF8;
+  --color-primary-subtle:      rgba(41, 151, 255, 0.15);
+  --color-primary-on-dark:     #2997FF;
+  --color-accent:              #2997FF;
+  --color-accent-hover:        #47A5FF;
+  --color-accent-active:       #1D80E2;
+  --color-accent-dark:         #1D80E2;
+  --color-accent-subtle:       rgba(41, 151, 255, 0.15);
+  --color-accent-glow:         transparent;
+  --focus-ring:                rgba(41, 151, 255, 0.45);
+
+  /* ── Navigation & Outline State Tokens ───────────────────── */
+  --nav-item-active-bg:        rgba(41, 151, 255, 0.15);
+  --nav-item-active-text:      #2997FF;
+  --nav-item-active-bullet:    #2997FF;
+  --nav-item-hover-bg:         rgba(255, 255, 255, 0.06);
+  --nav-item-hover-text:       #FFFFFF;
+
+  /* ── Typography: Clean Tonal Contrast ────────────────────── */
+  --color-white:               #FFFFFF;
+  --color-heading:             #F5F5F7;  /* Confident crisp titles */
+  --color-text:                #F5F5F7;  /* Primary body read */
+  --color-text-secondary:      #A1A1A6;  /* Supporting copy, subtitles */
+  --color-text-muted:          #86868B;  /* Micro-labels, fine print */
+  --color-ink:                 #F5F5F7;
+  --color-ink-secondary:       #A1A1A6;
+  --color-ink-muted:           #86868B;
+  --color-ink-on-dark:         #F5F5F7;
+  --color-ink-muted-dark:      #86868B;
+
+  /* ── Precision Hairline Borders & Dividers ───────────────── */
+  --color-hairline:            rgba(255, 255, 255, 0.12);
+  --color-hairline-subtle:     rgba(255, 255, 255, 0.06);
+  --color-border:              rgba(255, 255, 255, 0.12);
+  --color-border-light:        rgba(255, 255, 255, 0.06);
+  --color-border-hover:        rgba(255, 255, 255, 0.20);
+  --color-border-focus:        rgba(41, 151, 255, 0.6);
+  --color-divider:             rgba(255, 255, 255, 0.08);
+
+  /* ── Navbar Chrome: Frosted Glass ────────────────────────── */
+  --nav-bg:                    rgba(22, 22, 24, 0.78);
+  --nav-bg-scrolled:           rgba(22, 22, 24, 0.92);
+  --nav-link-color:            rgba(245, 245, 247, 0.85);
+  --nav-link-hover:            #2997FF;
+
+  /* ── Card System Defaults (Clear Content Surfaces: Opaque) ── */
+  --card-bg:                   #1C1C1E;
+  --card-bg-hover:             #242428;
+  --card-border:               1px solid rgba(255, 255, 255, 0.10);
+  --card-border-hover:         1px solid rgba(255, 255, 255, 0.18);
+  --card-backdrop:             none;
+  --card-radius:               var(--radius-xl, 18px);
+
+  /* ── Form Controls & Inputs ──────────────────────────────── */
+  --input-bg:                  #1C1C1E;
+  --input-bg-focus:            #242428;
+  --input-border:              rgba(255, 255, 255, 0.16);
+
+  /* ── Shadows: Soft Atmospheric Elevation ─────────────────── */
+  --shadow-xs:                 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm:                 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md:                 0 4px 16px rgba(0, 0, 0, 0.4);
+  --shadow-lg:                 0 12px 32px rgba(0, 0, 0, 0.5);
+  --shadow-xl:                 0 20px 48px rgba(0, 0, 0, 0.6);
+  --shadow-card:               0 1px 3px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --shadow-card-hover:         0 4px 20px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.14);
+  --shadow-product:            0 16px 44px -8px rgba(0, 0, 0, 0.65);
+  --shadow-modal:              0 24px 60px rgba(0, 0, 0, 0.7);
+
+  /* ── Semantic Financial Status ───────────────────────────── */
+  --color-success:             #30D158;
+  --color-warning:             #FF9F0A;
+  --color-error:               #FF453A;
+  --color-danger:              #FF453A;
+  --color-info:                #2997FF;
+
+  /* ── Controls & Scrollbars ───────────────────────────────── */
+  --color-scrollbar-thumb:     rgba(255, 255, 255, 0.18);
+  --color-scrollbar-thumb-hover: rgba(255, 255, 255, 0.32);
+  --slider-track-bg:           rgba(255, 255, 255, 0.12);
+
+  /* ── Authentic Apple Liquid Glass System (Dark Mode) ────────── */
+  /* Regular Liquid Glass (Primary Navigation, Modals, Floating Bars, Flyouts) */
+  --liquid-glass-bg:           linear-gradient(180deg, rgba(30, 32, 40, 0.68) 0%, rgba(20, 22, 28, 0.52) 55%, rgba(16, 18, 24, 0.62) 100%);
+  --liquid-glass-bg-hover:     rgba(34, 38, 48, 0.78);
+  --liquid-glass-bg-active:    rgba(16, 18, 24, 0.85);
+  --liquid-glass-bg-scrolled:  linear-gradient(180deg, rgba(28, 30, 38, 0.84) 0%, rgba(16, 18, 24, 0.76) 100%);
+  --liquid-glass-border:       rgba(255, 255, 255, 0.12);
+  --liquid-glass-border-subtle: rgba(255, 255, 255, 0.06);
+  --liquid-glass-highlight:    inset 0 1px 0.5px rgba(255, 255, 255, 0.22), inset 0 -0.5px 0.5px rgba(0, 0, 0, 0.40);
+  --liquid-glass-refraction:   none;
+  --liquid-glass-blur:         blur(28px) saturate(200%) brightness(106%) contrast(104%);
+  --liquid-glass-shadow:       0 12px 36px -4px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.35);
+  --liquid-glass-shadow-lg:    0 20px 48px -4px rgba(0, 0, 0, 0.65), 0 2px 6px rgba(0, 0, 0, 0.45);
+  --liquid-glass-shadow-sm:    0 6px 20px rgba(0, 0, 0, 0.40);
+
+  /* Clear Liquid Glass (Transient Overlays, Floating Video Controls, Knobs) */
+  --liquid-glass-clear-bg:     rgba(32, 35, 44, 0.60);
+  --liquid-glass-clear-hover:  rgba(44, 48, 60, 0.75);
+  --liquid-glass-clear-border: rgba(255, 255, 255, 0.18);
+  --liquid-glass-clear-highlight: inset 0 1px 0.5px 0 rgba(255, 255, 255, 0.30);
+  --liquid-glass-clear-blur:   blur(18px) saturate(180%);
+  --liquid-glass-clear-shadow: 0 10px 28px rgba(0, 0, 0, 0.50);
+
+  /* Subtle Translucent Material (Pills, Chips, Quick Actions) */
+  --liquid-glass-subtle-bg:    rgba(255, 255, 255, 0.08);
+  --liquid-glass-subtle-hover: rgba(255, 255, 255, 0.14);
+  --liquid-glass-subtle-border: rgba(255, 255, 255, 0.10);
+  --liquid-glass-subtle-blur:  blur(14px) saturate(160%);
+
+  /* Elevated Glass Sheet / Dialog Surface (Dark) */
+  --liquid-glass-sheet-bg:     rgba(22, 24, 30, 0.84);
+  --liquid-glass-sheet-border: rgba(255, 255, 255, 0.16);
+  --liquid-glass-sheet-highlight: inset 0 1px 0.5px 0 rgba(255, 255, 255, 0.25);
+  --liquid-glass-sheet-blur:   blur(26px) saturate(190%);
+  --liquid-glass-sheet-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+
+  /* ── 1. Drawer Surface Material (Smoked Obsidian Apple Frosted Glass Sheet) ── */
+  --liquid-glass-drawer-bg:        linear-gradient(180deg, rgba(22, 26, 36, 0.82) 0%, rgba(15, 18, 25, 0.78) 100%);
+  --liquid-glass-drawer-border:    rgba(255, 255, 255, 0.12);
+  --liquid-glass-drawer-blur:      blur(28px) saturate(190%);
+  --liquid-glass-drawer-shadow:    -16px 0 48px -4px rgba(0, 0, 0, 0.60), -6px 0 16px -2px rgba(0, 0, 0, 0.35);
+  --liquid-glass-drawer-highlight: inset 1px 0 0.5px rgba(255, 255, 255, 0.14);
+  --liquid-glass-drawer-overlay:   rgba(0, 0, 0, 0.50);
+
+  /* ── 1b. Dropdown Surface Material (Apple Floating Liquid Glass Panel - Dark) ── */
+  --liquid-glass-dropdown-bg:        linear-gradient(180deg, rgba(36, 40, 52, 0.94) 0%, rgba(22, 25, 34, 0.90) 100%);
+  --liquid-glass-dropdown-border:    rgba(255, 255, 255, 0.22);
+  --liquid-glass-dropdown-blur:      blur(28px) saturate(200%) brightness(108%);
+  --liquid-glass-dropdown-shadow:    inset 0 1.5px 0.5px rgba(255, 255, 255, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 24px 64px rgba(0, 0, 0, 0.80), 0 8px 24px rgba(0, 0, 0, 0.50);
+
+  /* ── 2. Raised Glass Buttons & Control Capsules (Dark Theme) ── */
+  --raised-glass-bg:               linear-gradient(180deg, rgba(46, 52, 66, 0.80) 0%, rgba(30, 34, 46, 0.70) 100%);
+  --raised-glass-bg-hover:         linear-gradient(180deg, rgba(58, 65, 84, 0.92) 0%, rgba(40, 45, 60, 0.88) 100%);
+  --raised-glass-bg-active:        linear-gradient(180deg, rgba(28, 32, 42, 0.95) 0%, rgba(36, 40, 52, 0.90) 100%);
+  --raised-glass-border:           rgba(255, 255, 255, 0.14);
+  --raised-glass-border-lower:     rgba(0, 0, 0, 0.40);
+  --raised-glass-highlight:        inset 0 1.5px 0.5px rgba(255, 255, 255, 0.20), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --raised-glass-shadow:           0 4px 14px -2px rgba(0, 0, 0, 0.45), 0 1.5px 4px -1px rgba(0, 0, 0, 0.25);
+  --raised-glass-shadow-hover:     0 6px 20px -3px rgba(0, 0, 0, 0.60), 0 2px 6px -1px rgba(0, 0, 0, 0.30);
+  --raised-glass-shadow-pressed:   0 1px 3px rgba(0, 0, 0, 0.30), inset 0 1px 3px rgba(0, 0, 0, 0.40);
+
+  /* ── 3. Raised Glass Nav Items (Drawer & Menus) ── */
+  --raised-nav-item-bg:            linear-gradient(180deg, rgba(46, 52, 66, 0.82) 0%, rgba(32, 36, 48, 0.72) 100%);
+  --raised-nav-item-bg-hover:      rgba(58, 65, 84, 0.90);
+  --raised-nav-item-bg-active:     linear-gradient(180deg, rgba(41, 151, 255, 0.22) 0%, rgba(41, 151, 255, 0.12) 100%);
+  --raised-nav-item-border:        rgba(255, 255, 255, 0.14);
+  --raised-nav-item-border-active: rgba(41, 151, 255, 0.45);
+  --raised-nav-item-highlight:     inset 0 1px 0.5px rgba(255, 255, 255, 0.22);
+  --raised-nav-item-shadow:        0 2px 6px rgba(0, 0, 0, 0.35);
+
+  /* ── 4. Raised WhatsApp Action (Dark) ── */
+  --raised-wa-bg:                  linear-gradient(180deg, #24c65e 0%, #1da84f 100%);
+  --raised-wa-bg-hover:            linear-gradient(180deg, #2ae06c 0%, #20ba5a 100%);
+  --raised-wa-highlight:           inset 0 1.5px 0.5px rgba(255, 255, 255, 0.35), inset 0 -1.5px 1px rgba(0, 0, 0, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+  --raised-wa-shadow:              0 6px 18px -3px rgba(29, 185, 84, 0.25), 0 2px 6px -1px rgba(0, 0, 0, 0.25);
+
+  /* ── 5. Raised Primary Action (Dark) ── */
+  --raised-primary-bg:             linear-gradient(180deg, #3aa0ff 0%, #1a82e8 100%);
+  --raised-primary-bg-hover:       linear-gradient(180deg, #4fb0ff 0%, #2997ff 100%);
+  --raised-primary-highlight:      inset 0 1.5px 0.5px rgba(255, 255, 255, 0.35), inset 0 -1.5px 1px rgba(0, 0, 0, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.15);
+  --raised-primary-shadow:         0 6px 20px -3px rgba(41, 151, 255, 0.35), 0 2px 6px -1px rgba(0, 0, 0, 0.30);
+
+  /* ── 6. Raised Dark / Utility Action (Dark Theme) ── */
+  --raised-dark-bg:                linear-gradient(180deg, #3a3a3c 0%, #242426 100%);
+  --raised-dark-bg-hover:          linear-gradient(180deg, #48484a 0%, #2c2c2e 100%);
+  --raised-dark-highlight:         inset 0 1.5px 0.5px rgba(255, 255, 255, 0.24), inset 0 -1.5px 1px rgba(0, 0, 0, 0.40), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --raised-dark-shadow:            0 4px 14px -2px rgba(0, 0, 0, 0.50), 0 1.5px 4px -1px rgba(0, 0, 0, 0.30);
+
+  /* ── 7. Raised Outline & Ghost Controls (Dark Theme) ── */
+  --raised-outline-bg:             rgba(255, 255, 255, 0.06);
+  --raised-outline-bg-hover:       rgba(255, 255, 255, 0.12);
+  --raised-outline-border:         rgba(255, 255, 255, 0.16);
+  --raised-outline-border-hover:   rgba(41, 151, 255, 0.45);
+  --raised-outline-highlight:      inset 0 1.5px 0.5px rgba(255, 255, 255, 0.20), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --raised-outline-shadow:         0 2px 8px -1px rgba(0, 0, 0, 0.40);
+  --raised-outline-shadow-hover:   0 4px 14px -2px rgba(41, 151, 255, 0.25), 0 1.5px 4px rgba(0, 0, 0, 0.30);
+
+  /* ── 8. Material C: Elevated Content Card System (Dark Theme) ── */
+  --card-highlight:                inset 0 1.5px 0.5px 0 rgba(255, 255, 255, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --card-shadow-3d:                0 1px 3px rgba(0, 0, 0, 0.40), 0 6px 20px -2px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --card-shadow-3d-hover:          0 2px 6px rgba(0, 0, 0, 0.45), 0 14px 34px -4px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(41, 151, 255, 0.30);
+  --card-shadow-3d-pressed:        0 1px 2px rgba(0, 0, 0, 0.50), 0 2px 6px -1px rgba(0, 0, 0, 0.40), inset 0 1px 3px rgba(0, 0, 0, 0.40);
+
+  /* ── 9. Material D: Media & Image Framing (Dark Theme) ── */
+  --media-frame-border:            rgba(255, 255, 255, 0.12);
+  --media-frame-highlight:         inset 0 1.5px 0.5px rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --media-frame-shadow:            0 4px 16px -3px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.30);
+  --media-frame-shadow-hover:      0 8px 24px -4px rgba(0, 0, 0, 0.70), 0 2px 6px rgba(0, 0, 0, 0.40);
+
+  /* ── 10. Form Controls: Inset Tactile Depth & Focus (Dark Theme) ── */
+  --input-inset-shadow:            inset 0 1.5px 3px rgba(0, 0, 0, 0.35), 0 1px 2px rgba(0, 0, 0, 0.20);
+  --input-focus-ring-shadow:       0 0 0 3.5px var(--focus-ring), inset 0 1px 2px rgba(0, 0, 0, 0.20);
+  --slider-track-inset-shadow:     inset 0 1.5px 3px rgba(0, 0, 0, 0.40), 0 1px 1px rgba(255, 255, 255, 0.08);
+  --slider-thumb-physical-shadow:  0 3px 10px rgba(0, 0, 0, 0.60), 0 1px 3px rgba(0, 0, 0, 0.40);
+  --slider-thumb-highlight:        inset 0 1.5px 0.5px rgba(255, 255, 255, 0.50), inset 0 -1px 0.5px rgba(0, 0, 0, 0.40);
+
+  /* Legacy aliases for backward compatibility */
+  --glass-bg:                  var(--liquid-glass-bg);
+  --glass-border:              var(--liquid-glass-border);
+  --glass-blur:                var(--liquid-glass-blur);
+}
+
+:root {
+  /* ── Typography Scale & Metrics (SF Pro + Inter Stack) ──── */
+  --font-body:                 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+  --font-display:              -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
+  --font-mono:                 'SF Mono', 'JetBrains Mono', 'Fira Code', Menlo, monospace;
+  
+  --text-xs:                   0.75rem;    /* 12px */
+  --text-sm:                   0.875rem;   /* 14px */
+  --text-base:                 1.0625rem;  /* 17px - Apple Reading Standard */
+  --text-lg:                   1.1875rem;  /* 19px */
+  --text-xl:                   1.3125rem;  /* 21px */
+  --text-2xl:                  1.5rem;     /* 24px */
+  --text-3xl:                  1.875rem;   /* 30px */
+  --text-4xl:                  2.25rem;    /* 36px */
+  --text-5xl:                  2.75rem;    /* 44px */
+  --text-6xl:                  3.5rem;     /* 56px */
+  
+  /* Standardized Apple Hierarchy Tokens */
+  --text-hero:                 clamp(1.75rem, 4.8vw, 3.5rem);
+  --text-display-lg:           clamp(1.375rem, 3.4vw, 2.5rem);
+  --text-display-md:           clamp(1.15rem, 2.4vw, 2rem);
+  --text-section:              clamp(1.35rem, 2.6vw, 2.25rem);
+  --text-tagline:              1.3125rem;  /* 21px */
+  --text-body:                 1.0625rem;  /* 17px */
+  --text-card-title:           1.1875rem;  /* 19px */
+  --text-card-body:            0.9375rem;  /* 15px */
+  --text-meta:                 0.8125rem;  /* 13px */
+  --text-kicker:               12px;
+  
+  /* Optical Negative Tracking (The Signature Apple Headline Feel) */
+  --tracking-hero:             -0.028em;
+  --tracking-display-lg:       -0.022em;
+  --tracking-display-md:       -0.018em;
+  --tracking-tight:            -0.014em;
+  --tracking-normal:           -0.011em;
+  --tracking-wide:             0;
+  
+  /* Line Heights */
+  --leading-none:              1.0;
+  --leading-hero:              1.07;
+  --leading-tight:             1.12;
+  --leading-snug:              1.24;
+  --leading-normal:            1.47;       /* Apple 17px standard leading */
+  --leading-relaxed:           1.62;
+  --leading-dense:             2.41;       /* Relaxed leading for footer link columns */
+  
+  --weight-light:              300;
+  --weight-normal:             400;
+  --weight-medium:             500;
+  --weight-semibold:           600;
+  --weight-bold:               700;
+
+  /* ── Spacing (Strict 8pt Grid Rhythm) ────────────────────── */
+  --space-1:                   0.25rem;   /* 4px */
+  --space-2:                   0.5rem;    /* 8px */
+  --space-3:                   0.75rem;   /* 12px */
+  --space-4:                   1rem;      /* 16px */
+  --space-5:                   1.25rem;   /* 20px */
+  --space-6:                   1.5rem;    /* 24px */
+  --space-8:                   2rem;      /* 32px */
+  --space-10:                  2.5rem;    /* 40px */
+  --space-12:                  3rem;      /* 48px */
+  --space-16:                  4rem;      /* 64px */
+  --space-20:                  5rem;      /* 80px */
+  --space-24:                  6rem;      /* 96px */
+
+  /* ── Layout & Responsive Container Max-Widths ────────────── */
+  --container-reading:         min(92vw, 980px);
+  --container-prose:           840px;            /* Comfortably proportioned reading line */
+  --container-sm:              640px;
+  --container-md:              768px;
+  --container-lg:              1024px;
+  --container-xl:              1200px;
+  --container-2xl:             1360px;
+  --nav-height:                54px;             /* Apple-grade navigation standard */
+  --nav-height-mobile:         52px;
+  --section-padding-y:         80px;             /* Apple generous tile vertical air */
+  --section-padding-y-mobile:  52px;
+
+  /* ── Standardized Card Geometry ──────────────────────────── */
+  --card-padding:              24px;
+  --card-padding-sm:           16px;
+  --card-radius:               18px;             /* Apple rounded.lg standard */
+
+  /* ── Continuous Radii (Apple-Style Squircles) ────────────── */
+  --radius-xs:                 5px;
+  --radius-sm:                 8px;              /* Dark utility button */
+  --radius-md:                 11px;             /* Capsule button */
+  --radius-lg:                 18px;             /* Utility card */
+  --radius-xl:                 22px;
+  --radius-2xl:                28px;
+  --radius-full:               9999px;
+  --radius-pill:               9999px;           /* Signature Apple pill */
+
+  /* ── Restrained, Handcrafted Easing Transitions (Apple Springs) ─ */
+  --ease-apple:                cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out:                  cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out:               cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-smooth:               cubic-bezier(0.25, 0.1, 0.25, 1);
+  --duration-fast:             120ms;
+  --duration-normal:           220ms;
+  --duration-base:             220ms;
+  --duration-slow:             320ms;
+  --duration-slower:           420ms;
+
+  /* ── Z-index Hierarchy ───────────────────────────────────── */
+  --z-base:                    1;
+  --z-dropdown:                100;
+  --z-sticky:                  200;
+  --z-overlay:                 300;
+  --z-modal:                   400;
+  --z-sidebar:                 500;
+  --z-toast:                   600;
+  --z-whatsapp:                250;
+
+  /* ── Safe Area Inset Support (Modern Notched & Island Devices) ─ */
+  --sat:                       env(safe-area-inset-top, 0px);
+  --sab:                       env(safe-area-inset-bottom, 0px);
+  --sal:                       env(safe-area-inset-left, 0px);
+  --sar:                       env(safe-area-inset-right, 0px);
+
+  /* ── Touch Interaction Ergonomics ───────────────────────── */
+  --touch-min-height:          44px;
+  --touch-min-width:           44px;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --nav-height: var(--nav-height-mobile, 52px);
+    --section-padding-y: var(--section-padding-y-mobile, 52px);
+    --liquid-glass-blur: blur(12px) saturate(160%);
+    --liquid-glass-clear-blur: blur(10px) saturate(160%);
+    --liquid-glass-subtle-blur: blur(8px) saturate(140%);
+    --liquid-glass-drawer-blur: blur(16px) saturate(140%);
+  }
+}
+

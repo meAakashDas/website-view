@@ -1,0 +1,584 @@
+/* ============================================================================
+   risePaisa — Calculators Hub (/calculators): Pure #FFFFFF Liquid Glass v4.0
+   100% completely white #FFFFFF background in light mode (zero color wash)
+   and calm deep obsidian (#000000) in dark mode. Zero new buttons or features.
+   Zero calculator math/formula changes.
+   Optical rendering powered by bilalgursen/liquid-glass v4.0 (WebGL2, MIT).
+   ============================================================================ */
+
+:root {
+  --ch-w-canvas: #ffffff;
+  --ch-w-ink: #09090b;
+  --ch-w-ink-2: #1f2937;
+  --ch-w-muted: #4b5563;
+  --ch-w-accent: #0066cc;
+  --ch-w-divider: rgba(15, 23, 42, 0.08);
+  --ch-w-ease: cubic-bezier(0.23, 1, 0.32, 1);
+
+  --ch-w-pill-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.99) 0%, rgba(244, 246, 250, 0.92) 100%);
+  --ch-w-pill-rim:
+    inset 0 1.5px 0.5px rgba(255, 255, 255, 1),
+    inset 0 -1.5px 2px rgba(15, 23, 42, 0.07),
+    0 0 0 0.75px rgba(15, 23, 42, 0.11),
+    0 8px 18px -6px rgba(15, 23, 42, 0.13);
+}
+
+[data-theme="dark"] {
+  --ch-w-canvas: #0b0c10;
+  --ch-w-ink: #f8fafc;
+  --ch-w-ink-2: #d1d5db;
+  --ch-w-muted: #9ca3af;
+  --ch-w-divider: rgba(255, 255, 255, 0.10);
+
+  --ch-w-pill-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.05) 100%);
+  --ch-w-pill-rim:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 0 0 0.75px rgba(255, 255, 255, 0.14),
+    0 8px 20px -6px rgba(0, 0, 0, 0.65);
+}
+
+/* ── 100% Pure #FFFFFF White Background (Light Mode) ── */
+html:not([data-theme="dark"]):has(#calculators-hero),
+html:not([data-theme="dark"]) body:has(#calculators-hero),
+html:not([data-theme="dark"]) body:has(#calculators-hero) #app,
+html:not([data-theme="dark"]) #calculators-hero,
+html:not([data-theme="dark"]) #calculator-display-section,
+html:not([data-theme="dark"]) .rp-calc-section,
+html:not([data-theme="dark"]):has(#calculators-hero) #footer-container,
+html:not([data-theme="dark"]):has(#calculators-hero) .footer {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+}
+
+/* ── Adaptive Deep Obsidian Background (Dark Mode) ── */
+html[data-theme="dark"]:has(#calculators-hero),
+html[data-theme="dark"] body:has(#calculators-hero),
+html[data-theme="dark"] body:has(#calculators-hero) #app,
+html[data-theme="dark"] #calculators-hero,
+html[data-theme="dark"] #calculator-display-section,
+html[data-theme="dark"] .rp-calc-section,
+html[data-theme="dark"]:has(#calculators-hero) #footer-container,
+html[data-theme="dark"]:has(#calculators-hero) .footer {
+  background-color: #0b0c10 !important;
+  background-image: none !important;
+}
+
+html[data-theme="dark"] body.is-calculators-v4::before {
+  content: "" !important;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  background: #0b0c10 !important;
+  transform: translateZ(0) !important;
+}
+
+html[data-theme="dark"] #calculators-hero,
+html[data-theme="dark"] #calculator-display-section,
+html[data-theme="dark"] .rp-calc-section {
+  background: transparent !important;
+  background-image: none !important;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Floating Pure-White / Obsidian Navbar (Scoped to /calculators) ── */
+html:not([data-theme="dark"]):has(#calculators-hero) :is(.navbar, .navbar.scrolled) {
+  background: rgba(255, 255, 255, 0.88) !important;
+  background-image: none !important;
+  backdrop-filter: blur(24px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07) !important;
+}
+
+html[data-theme="dark"]:has(#calculators-hero) :is(.navbar, .navbar.scrolled) {
+  background: rgba(11, 12, 16, 0.84) !important;
+  background-image: none !important;
+  backdrop-filter: blur(28px) saturate(175%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(175%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
+}
+
+html:has(#calculators-hero) :is(.nav-auth-btn, .theme-toggle-btn, .tablet-account-btn, .nav-toggle):not([data-glass-ready]) {
+  background: var(--ch-w-pill-bg) !important;
+  border: 1px solid rgba(255, 255, 255, 0.88) !important;
+  box-shadow: var(--ch-w-pill-rim) !important;
+}
+
+html:has(#calculators-hero) :is(#theme-toggle-btn-desktop, #theme-toggle-btn-mobile, #nav-signin-btn, #tablet-account-btn, #nav-toggle) {
+  flex-shrink: 0 !important;
+  color: var(--ch-w-ink) !important;
+}
+
+html:has(#calculators-hero) :is(#theme-toggle-btn-desktop, #theme-toggle-btn-mobile) {
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+html:has(#calculators-hero) :is(#theme-toggle-btn-desktop, #theme-toggle-btn-mobile) .theme-icon {
+  z-index: 2;
+}
+
+html:has(#calculators-hero) :is(#theme-toggle-btn-desktop, #theme-toggle-btn-mobile) svg {
+  width: 17px !important;
+  height: 17px !important;
+}
+
+html:has(#calculators-hero) :is(#nav-signin-btn, #tablet-account-btn) :is(svg, span) {
+  position: relative;
+  z-index: 2;
+}
+
+html:not([data-theme="dark"]):has(#calculators-hero) .nav-link:not(.active) {
+  color: #334155 !important;
+}
+
+html:not([data-theme="dark"]):has(#calculators-hero) .nav-link.active {
+  color: #09090b !important;
+  font-weight: 600 !important;
+}
+
+html:not([data-theme="dark"]):has(#calculators-hero) .nav-active-pill { display: none !important; }
+
+html[data-theme="dark"]:has(#calculators-hero) .nav-link:not(.active) {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"]:has(#calculators-hero) .nav-link.active {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+html[data-theme="dark"]:has(#calculators-hero) .nav-active-pill { display: none !important; }
+
+html:has(#calculators-hero) #navbar .nav-cta {
+  color: #ffffff !important;
+}
+
+html:has(#calculators-hero) #navbar .nav-cta:not([data-glass-ready]) {
+  background: linear-gradient(180deg, #0b7cf0 0%, #005bbd 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.36) !important;
+}
+
+/* ── Unified WebGL2 Liquid Glass Host Contract ── */
+html:has(#calculators-hero) [data-glass-host] {
+  position: relative;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html:has(#calculators-hero) [data-glass-host] > canvas[data-lg-v4-canvas] {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  display: block;
+}
+
+html:has(#calculators-hero) [data-glass-host][data-glass-ready] {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html:has(#calculators-hero) .advisor-capsule-float[data-glass-host] {
+  position: fixed !important;
+}
+
+html:has(#calculators-hero) .advisor-capsule-float[data-glass-ready] .advisor-capsule-link {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: var(--ch-w-ink) !important;
+}
+
+/* Overflow visible so WebGL2 squircle bevels, dispersion & shadows bloom cleanly */
+html:has(#calculators-hero) :is(
+  #navbar .nav-link,
+  #navbar .mobile-quick-actions,
+  #theme-toggle-btn-desktop,
+  #nav-signin-btn,
+  #navbar .nav-cta,
+  #theme-toggle-btn-mobile,
+  #tablet-account-btn,
+  #nav-toggle,
+  .rp-calc-nav-shell,
+  .rp-calc-controls-card,
+  .rp-stat-card,
+  .rp-donut-card,
+  .rp-growth-chart-container,
+  .rp-chart-card,
+  .rp-summary-flow-card,
+  .rp-flow-step,
+  .rp-badge,
+  .rp-input-affix-wrap,
+  .rp-unit-switch,
+  .rp-freq-switch,
+  .rp-marital-switch,
+  .rp-cagr-mode-switch,
+  .rp-table-section,
+  .rp-comp-card,
+  .rp-edu-card,
+  .rp-calc-card,
+  .advisor-capsule-float,
+  .footer .footer-social a
+) {
+  overflow: visible !important;
+}
+
+/* Keep inner scrolling tab strip cleanly clipped inside the outer WebGL2 glass shell */
+html:has(#calculators-hero) #calc-tabs-scroll {
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-radius: 9999px !important;
+}
+
+/* Softly fade scrolling tab labels before the arrow buttons */
+html:has(#calculators-hero) .rp-calc-nav-shell[data-scroll-right="1"]:not([data-scroll-left="1"]) #calc-tabs-scroll {
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 28px), transparent 100%);
+}
+html:has(#calculators-hero) .rp-calc-nav-shell[data-scroll-left="1"]:not([data-scroll-right="1"]) #calc-tabs-scroll {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 28px, #000 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 28px, #000 100%);
+}
+html:has(#calculators-hero) .rp-calc-nav-shell[data-scroll-left="1"][data-scroll-right="1"] #calc-tabs-scroll {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 28px, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 28px, #000 calc(100% - 28px), transparent 100%);
+}
+
+/* Keep sticky tab bar clean & prevent scrolled KPI text peeking above the glass pill */
+html:not([data-theme="dark"]):has(#calculators-hero) .rp-calc-nav-bar {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.92) 78%, rgba(255, 255, 255, 0) 100%) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-theme="dark"]:has(#calculators-hero) .rp-calc-nav-bar {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.80) 78%, rgba(0, 0, 0, 0) 100%) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html:not([data-theme="dark"]):has(#calculators-hero) .rp-calc-scroll-btn {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(244, 246, 250, 0.88) 100%) !important;
+  border: 1px solid rgba(15, 23, 42, 0.10) !important;
+  color: #09090b !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 2px 8px -2px rgba(15, 23, 42, 0.14) !important;
+}
+
+html[data-theme="dark"]:has(#calculators-hero) .rp-calc-scroll-btn {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.06) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: #f8fafc !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 4px 12px -4px rgba(0, 0, 0, 0.52) !important;
+}
+
+/* Keep table horizontal scroll working smoothly inside glass wrapper */
+.rp-table-section .rp-table-responsive {
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* High-contrast input text & labels inside WebGL2 glass cards */
+body.is-calculators-v4 .rp-number-input {
+  background: transparent !important;
+  color: var(--ch-w-ink) !important;
+}
+
+body.is-calculators-v4 .rp-field-label,
+body.is-calculators-v4 .rp-pane-title,
+body.is-calculators-v4 .rp-stat-value,
+body.is-calculators-v4 .rp-summary-flow-title,
+body.is-calculators-v4 .rp-chart-title {
+  color: var(--ch-w-ink);
+}
+
+body.is-calculators-v4 .rp-pane-desc,
+body.is-calculators-v4 .rp-stat-caption,
+body.is-calculators-v4 .rp-stat-label {
+  color: var(--ch-w-muted);
+}
+
+html[data-theme="dark"] body.is-calculators-v4 .rp-stat-card.maturity .rp-stat-label {
+  color: #93c5fd !important;
+}
+
+html[data-theme="dark"] body.is-calculators-v4 .rp-stat-card.maturity .rp-stat-value {
+  color: #ffffff !important;
+}
+
+/* Subtle glass scroll button on tab bar */
+body.is-calculators-v4 .rp-tabs-arrow-btn,
+body.is-calculators-v4 .rp-tab-scroll-btn {
+  border-radius: 9999px !important;
+}
+
+/* Flow step badges */
+body.is-calculators-v4 .rp-flow-step-num {
+  border-radius: 9999px !important;
+}
+
+/* Footer polish */
+html:has(#calculators-hero) .footer {
+  border-top: 1px solid var(--ch-w-divider) !important;
+  position: relative;
+  z-index: 2;
+}
+
+html:has(#calculators-hero) .footer .footer-social a {
+  border-radius: 9999px !important;
+  color: var(--ch-w-ink) !important;
+}
+
+html:has(#calculators-hero) .footer .footer-social a svg {
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Mobile Responsive Perfection (<= 767px) ── */
+@media (max-width: 767px) {
+  html:has(#calculators-hero) .navbar-inner {
+    gap: 6px !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  html:has(#calculators-hero) .nav-logo {
+    flex-shrink: 0 !important;
+  }
+
+  html:has(#calculators-hero) .mobile-quick-actions {
+    gap: 2px !important;
+    padding: 3px !important;
+    margin: 0 auto !important;
+    flex-shrink: 1 !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  html:has(#calculators-hero) .mobile-quick-btn {
+    padding: 0 7px !important;
+    font-size: 10.6px !important;
+    height: 29px !important;
+    min-height: 29px !important;
+    flex-shrink: 0 !important;
+  }
+
+  html:has(#calculators-hero) .mobile-nav-cluster {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+  }
+
+  html:has(#calculators-hero) :is(#theme-toggle-btn-mobile, #nav-toggle) {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    min-height: 34px !important;
+    flex-shrink: 0 !important;
+  }
+
+  html:has(#calculators-hero) .rp-calc-nav-bar {
+    background: transparent !important;
+  }
+
+  /* Keep WebGL2 tab bar scroll smooth on mobile inside outer glass shell */
+  html:has(#calculators-hero) #calc-tabs-scroll {
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+  }
+
+  /* ── Mobile Alignment & Compatibility Fixes Across ALL Calculators ── */
+
+  /* 1. FD Compounding Frequency (Monthly | Quarterly (Nepal) / Half-Yearly | Yearly) — clean 2x2 grid */
+  html body.is-calculators-v4 .rp-freq-switch {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 6px !important;
+    padding: 6px !important;
+    border-radius: 18px !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+  html body.is-calculators-v4 .rp-freq-switch > button,
+  html body.is-calculators-v4 .rp-freq-btn {
+    min-width: 0 !important;
+    width: 100% !important;
+    flex: none !important;
+    min-height: 44px !important;
+    padding: 8px 6px !important;
+    font-size: 0.78rem !important;
+    line-height: 1.2 !important;
+    border-radius: 13px !important;
+    justify-content: center !important;
+    text-align: center !important;
+    white-space: normal !important;
+  }
+  html body.is-calculators-v4 .rp-freq-switch > .rp-lg-lens {
+    border-radius: 13px !important;
+  }
+
+  /* 2. Sub-tab bars (NEPSE Share, FD/RD, Retirement) — equal 2-col grid, zero right-edge clipping */
+  html body.is-calculators-v4 :is(.rp-share-subtabs, .rp-fdrd-subtabs, .rp-retire-subtabs) {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 4px !important;
+    padding: 4px !important;
+    border-radius: 18px !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+  html body.is-calculators-v4 :is(.rp-share-subtabs, .rp-fdrd-subtabs, .rp-retire-subtabs) > button {
+    min-width: 0 !important;
+    width: 100% !important;
+    flex: none !important;
+    min-height: 42px !important;
+    padding: 8px 6px !important;
+    font-size: 0.78rem !important;
+    line-height: 1.2 !important;
+    white-space: normal !important;
+    text-align: center !important;
+    justify-content: center !important;
+    border-radius: 14px !important;
+  }
+  html body.is-calculators-v4 :is(.rp-share-subtabs, .rp-fdrd-subtabs, .rp-retire-subtabs) > .rp-lg-lens {
+    border-radius: 14px !important;
+  }
+
+  /* 3. Loan Calculators 3-tab bar (Home | Personal | Vehicle) — full-width 3-col grid */
+  html body.is-calculators-v4 .rp-loan-tabs-list {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    width: 100% !important;
+    gap: 4px !important;
+    padding: 4px !important;
+    border-radius: 9999px !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+  html body.is-calculators-v4 .rp-loan-tabs-list > .rp-loan-tab-btn {
+    min-width: 0 !important;
+    width: 100% !important;
+    flex: none !important;
+    min-height: 40px !important;
+    padding: 8px 4px !important;
+    font-size: 0.76rem !important;
+    white-space: nowrap !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  /* 4. Inflation, CAGR & Tax stacked mode switchers — clean rounded-rect shell, zero pill poke-out */
+  html body.is-calculators-v4 :is(.rp-cagr-mode-switch, .rp-marital-switch) {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    border-radius: 18px !important;
+    gap: 6px !important;
+    padding: 6px !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+  }
+  html body.is-calculators-v4 :is(.rp-cagr-mode-switch, .rp-marital-switch) > button {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 44px !important;
+    padding: 10px 12px !important;
+    border-radius: 13px !important;
+    white-space: normal !important;
+    text-align: center !important;
+    justify-content: center !important;
+    line-height: 1.25 !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+  }
+  html body.is-calculators-v4 :is(.rp-cagr-mode-switch, .rp-marital-switch) > .rp-lg-lens {
+    border-radius: 13px !important;
+  }
+
+  /* 5. Retirement Age / 2-column numeric rows — clean balanced 2-column grid on mobile */
+  html body.is-calculators-v4 .rp-row-2col {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+  html body.is-calculators-v4 .rp-row-2col > .rp-field-group {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  html body.is-calculators-v4 .rp-row-2col .rp-input-affix-wrap {
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  /* 6. Larger, smoother mobile slider touch target */
+  html body.is-calculators-v4 :is(.rp-range-slider, .rp-slider) {
+    min-height: 40px !important;
+    touch-action: pan-y !important;
+    -webkit-tap-highlight-color: transparent !important;
+  }
+  html body.is-calculators-v4 :is(.rp-range-slider, .rp-slider)::-webkit-slider-thumb {
+    width: 28px !important;
+    height: 28px !important;
+  }
+  html body.is-calculators-v4 .rp-input-affix-wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  /* Crisp subtle contrast on dark-mode affix labels & hints */
+  html[data-theme="dark"] body.is-calculators-v4 :is(.rp-range-ticks, .rp-slider-track-labels, .rp-field-hint) {
+    color: #94a3b8 !important;
+  }
+}
+
+@media (max-width: 340px) {
+  html body.is-calculators-v4 .rp-row-2col {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 360px) {
+  html:has(#calculators-hero) .mobile-quick-btn {
+    padding: 0 5.5px !important;
+    font-size: 9.8px !important;
+  }
+}
+
+/* ── Reduced Transparency ── */
+@media (prefers-reduced-transparency: reduce) {
+  html[data-theme="dark"] body.is-calculators-v4::before {
+    display: none !important;
+  }
+}

@@ -1,0 +1,703 @@
+/* ============================================================================
+   risePaisa — Learn Academy (/learn): Pure #FFFFFF Liquid Glass v4.0
+   100% completely white #FFFFFF background in light mode (zero color wash)
+   and calm deep obsidian (#000000) in dark mode. Zero new buttons or features.
+   Optical rendering powered by bilalgursen/liquid-glass v4.0 (WebGL2, MIT).
+   ============================================================================ */
+
+:root {
+  --lh-w-canvas: #ffffff;
+  --lh-w-ink: #09090b;
+  --lh-w-ink-2: #1f2937;
+  --lh-w-muted: #4b5563;
+  --lh-w-accent: #0066cc;
+  --lh-w-divider: rgba(15, 23, 42, 0.08);
+  --lh-w-ease: cubic-bezier(0.23, 1, 0.32, 1);
+
+  --lh-w-sheet-bg: linear-gradient(162deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 253, 0.92) 100%);
+  --lh-w-sheet-rim:
+    inset 0 1.5px 0.75px rgba(255, 255, 255, 1),
+    inset 0 -1.5px 2px rgba(15, 23, 42, 0.06),
+    0 0 0 0.75px rgba(15, 23, 42, 0.10),
+    0 10px 26px -10px rgba(15, 23, 42, 0.12);
+  --lh-w-pill-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.99) 0%, rgba(244, 246, 250, 0.92) 100%);
+  --lh-w-pill-rim:
+    inset 0 1.5px 0.5px rgba(255, 255, 255, 1),
+    inset 0 -1.5px 2px rgba(15, 23, 42, 0.07),
+    0 0 0 0.75px rgba(15, 23, 42, 0.11),
+    0 8px 18px -6px rgba(15, 23, 42, 0.13);
+}
+
+[data-theme="dark"] {
+  --lh-w-canvas: #0b0c10;
+  --lh-w-ink: #f8fafc;
+  --lh-w-ink-2: #d1d5db;
+  --lh-w-muted: #9ca3af;
+  --lh-w-divider: rgba(255, 255, 255, 0.10);
+
+  --lh-w-sheet-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.09) 0%, rgba(18, 25, 40, 0.54) 100%);
+  --lh-w-sheet-rim:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 0 0 0.75px rgba(255, 255, 255, 0.13),
+    0 16px 36px -14px rgba(0, 0, 0, 0.74);
+  --lh-w-pill-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.05) 100%);
+  --lh-w-pill-rim:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 0 0 0.75px rgba(255, 255, 255, 0.14),
+    0 8px 20px -6px rgba(0, 0, 0, 0.65);
+}
+
+/* ── 100% Pure #FFFFFF White Background (Light Mode) ── */
+html:not([data-theme="dark"]):has(.learn-page-v2),
+html:not([data-theme="dark"]) body:has(.learn-page-v2),
+html:not([data-theme="dark"]) body:has(.learn-page-v2) #app,
+html:not([data-theme="dark"]) .learn-page-v2,
+html:not([data-theme="dark"]) .learn-page-v2 .learn-hero,
+html:not([data-theme="dark"]) .learn-page-v2 .learn-tabs-content,
+html:not([data-theme="dark"]):has(.learn-page-v2) #footer-container,
+html:not([data-theme="dark"]):has(.learn-page-v2) .footer {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+}
+
+/* ── Adaptive Deep Obsidian Background (Dark Mode) ── */
+html[data-theme="dark"]:has(.learn-page-v2),
+html[data-theme="dark"] body:has(.learn-page-v2),
+html[data-theme="dark"] body:has(.learn-page-v2) #app,
+html[data-theme="dark"] .learn-page-v2,
+html[data-theme="dark"] .learn-page-v2 .learn-tabs-content,
+html[data-theme="dark"]:has(.learn-page-v2) #footer-container,
+html[data-theme="dark"]:has(.learn-page-v2) .footer {
+  background-color: #0b0c10 !important;
+  background-image: none !important;
+}
+
+html[data-theme="dark"] .learn-page-v2::before {
+  content: "" !important;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  background: #0b0c10 !important;
+  transform: translateZ(0) !important;
+}
+
+html[data-theme="dark"] .learn-page-v2 .learn-hero {
+  background: transparent !important;
+  background-image: none !important;
+  position: relative;
+  z-index: 1;
+}
+
+html[data-theme="dark"] .learn-page-v2 .learn-tabs-bar {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.learn-page-v2 {
+  position: relative;
+  isolation: isolate;
+}
+
+.learn-page-v2 .learn-tabs-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Floating Pure-White / Obsidian Navbar (Scoped to /learn) ── */
+html:not([data-theme="dark"]):has(.learn-page-v2) :is(.navbar, .navbar.scrolled) {
+  background: rgba(255, 255, 255, 0.88) !important;
+  background-image: none !important;
+  backdrop-filter: blur(24px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(160%) !important;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.07) !important;
+}
+
+html[data-theme="dark"]:has(.learn-page-v2) :is(.navbar, .navbar.scrolled) {
+  background: rgba(11, 12, 16, 0.84) !important;
+  background-image: none !important;
+  backdrop-filter: blur(28px) saturate(175%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(175%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
+}
+
+html:has(.learn-page-v2) :is(.nav-auth-btn, .theme-toggle-btn, .tablet-account-btn, .nav-toggle):not([data-glass-ready]) {
+  background: var(--lh-w-pill-bg) !important;
+  border: 1px solid rgba(255, 255, 255, 0.88) !important;
+  box-shadow: var(--lh-w-pill-rim) !important;
+}
+
+html:has(.learn-page-v2) :is(#theme-toggle-btn-desktop, #theme-toggle-btn-mobile, #nav-signin-btn, #tablet-account-btn, #nav-toggle) {
+  flex-shrink: 0 !important;
+  color: var(--lh-w-ink) !important;
+}
+
+html:has(.learn-page-v2) :is(#theme-toggle-btn-desktop, #theme-toggle-btn-mobile) {
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+html:has(.learn-page-v2) :is(#theme-toggle-btn-desktop, #theme-toggle-btn-mobile) .theme-icon {
+  z-index: 2;
+}
+
+html:has(.learn-page-v2) :is(#theme-toggle-btn-desktop, #theme-toggle-btn-mobile) svg {
+  width: 17px !important;
+  height: 17px !important;
+}
+
+html:has(.learn-page-v2) :is(#nav-signin-btn, #tablet-account-btn) :is(svg, span) {
+  position: relative;
+  z-index: 2;
+}
+
+html:not([data-theme="dark"]):has(.learn-page-v2) .nav-link:not(.active) {
+  color: #334155 !important;
+}
+
+html:not([data-theme="dark"]):has(.learn-page-v2) .nav-link.active {
+  color: #09090b !important;
+  font-weight: 600 !important;
+}
+
+html:not([data-theme="dark"]):has(.learn-page-v2) .nav-active-pill { display: none !important; }
+
+html[data-theme="dark"]:has(.learn-page-v2) .nav-link:not(.active) {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"]:has(.learn-page-v2) .nav-link.active {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+html[data-theme="dark"]:has(.learn-page-v2) .nav-active-pill { display: none !important; }
+
+html:has(.learn-page-v2) #navbar .nav-cta {
+  color: #ffffff !important;
+}
+
+html:has(.learn-page-v2) #navbar .nav-cta:not([data-glass-ready]) {
+  background: linear-gradient(180deg, #0b7cf0 0%, #005bbd 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.36) !important;
+}
+
+/* ── Unified WebGL2 Liquid Glass Host Contract ── */
+html:has(.learn-page-v2) :is(.learn-page-v2, #navbar, .footer, .advisor-capsule-float) [data-glass-host],
+html:has(.learn-page-v2) .advisor-capsule-float[data-glass-host] {
+  position: relative;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html:has(.learn-page-v2) :is(.learn-page-v2, #navbar, .footer, .advisor-capsule-float) [data-glass-host] > canvas[data-lg-v4-canvas],
+html:has(.learn-page-v2) .advisor-capsule-float[data-glass-host] > canvas[data-lg-v4-canvas] {
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  display: block;
+}
+
+html:has(.learn-page-v2) [data-glass-host][data-glass-ready] {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Fixed positioning preserved on floating WhatsApp/Advisor capsule */
+html:has(.learn-page-v2) .advisor-capsule-float[data-glass-host] {
+  position: fixed !important;
+}
+
+html:has(.learn-page-v2) .advisor-capsule-float[data-glass-ready] .advisor-capsule-link {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: var(--lh-w-ink) !important;
+}
+
+html:has(.learn-page-v2) :is(
+  #navbar .nav-link,
+  #navbar .mobile-quick-actions,
+  #theme-toggle-btn-desktop,
+  #nav-signin-btn,
+  #navbar .nav-cta,
+  #theme-toggle-btn-mobile,
+  #tablet-account-btn,
+  #nav-toggle,
+  #learn-hero .learn-pill-badge,
+  #learn-hero .learn-search-box,
+  #tab-browse .learn-side-nav,
+  .learn-mobile-cat-chip,
+  #tab-browse .learn-accordion,
+  #tab-browse .learn-accordion-cat-icon,
+  #tab-browse .learn-accordion-lesson-count,
+  #tab-glossary .learn-glossary-card,
+  #tab-glossary .learn-glossary-footer .btn,
+  .advisor-capsule-float,
+  .footer .footer-social a
+) {
+  overflow: visible !important;
+}
+
+/* ── Keep Foreground Text & Icons Crisp Above Glass Canvases ── */
+html:has(.learn-page-v2) :is(
+  #learn-hero .learn-pill-badge,
+  #learn-hero .learn-search-box,
+  #learn-tabs-bar .learn-tab-btn,
+  #tab-browse .learn-accordion-header,
+  #tab-browse .learn-accordion-cat-icon,
+  #tab-browse .learn-accordion-lesson-count,
+  #tab-browse .learn-side-nav-header,
+  #tab-browse .learn-side-nav-link,
+  .footer .footer-social a
+) > :not(canvas) {
+  position: relative;
+  z-index: 2;
+}
+
+/* High-contrast Hero & Typography */
+.learn-page-v2 .learn-hero-title {
+  color: var(--lh-w-ink) !important;
+}
+
+.learn-page-v2 .learn-hero-subtitle {
+  color: var(--lh-w-ink-2) !important;
+}
+
+.learn-page-v2 .learn-pill-badge {
+  color: var(--lh-w-ink) !important;
+  border-radius: 9999px !important;
+}
+
+.learn-page-v2 .learn-search-box {
+  border-radius: 9999px !important;
+}
+
+.learn-page-v2 .learn-search-input {
+  color: var(--lh-w-ink) !important;
+  background: transparent !important;
+}
+
+.learn-page-v2 .learn-search-input::placeholder {
+  color: var(--lh-w-muted) !important;
+}
+
+.learn-page-v2 .learn-search-shortcut {
+  background: rgba(15, 23, 42, 0.05) !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  color: var(--lh-w-muted) !important;
+  border-radius: 8px !important;
+}
+
+[data-theme="dark"] .learn-page-v2 .learn-search-shortcut {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+  color: #cbd5e1 !important;
+}
+
+/* ── Centered Floating Oval Switcher (Zero Full-Width Bar) ── */
+.learn-page-v2 .learn-hero {
+  border-bottom: none !important;
+}
+
+.learn-page-v2 .learn-tabs-bar {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.learn-page-v2 .learn-tabs-bar-inner {
+  background: rgba(242, 244, 248, 0.86) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+  border: 1px solid rgba(15, 23, 42, 0.075) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.94),
+    inset 0 -1px 2px rgba(15, 23, 42, 0.045),
+    0 12px 30px -14px rgba(15, 23, 42, 0.16),
+    0 2px 6px -2px rgba(15, 23, 42, 0.05) !important;
+}
+
+.learn-page-v2 .learn-tabs-bar.scrolled .learn-tabs-bar-inner {
+  background: rgba(255, 255, 255, 0.86) !important;
+  border-color: rgba(15, 23, 42, 0.10) !important;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 1),
+    0 16px 38px -12px rgba(15, 23, 42, 0.22),
+    0 4px 12px -4px rgba(15, 23, 42, 0.08) !important;
+  transform: translateY(1px);
+}
+
+[data-theme="dark"] .learn-page-v2 .learn-tabs-bar-inner {
+  background: rgba(24, 26, 32, 0.78) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.35),
+    0 14px 34px -12px rgba(0, 0, 0, 0.78) !important;
+}
+
+[data-theme="dark"] .learn-page-v2 .learn-tabs-bar.scrolled .learn-tabs-bar-inner {
+  background: rgba(28, 30, 38, 0.88) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 20px 44px -12px rgba(0, 0, 0, 0.90) !important;
+}
+
+.learn-page-v2 .learn-tab-indicator {
+  background: linear-gradient(180deg, #ffffff 0%, #f5f9ff 100%) !important;
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 1),
+    0 0 0 0.75px rgba(0, 102, 204, 0.15),
+    0 6px 16px -6px rgba(0, 102, 204, 0.26),
+    0 2px 6px -2px rgba(15, 23, 42, 0.08) !important;
+}
+
+[data-theme="dark"] .learn-page-v2 .learn-tab-indicator {
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.30) 0%, rgba(37, 99, 235, 0.18) 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 0 0 0.75px rgba(96, 165, 250, 0.34),
+    0 6px 18px -6px rgba(0, 0, 0, 0.65) !important;
+}
+
+.learn-page-v2 .learn-tab-btn {
+  border-radius: 9999px !important;
+  color: var(--lh-w-muted) !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  transition: transform 140ms var(--lh-w-ease), color 180ms ease !important;
+}
+
+.learn-page-v2 .learn-tab-btn:hover {
+  color: var(--lh-w-ink) !important;
+}
+
+.learn-page-v2 .learn-tab-btn.active {
+  color: var(--lh-w-accent) !important;
+  font-weight: 600 !important;
+}
+
+[data-theme="dark"] .learn-page-v2 .learn-tab-btn.active {
+  color: #ffffff !important;
+}
+
+[data-theme="dark"] .learn-page-v2 .learn-tab-btn.active .learn-tab-btn-icon {
+  color: #93c5fd !important;
+}
+
+.learn-page-v2 .learn-tab-btn:focus-visible {
+  outline: 2px solid var(--lh-w-accent) !important;
+  outline-offset: -2px !important;
+}
+
+/* ── Sidebar Card & Active Link Glass Capsule ── */
+.learn-page-v2 .learn-side-nav {
+  border-radius: 22px !important;
+}
+
+.learn-page-v2 .learn-side-nav-link {
+  border-radius: 14px !important;
+  color: var(--lh-w-ink-2) !important;
+  transition: background-color 150ms var(--lh-w-ease), color 150ms ease !important;
+}
+
+.learn-page-v2 .learn-side-nav-link.active {
+  color: var(--lh-w-accent) !important;
+  background: linear-gradient(180deg, rgba(240, 246, 255, 0.96) 0%, rgba(226, 238, 255, 0.78) 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 0 0 0.75px rgba(0, 102, 204, 0.16),
+    0 4px 12px -4px rgba(0, 102, 204, 0.16) !important;
+}
+
+[data-theme="dark"] .learn-page-v2 .learn-side-nav-link.active {
+  color: #93c5fd !important;
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.22) 0%, rgba(59, 130, 246, 0.10) 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.20),
+    0 0 0 0.75px rgba(96, 165, 250, 0.26) !important;
+}
+
+/* ── Category Accordions & Nested Optical Droplets ── */
+.learn-page-v2 .learn-accordion {
+  border-radius: 20px !important;
+}
+
+.learn-page-v2 .learn-accordion-header {
+  background: transparent !important;
+  position: relative;
+  z-index: 2;
+}
+
+.learn-page-v2 .learn-accordion-body {
+  position: relative;
+  z-index: 2;
+}
+
+.learn-page-v2 .learn-accordion-cat-icon {
+  border-radius: 13px !important;
+  color: var(--lh-w-accent) !important;
+}
+
+[data-theme="dark"] .learn-page-v2 .learn-accordion-cat-icon {
+  color: #60a5fa !important;
+}
+
+.learn-page-v2 .learn-accordion-cat-name {
+  color: var(--lh-w-ink) !important;
+}
+
+.learn-page-v2 .learn-accordion-cat-tagline {
+  color: var(--lh-w-ink-2) !important;
+}
+
+.learn-page-v2 .learn-accordion-lesson-count {
+  border-radius: 9999px !important;
+  color: var(--lh-w-ink-2) !important;
+}
+
+.learn-page-v2 .learn-accordion-chevron {
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--lh-w-ink-2);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(242, 245, 250, 0.84) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 0 0 0.75px rgba(15, 23, 42, 0.10),
+    0 3px 8px -3px rgba(15, 23, 42, 0.12);
+  transition: transform 220ms var(--lh-w-ease);
+}
+
+[data-theme="dark"] .learn-page-v2 .learn-accordion-chevron {
+  color: #e2e8f0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.20),
+    0 0 0 0.75px rgba(255, 255, 255, 0.14);
+}
+
+/* Open Lesson Cards inside Accordion (optical glass tiles) */
+.learn-page-v2 .learn-accordion-lesson-card {
+  border-radius: 16px !important;
+  background: linear-gradient(162deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 248, 252, 0.90) 100%) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 1),
+    0 4px 12px -6px rgba(15, 23, 42, 0.10) !important;
+  transition: transform 160ms var(--lh-w-ease), box-shadow 180ms ease !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .learn-page-v2 .learn-accordion-lesson-card:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1.5px 0 rgba(255, 255, 255, 1),
+      0 10px 22px -8px rgba(15, 23, 42, 0.16) !important;
+  }
+}
+
+[data-theme="dark"] .learn-page-v2 .learn-accordion-lesson-card {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%) !important;
+  border-color: rgba(255, 255, 255, 0.11) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
+
+.learn-page-v2 .learn-accordion-lesson-title {
+  color: var(--lh-w-ink) !important;
+}
+
+.learn-page-v2 .learn-accordion-lesson-summary {
+  color: var(--lh-w-ink-2) !important;
+}
+
+/* Group marker droplets (01, 02, ...) */
+.learn-page-v2 .learn-category-group-marker {
+  border-radius: 9999px !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%) !important;
+  border: 1px solid rgba(15, 23, 42, 0.10) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 2px 6px -2px rgba(15, 23, 42, 0.12) !important;
+  color: var(--lh-w-ink) !important;
+}
+
+[data-theme="dark"] .learn-page-v2 .learn-category-group-marker {
+  background: rgba(255, 255, 255, 0.09) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  color: #f8fafc !important;
+}
+
+/* ── Glossary Tab ── */
+.learn-page-v2 .learn-glossary-letter-btn {
+  border-radius: 9999px !important;
+  background: var(--lh-w-pill-bg);
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  box-shadow: var(--lh-w-pill-rim);
+  color: var(--lh-w-ink-2);
+  transition: transform 140ms var(--lh-w-ease), color 140ms ease;
+}
+
+.learn-page-v2 .learn-glossary-letter-btn.active {
+  background: linear-gradient(180deg, #0b7cf0 0%, #005bbd 100%) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px -4px rgba(0, 99, 204, 0.40) !important;
+}
+
+.learn-page-v2 .learn-glossary-card {
+  border-radius: 18px !important;
+}
+
+.learn-page-v2 .learn-glossary-term {
+  color: var(--lh-w-ink) !important;
+}
+
+.learn-page-v2 .learn-glossary-def {
+  color: var(--lh-w-ink-2) !important;
+}
+
+/* Footer polish */
+html:has(.learn-page-v2) .footer {
+  border-top: 1px solid var(--lh-w-divider) !important;
+}
+
+html:has(.learn-page-v2) .footer .footer-social a {
+  border-radius: 9999px !important;
+  color: var(--lh-w-ink) !important;
+}
+
+html:has(.learn-page-v2) .footer .footer-social a svg {
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Mobile Responsive Perfection (<= 767px) ── */
+@media (max-width: 767px) {
+  html:has(.learn-page-v2) .navbar-inner {
+    gap: 6px !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+
+  html:has(.learn-page-v2) .nav-logo {
+    flex-shrink: 0 !important;
+  }
+
+  html:has(.learn-page-v2) .mobile-quick-actions {
+    gap: 2px !important;
+    padding: 3px !important;
+    margin: 0 auto !important;
+    flex-shrink: 1 !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  html:has(.learn-page-v2) .mobile-quick-btn {
+    padding: 0 7px !important;
+    font-size: 10.6px !important;
+    height: 29px !important;
+    min-height: 29px !important;
+    flex-shrink: 0 !important;
+  }
+
+  html:has(.learn-page-v2) .mobile-nav-cluster {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+  }
+
+  html:has(.learn-page-v2) :is(#theme-toggle-btn-mobile, #nav-toggle) {
+    width: 34px !important;
+    height: 34px !important;
+    min-width: 34px !important;
+    min-height: 34px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .learn-page-v2 .learn-mobile-cat-strip {
+    background: rgba(255, 255, 255, 0.92) !important;
+    border-bottom: 1px solid var(--lh-w-divider) !important;
+  }
+
+  [data-theme="dark"] .learn-page-v2 .learn-mobile-cat-strip {
+    background: rgba(11, 12, 16, 0.84) !important;
+  }
+
+  .learn-page-v2 .learn-mobile-cat-chip {
+    border-radius: 9999px !important;
+    color: var(--lh-w-ink) !important;
+  }
+
+  .learn-page-v2 .learn-mobile-cat-chip.active {
+    color: var(--lh-w-accent) !important;
+    font-weight: 600 !important;
+  }
+
+  [data-theme="dark"] .learn-page-v2 .learn-mobile-cat-chip.active {
+    color: #93c5fd !important;
+  }
+
+  .learn-page-v2 .learn-accordion {
+    border-radius: 18px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  html:has(.learn-page-v2) .mobile-quick-btn {
+    padding: 0 5.5px !important;
+    font-size: 9.8px !important;
+  }
+}
+
+/* ── Reduced Motion & Reduced Transparency ── */
+@media (prefers-reduced-motion: reduce) {
+  .learn-page-v2 :is(
+    .learn-tabs-bar-inner,
+    .learn-tab-indicator,
+    .learn-tab-btn,
+    .learn-tab-btn-icon,
+    .learn-side-nav-link,
+    .learn-accordion-chevron,
+    .learn-accordion-lesson-card,
+    .learn-glossary-letter-btn
+  ) {
+    transition: none !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .learn-page-v2::before {
+    display: none !important;
+  }
+  .learn-page-v2 :is(.learn-accordion, .learn-side-nav, .learn-search-box, .learn-glossary-card, .learn-tabs-bar-inner) {
+    background: var(--lh-w-canvas) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
