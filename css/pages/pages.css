@@ -105,15 +105,15 @@
 }
 
 .hero-title-bottom {
-  color: var(--color-accent);
+  color: #000000;
 }
 
 [data-theme="light"] .hero-title-bottom {
-  color: #0071E3;
+  color: #000000;
 }
 
 [data-theme="dark"] .hero-title-bottom {
-  color: #2997FF;
+  color: #FFFFFF;
 }
 
 .hero-subtitle {
@@ -243,9 +243,13 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--color-accent);
+  background: #000000;
   display: inline-block;
   opacity: 0.85;
+}
+
+[data-theme="dark"] .hero-pillar-dot {
+  background: #FFFFFF;
 }
 
 .hero-pillar-sep {
@@ -11961,7 +11965,7 @@ h1.about-v4-heading {
   background: var(--av4-lens-rest);
   border: 1px solid var(--av4-glass-hairline);
   box-shadow: var(--av4-lens-shadow);
-  will-change: transform, width, height;
+  will-change: transform;
   transition: background 0.2s ease, box-shadow 0.2s ease;
 }
 

@@ -68,7 +68,7 @@ function renderContactBlock(name, description, imgSrc, socials) {
     <div class="contact-block">
       <div class="contact-block__header">
         <div class="contact-block__avatar">
-          <img src="${imgSrc}" alt="${name}" loading="lazy" decoding="async">
+          <img src="${imgSrc}" alt="${name}" width="64" height="64" loading="lazy" decoding="async">
         </div>
         <div class="contact-block__name-row">
           <h3 class="contact-block__name">${name} ${ICON_VERIFIED_BADGE}</h3>

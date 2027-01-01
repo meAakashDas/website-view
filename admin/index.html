@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <base href="/">
+  <title>Admin Portal | risePaisa</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="refresh" content="0;url=/admin/courses">
+  <script>
+    (function() {
+      try {
+        var savedTheme = localStorage.getItem('rp_theme');
+        document.documentElement.setAttribute('data-theme', savedTheme === 'dark' ? 'dark' : 'light');
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+      window.location.replace('/admin/courses');
+    })();
+  </script>
+  <link rel="stylesheet" href="css/core/variables.css?v=4">
+  <link rel="stylesheet" href="css/core/base.css?v=4">
+</head>
+<body>
+  <main id="app" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;">
+    <p style="font-family:var(--font-body);color:var(--color-text-secondary);">Redirecting to Admin Console... <a href="/admin/courses">Continue</a></p>
+  </main>
+</body>
+</html>

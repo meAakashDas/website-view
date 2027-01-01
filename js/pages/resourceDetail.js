@@ -145,7 +145,7 @@ export function renderResourceDetailPage(slug) {
                       </div>
                     </div>
                     <div class="resource-window-viewport">
-                      <img src="${resource.imageUrl}" alt="${resource.title} preview" loading="lazy" decoding="async">
+                      <img src="${resource.imageUrl}" alt="${resource.title} preview" width="1024" height="1024" loading="lazy" decoding="async">
                     </div>
                   </div>
                 ` : '')
@@ -182,7 +182,7 @@ export function renderResourceDetailPage(slug) {
           <aside class="cd-sidebar-column cd-sidebar">
             <div class="cd-purchase-card cd-pricing-card" id="resource-pricing-card">
               <div class="cd-card-thumb-container">
-                <img src="${mainThumb}" alt="${resource.title}" class="cd-card-thumb-img cd-pricing-thumb" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${fallbackThumb}';">
+                <img src="${mainThumb}" alt="${resource.title}" class="cd-card-thumb-img cd-pricing-thumb" width="1024" height="1024" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${fallbackThumb}';">
               </div>
 
               <div class="cd-card-price-section cd-price-block">

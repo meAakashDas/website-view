@@ -25,10 +25,10 @@
   ExpiresByType application/xml "access plus 1 hour"
   ExpiresByType text/xml "access plus 1 hour"
 
-  # Stylesheets & Scripts
-  ExpiresByType text/css "access plus 1 year"
-  ExpiresByType application/javascript "access plus 1 year"
-  ExpiresByType text/javascript "access plus 1 year"
+  # Stylesheets & Scripts (unhashed - revalidate so deploys take effect immediately)
+  ExpiresByType text/css "access plus 0 seconds"
+  ExpiresByType application/javascript "access plus 0 seconds"
+  ExpiresByType text/javascript "access plus 0 seconds"
 
   # Images & Media
   ExpiresByType image/jpeg "access plus 1 year"
@@ -50,4 +50,6 @@
   Header set X-Content-Type-Options "nosniff"
   Header set X-Frame-Options "SAMEORIGIN"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
 </IfModule>

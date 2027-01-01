@@ -127,9 +127,9 @@ export function renderCalculatorsPage(calcSlug = '') {
     else if (path.includes('/emi') || path.includes('/loan') || path.includes('/home-loan') || path.includes('/personal-loan') || path.includes('/vehicle-loan')) activeTab = 'emi';
     else if (path.includes('/swp')) activeTab = 'swp';
     else if (path.includes('/nepal-income-tax') || path.includes('/tax')) activeTab = 'tax';
-    else if (path.includes('/nepse-share') || path.includes('/share')) activeTab = 'share';
-    else if (path.includes('/fixed-deposit') || path.includes('/fd')) activeTab = 'fdrd';
-    else if (path.includes('/retirement') || path.includes('/goal')) activeTab = 'retirement';
+    else if (path.includes('/nepse-share') || path.includes('/share') || path.includes('/dividend-yield') || path.includes('/bonus-share') || path.includes('/rights-share')) activeTab = 'share';
+    else if (path.includes('/fixed-deposit') || path.includes('/fd') || path.includes('/emergency-fund')) activeTab = 'fdrd';
+    else if (path.includes('/retirement') || path.includes('/goal') || path.includes('/hlv') || path.includes('/net-worth')) activeTab = 'retirement';
     else if (path.includes('/cagr')) activeTab = 'cagr';
     else if (path.includes('/inflation')) activeTab = 'inflation';
   }
@@ -152,7 +152,8 @@ export function renderCalculatorsPage(calcSlug = '') {
 
   const isIndividual = Boolean(calcSlug);
   const activeCalcObj = isIndividual
-    ? CALCULATOR_REGISTRY.find(c => c.id === calcSlug || (CALCULATOR_SLUG_TO_ID && CALCULATOR_SLUG_TO_ID[calcSlug] === c.id))
+    ? (CALCULATOR_REGISTRY.find(c => c.id === calcSlug || (CALCULATOR_SLUG_TO_ID && CALCULATOR_SLUG_TO_ID[calcSlug] === c.id))
+       || CALCULATOR_REGISTRY.find(c => c.id === activeTab))
     : null;
 
   const heroHeading = isIndividual && activeCalcObj

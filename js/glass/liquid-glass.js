@@ -1,45 +1,5 @@
-import {
-  SHADER_GLASS_PRESETS,
-  initShaderGlass,
-  destroyShaderGlass,
-  destroyAllShaderGlass,
-  getActiveShaderInstanceCount,
-  loadLiquidGlassLibrary,
-  initNavbarShaderGlass,
-  getNavbarShaderInstance,
-  initDropdownShaderGlass,
-  destroyDropdownShaderGlass,
-  getDropdownShaderInstance,
-  initSidebarShaderGlass,
-  destroySidebarShaderGlass,
-  getSidebarShaderInstance,
-  initHomeShaderGlass,
-  destroyHomeShaderGlass,
-  getHomeShaderInstanceCount
-} from './shader-glass.js';
-
-export {
-  SHADER_GLASS_PRESETS,
-  initShaderGlass,
-  destroyShaderGlass,
-  destroyAllShaderGlass,
-  getActiveShaderInstanceCount,
-  loadLiquidGlassLibrary,
-  initNavbarShaderGlass,
-  getNavbarShaderInstance,
-  initDropdownShaderGlass,
-  destroyDropdownShaderGlass,
-  getDropdownShaderInstance,
-  initSidebarShaderGlass,
-  destroySidebarShaderGlass,
-  getSidebarShaderInstance,
-  initHomeShaderGlass,
-  destroyHomeShaderGlass,
-  getHomeShaderInstanceCount
-};
-
 // ==============================================
-// risePaisa: Apple Liquid Glass & Interactive Controls Engine
+// risePaisa: Liquid Glass & Interactive Controls Engine
 // High-performance, browser-native Liquid Glass coordinator
 // Dynamic specular reflection tracking, tactile physical range sliders,
 // chromatic dispersion filters, and Apple-grade materials
@@ -293,11 +253,7 @@ class LiquidGlassCoordinator {
     menuElement.classList.add('glass-control');
     menuElement.setAttribute('data-liquid-glass', 'dropdown');
     this.slots.set('dropdown', { element: menuElement });
-    try {
-      return await initDropdownShaderGlass(menuElement);
-    } catch {
-      return null;
-    }
+    return null;
   }
 
   // ── 3c. Mobile Navigation Sidebar Slot ────────
@@ -305,11 +261,7 @@ class LiquidGlassCoordinator {
     if (!sidebarElement) return null;
     sidebarElement.setAttribute('data-liquid-glass', 'sidebar');
     this.slots.set('sidebar', { element: sidebarElement });
-    try {
-      return await initSidebarShaderGlass(sidebarElement);
-    } catch {
-      return null;
-    }
+    return null;
   }
 
   // ── 4. Page Controls, Tabs, Cards & Badges Slot ─────────────
@@ -488,11 +440,6 @@ class LiquidGlassCoordinator {
 
   // ── Destruction & Cleanup ─────────────────────
   destroySlot(slotKey) {
-    if (slotKey === 'dropdown') {
-      try { destroyDropdownShaderGlass(); } catch {}
-    } else if (slotKey === 'sidebar') {
-      try { destroySidebarShaderGlass(); } catch {}
-    }
     this.slots.delete(slotKey);
   }
 
@@ -521,18 +468,6 @@ class LiquidGlassCoordinator {
   destroyAll() {
     this.slots.clear();
     this.destroySliders();
-    try {
-      destroyDropdownShaderGlass();
-      destroySidebarShaderGlass();
-      destroyAllShaderGlass();
-    } catch {}
-  }
-
-  /**
-   * Initialize authentic WebGL Liquid Glass shader effect on target elements
-   */
-  async initShaderGlass(options) {
-    return initShaderGlass(options);
   }
 
   markChanged() {

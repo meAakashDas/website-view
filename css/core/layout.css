@@ -39,17 +39,6 @@
   display: none;
 }
 
-/* WebGL Liquid Glass Shader compatibility: retains native hardware-accelerated frosted glass */
-.navbar.has-shader-glass {
-  background: rgba(255, 255, 255, 0.18);
-  backdrop-filter: var(--liquid-glass-blur);
-  -webkit-backdrop-filter: var(--liquid-glass-blur);
-}
-
-.navbar.has-shader-glass::before {
-  opacity: 0.25;
-}
-
 .navbar > canvas {
   pointer-events: none !important;
   z-index: 0 !important;
@@ -61,26 +50,10 @@
   border-radius: var(--radius-full);
 }
 
-[data-theme="dark"] .navbar.has-shader-glass {
-  background: rgba(15, 20, 28, 0.35);
-}
-
-[data-theme="dark"] .navbar.has-shader-glass::before {
-  opacity: 0.20;
-}
-
 .navbar.scrolled {
   background: var(--liquid-glass-bg-scrolled);
   border-bottom-color: var(--liquid-glass-border);
   box-shadow: var(--liquid-glass-highlight), var(--liquid-glass-shadow-lg);
-}
-
-.navbar.has-shader-glass.scrolled {
-  background: rgba(255, 255, 255, 0.32);
-}
-
-[data-theme="dark"] .navbar.has-shader-glass.scrolled {
-  background: rgba(15, 20, 28, 0.50);
 }
 
 .navbar-inner {
@@ -215,18 +188,6 @@
               0 6px 20px -2px rgba(0, 0, 0, 0.45);
 }
 
-.nav-links.has-shader-glass {
-  background: rgba(255, 255, 255, 0.55);
-  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.80),
-              0 4px 16px -2px rgba(0, 0, 0, 0.02);
-}
-
-[data-theme="dark"] .nav-links.has-shader-glass {
-  background: rgba(255, 255, 255, 0.05);
-  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.18),
-              0 6px 20px -2px rgba(0, 0, 0, 0.35);
-}
-
 @media (min-width: 1024px) {
   .nav-links {
     display: flex;
@@ -257,9 +218,7 @@
 
   /* Simple, clean, matte Desktop Main Menu Bar (NO Liquid Glass on desktop) */
   .navbar,
-  .navbar.scrolled,
-  .navbar.has-shader-glass,
-  .navbar.has-shader-glass.scrolled {
+  .navbar.scrolled {
     background: var(--color-surface, #FFFFFF);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
@@ -268,9 +227,7 @@
   }
 
   [data-theme="dark"] .navbar,
-  [data-theme="dark"] .navbar.scrolled,
-  [data-theme="dark"] .navbar.has-shader-glass,
-  [data-theme="dark"] .navbar.has-shader-glass.scrolled {
+  [data-theme="dark"] .navbar.scrolled {
     background: var(--color-surface, #0E1015);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;

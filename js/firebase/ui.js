@@ -322,7 +322,7 @@ function ensureAuthCss() {
   if (document.querySelector('link[rel="stylesheet"][href^="css/features/auth.css"]')) return;
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = 'css/features/auth.css';
+  link.href = 'css/features/auth.css?v=4';
   document.head.appendChild(link);
 }
 

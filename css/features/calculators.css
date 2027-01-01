@@ -4170,7 +4170,7 @@ html:not([data-theme="dark"]) body:has(#calculators-hero) .rp-table-section {
   border-radius: 9999px;
   transform-origin: center center;
   opacity: 0;
-  will-change: transform, width, height;
+  will-change: transform;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(242, 248, 255, 0.86) 100%);
   border: 0.75px solid rgba(255, 255, 255, 0.98);
   box-shadow:

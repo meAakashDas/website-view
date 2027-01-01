@@ -410,7 +410,7 @@ function attachGlassView(engine, host, opts = {}) {
     },
     lens(refresh) {
       if (!host.isConnected) return null;
-      if (refresh || !sampled || isDark() !== darkGlass) readStyle();
+      if (!sampled || isDark() !== darkGlass) readStyle();
       if (w < 2 || h < 2) return null;
 
       const p = clamp(press.x, -0.08, 1.08);

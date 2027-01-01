@@ -1,0 +1,244 @@
+/* Extracted from js/glass/calculators-liquid-glass-v4.js for zero-flash Frame-0 rendering */
+/* ── Let the REAL WebGL2 faceOf() shader breathe unmasked on /calculators ── */
+body.is-calculators-v4 [data-glass-host][data-glass-ready]:not(.rp-stat-card.maturity):not(.btn-primary):not(.btn-whatsapp) {
+  background: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Native <input type="range"> stays invisible & interactive over the WebGL2 RangeSlider canvas */
+body.is-calculators-v4 .rp-gl-slider-wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body.is-calculators-v4 .rp-gl-slider-wrap canvas.rp-gl-slider-canvas {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  display: block;
+}
+
+body.is-calculators-v4 .rp-gl-slider-wrap > input[type="range"].rp-range-slider,
+body.is-calculators-v4 .rp-gl-slider-wrap > input[type="range"].rp-slider {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100% !important;
+  margin: 0 !important;
+  opacity: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  cursor: grab;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+body.is-calculators-v4 .rp-gl-slider-wrap > input[type="range"]:active {
+  cursor: grabbing;
+}
+
+body.is-calculators-v4 .rp-gl-slider-wrap:has(input:focus-visible) {
+  outline: 2px solid #3291FF;
+  outline-offset: 4px;
+  border-radius: 9999px;
+}
+
+/* Hide legacy CSS pill thumb whenever the REAL WebGL2 RangeSlider canvas is mounted */
+body.is-calculators-v4 .rp-gl-slider-wrap ~ .rp-lg-thumb,
+body.is-calculators-v4 .rp-gl-slider-wrap .rp-lg-thumb {
+  display: none !important;
+}
+
+/* Smooth glass surface color matched to card tone so WebGL2 slider edges vanish seamlessly */
+html:not([data-theme="dark"]) body.is-calculators-v4 {
+  --glass-surface: #FFFFFF;
+}
+html[data-theme="dark"] body.is-calculators-v4 {
+  --glass-surface: #111827;
+}
+
+/* Ensure floating tooltip clears the entire .rp-field-top row (label + input box) cleanly */
+body.is-calculators-v4 .rp-gl-slider-wrap > .rp-slider-glass-tooltip {
+  bottom: calc(100% + 58px);
+  z-index: 25;
+}
+body.is-calculators-v4 .rp-gl-slider-wrap > .rp-slider-glass-tooltip::after {
+  border-width: 5px 5px 0 5px;
+}
+
+/* GlassCounter 3D spinning drum container — preserves sr-only raw text for a11y & tests */
+body.is-calculators-v4 .rp-gc-host {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+}
+
+/* ── Real WebGL2 Switch (Tax statutory toggles, etc.) ── */
+body.is-calculators-v4 .rp-checkbox-label.rp-gl-switch-label {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: inset 0 1px 0.5px #FFFFFF, 0 0 0 0.75px rgba(15, 23, 42, 0.055), 0 4px 12px -6px rgba(15, 23, 42, 0.08);
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+body.is-calculators-v4 .rp-checkbox-label.rp-gl-switch-label:hover {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(0, 113, 227, 0.22);
+}
+[data-theme="dark"] body.is-calculators-v4 .rp-checkbox-label.rp-gl-switch-label {
+  background: rgba(255, 255, 255, 0.055);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.10), 0 4px 14px -6px rgba(0, 0, 0, 0.45);
+}
+[data-theme="dark"] body.is-calculators-v4 .rp-checkbox-label.rp-gl-switch-label:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(96, 184, 255, 0.28);
+}
+body.is-calculators-v4 .rp-gl-switch-wrap {
+  position: relative;
+  flex: 0 0 auto;
+  width: 48px;
+  height: 26px;
+  margin-top: 2px;
+  order: 2;
+  touch-action: pan-y;
+}
+body.is-calculators-v4 .rp-gl-switch-wrap > canvas.rp-gl-switch-canvas {
+  position: absolute;
+  left: -18px;
+  top: -18px;
+  width: 84px;
+  height: 62px;
+  pointer-events: none;
+  z-index: 1;
+}
+body.is-calculators-v4 .rp-gl-switch-wrap > input[type="checkbox"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0 !important;
+  opacity: 0 !important;
+  cursor: pointer;
+  z-index: 3;
+}
+body.is-calculators-v4 .rp-gl-switch-wrap:has(input:focus-visible) {
+  outline: 2px solid #3291FF;
+  outline-offset: 4px;
+  border-radius: 9999px;
+}
+
+/* ── Real WebGL2 Checkbox (for multi-choice options) ── */
+body.is-calculators-v4 .rp-gl-checkbox-wrap {
+  position: relative;
+  flex: 0 0 auto;
+  width: ${CB_BOX}px;
+  height: ${CB_BOX}px;
+  margin-top: 2px;
+}
+body.is-calculators-v4 .rp-gl-checkbox-wrap > canvas.rp-gl-checkbox-canvas {
+  position: absolute;
+  left: ${-CB_MARGIN}px;
+  top: ${-CB_MARGIN}px;
+  width: ${CB_BOX + CB_MARGIN * 2}px;
+  height: ${CB_BOX + CB_MARGIN * 2}px;
+  pointer-events: none;
+  z-index: 1;
+}
+body.is-calculators-v4 .rp-gl-checkbox-wrap > input[type="checkbox"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0 !important;
+  opacity: 0 !important;
+  cursor: pointer;
+  z-index: 3;
+}
+body.is-calculators-v4 .rp-gl-checkbox-wrap:has(input:focus-visible) {
+  outline: 2px solid #3291FF;
+  outline-offset: 4px;
+  border-radius: 7px;
+}
+
+/* Subtle discrete pop animation on KPI value updates (never during continuous drag) */
+@keyframes rpGlassStatPop {
+  0% { transform: translateY(4px) scale(0.985); opacity: 0.72; }
+  60% { transform: translateY(-1px) scale(1.012); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+body.is-calculators-v4 .rp-stat-value.rp-gc-pop {
+  animation: rpGlassStatPop 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  body.is-calculators-v4 .rp-stat-value.rp-gc-pop { animation: none; }
+}
+
+/* Tab bar flex lens uses exact official GlassTabBar motion (frosted at rest, clear liquid while travelling) */
+body.is-calculators-v4 [data-lg-lens-group="1"] > .rp-lg-lens {
+  will-change: transform;
+  border-radius: 9999px;
+}
+html:not([data-theme="dark"]) body.is-calculators-v4 #calc-tabs-scroll > .rp-lg-lens:not([data-moving="1"]) {
+  background: linear-gradient(180deg, #FFFFFF 0%, rgba(246, 250, 255, 0.94) 100%);
+  box-shadow:
+    inset 0 1.5px 0.5px #FFFFFF,
+    0 0 0 0.75px rgba(15, 23, 42, 0.08),
+    0 4px 12px -4px rgba(15, 23, 42, 0.16),
+    0 1px 3px rgba(15, 23, 42, 0.08);
+}
+[data-theme="dark"] body.is-calculators-v4 #calc-tabs-scroll > .rp-lg-lens:not([data-moving="1"]) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.19) 0%, rgba(255, 255, 255, 0.10) 100%);
+  box-shadow:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.28),
+    0 0 0 0.75px rgba(255, 255, 255, 0.14),
+    0 6px 16px -4px rgba(0, 0, 0, 0.52);
+}
+body.is-calculators-v4 [data-lg-lens-group="1"] > .rp-lg-lens[data-moving="1"] {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.36) 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(195, 226, 255, 0.24) 100%
+  );
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.96),
+    inset 2.5px 0 3px rgba(0, 210, 255, 0.28),
+    inset -2.5px 0 3px rgba(170, 130, 255, 0.26),
+    inset 0 -2px 3px rgba(0, 120, 255, 0.28),
+    0 0 0 0.6px rgba(15, 23, 42, 0.12),
+    0 12px 30px -6px rgba(15, 23, 42, 0.24),
+    0 4px 12px -2px rgba(0, 113, 227, 0.22);
+}
+[data-theme="dark"] body.is-calculators-v4 [data-lg-lens-group="1"] > .rp-lg-lens[data-moving="1"] {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(120, 180, 255, 0.08) 52%,
+    rgba(155, 130, 255, 0.18) 100%
+  );
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.42),
+    inset 0 -2px 3px rgba(56, 148, 255, 0.28),
+    0 0 0 0.75px rgba(255, 255, 255, 0.18),
+    0 12px 28px -6px rgba(0, 0, 0, 0.64);
+}
+

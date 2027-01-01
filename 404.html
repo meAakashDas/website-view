@@ -30,14 +30,34 @@
     })();
   </script>
 
-  <link rel="stylesheet" href="css/core/variables.css">
-  <link rel="stylesheet" href="css/core/base.css">
-  <link rel="stylesheet" href="css/core/components.css">
-  <link rel="stylesheet" href="css/core/layout.css">
-  <link rel="stylesheet" href="css/pages/pages.css?v=2">
+  <link rel="stylesheet" href="css/core/variables.css?v=4">
+  <link rel="stylesheet" href="css/core/base.css?v=4">
+  <link rel="stylesheet" href="css/core/components.css?v=4">
+  <link rel="stylesheet" href="css/core/layout.css?v=4">
+  <link rel="stylesheet" href="css/pages/pages.css?v=4">
+  <link rel="stylesheet" href="css/core/liquid-glass-v4.css?v=4">
 </head>
-<body>
-  <main id="app"></main>
-  <script type="module" src="js/core/app.js?v=3"></script>
+<body class="is-content-glass-page">
+  <main id="app">
+    <div class="section not-found-section" style="min-height:72vh;display:flex;align-items:center;justify-content:center;padding:var(--space-16) 0">
+      <div class="container" style="max-width:640px;text-align:center">
+        <div class="badge badge-primary" style="margin-bottom:var(--space-4);font-weight:600">
+          404 · Page Not Found
+        </div>
+        <h1 style="font-size:clamp(2.5rem, 5vw, 3.75rem);font-weight:600;letter-spacing:-0.035em;line-height:1.1;color:var(--color-heading);margin-bottom:var(--space-4)">
+          Lost in Navigation
+        </h1>
+        <p style="font-size:1.125rem;color:var(--color-text-secondary);line-height:1.6;margin-bottom:var(--space-8);max-width:520px;margin-left:auto;margin-right:auto">
+          The page you requested could not be found or has been moved. Explore our financial learning tracks, free calculators, or return home.
+        </p>
+        <div style="display:flex;gap:var(--space-3);justify-content:center;flex-wrap:wrap;margin-bottom:var(--space-10)">
+          <a href="/" class="btn btn-primary btn-lg">Return Home</a>
+          <a href="/learn" class="btn btn-secondary btn-lg">Explore Academy</a>
+          <a href="/calculators" class="btn btn-secondary btn-lg">Calculators</a>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="js/core/app.js?v=4"></script>
 </body>
 </html>

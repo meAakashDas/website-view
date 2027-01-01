@@ -374,7 +374,7 @@ body.is-learn-reading-v4 .lr-glass-tabs-lens {
     0 0 0 0.5px rgba(15, 23, 42, 0.06);
   pointer-events: none;
   transform-origin: center center;
-  will-change: transform, width;
+  will-change: transform;
   z-index: 0;
   transition: box-shadow 180ms ease, background 180ms ease;
 }

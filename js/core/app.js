@@ -11,14 +11,17 @@ import { ROUTES, resolveLegacyHash, getAppPathname, toBrowserPath } from './rout
 import { LiquidGlassManager } from '../glass/liquid-glass.js';
 
 // ── On-demand CSS & Liquid Glass v4 loaders ──────
+const ASSET_VERSION = 'v=4';
+
 function ensureStylesheet(href) {
   if (typeof document === 'undefined' || !href) return Promise.resolve();
-  const existing = document.querySelector(`link[rel="stylesheet"][href^="${href}"]`);
+  const baseHref = href.split('?')[0];
+  const existing = document.querySelector(`link[rel="stylesheet"][href^="${baseHref}"]`);
   if (existing) return Promise.resolve();
   return new Promise((resolve) => {
     const link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = href;
+    link.href = href.includes('?') ? href : `${baseHref}?${ASSET_VERSION}`;
     link.onload = () => resolve();
     link.onerror = () => resolve();
     document.head.appendChild(link);
@@ -28,12 +31,69 @@ function ensureStylesheet(href) {
 function getRequiredStylesheetsForPath(pathname = '/') {
   const p = (pathname || '/').split('?')[0].split('#')[0].replace(/\/+$/, '') || '/';
   const sheets = [];
-  if (p === '/calculators' || p.startsWith('/calculators/')) sheets.push('css/features/calculators.css');
-  if (p === '/learn' || p.startsWith('/learn/')) sheets.push('css/features/learn.css');
-  if (p === '/search' || p.startsWith('/search/')) sheets.push('css/features/search.css');
-  if (p.startsWith('/admin') || p === '/my-courses') sheets.push('css/features/auth.css');
-  if (p.startsWith('/courses/') || p.startsWith('/resources/')) sheets.push('css/features/videoPlayer.css');
+  if (p === '/') sheets.push('css/pages/home-v4.css');
+  else if (p === '/about') sheets.push('css/pages/about-hub-v4.css');
+  else if (p === '/aakash-das') sheets.push('css/pages/founder-hub-v4.css');
+  else if (p === '/contact') sheets.push('css/pages/contact-hub-v4.css');
+  else if (p === '/blog') sheets.push('css/pages/blog-hub-v4.css');
+  else if (p.startsWith('/blog/')) sheets.push('css/pages/blog-post-v4.css');
+  else if (p === '/calculators' || p.startsWith('/calculators/')) {
+    sheets.push('css/features/calculators.css', 'css/pages/calculators-hub-v4.css', 'css/core/liquid-glass-v4.css', 'css/pages/calculators-controls-v4.css');
+  } else if (p === '/courses' || /^\/courses\/[a-z0-9-]+$/.test(p)) {
+    sheets.push('css/features/videoPlayer.css', 'css/pages/courses-v4.css');
+  } else if (/^\/courses\/[a-z0-9-]+\/learn(?:\/[a-z0-9-]+)?$/.test(p)) {
+    sheets.push('css/features/videoPlayer.css', 'css/pages/course-learn-v4.css');
+  } else if (p === '/learn') {
+    sheets.push('css/features/learn.css', 'css/pages/learn-hub-v4.css');
+  } else if (p.startsWith('/learn/glossary')) {
+    sheets.push('css/features/learn.css', 'css/core/liquid-glass-v4.css');
+  } else if (p.startsWith('/learn/')) {
+    sheets.push('css/features/learn.css', 'css/pages/learn-reading-v4.css');
+  } else if (p === '/resources' || p.startsWith('/resources/')) {
+    sheets.push('css/pages/resources-hub-v4.css', 'css/pages/resources-v4.css');
+    if (p.startsWith('/resources/')) sheets.push('css/features/videoPlayer.css');
+  } else if (p === '/search' || p.startsWith('/search/')) {
+    sheets.push('css/features/search.css');
+  } else if (p.startsWith('/admin') || p === '/my-courses') {
+    sheets.push('css/features/auth.css');
+  } else if (['/privacy', '/terms', '/refund-policy', '/disclaimer', '/editorial-policy', '/faq'].includes(p)) {
+    sheets.push('css/pages/legal-hub-v4.css', 'css/core/liquid-glass-v4.css');
+  }
   return sheets;
+}
+
+const MANAGED_BODY_CLASSES = [
+  'is-home-page',
+  'is-about-v4',
+  'is-blog-v4',
+  'is-blog-post-v4',
+  'is-calculators-v4',
+  'is-content-glass-page',
+  'is-courses-v4',
+  'is-courses-page',
+  'is-course-learn-v4',
+  'page-course-learn',
+  'is-learn-page',
+  'is-learn-hub-v4',
+  'is-learn-reading-v4',
+  'is-resources-v4',
+];
+
+function getRequiredBodyClassesForPath(pathname = '/') {
+  const p = (pathname || '/').split('?')[0].split('#')[0].replace(/\/+$/, '') || '/';
+  const cls = new Set();
+  if (p === '/') cls.add('is-home-page');
+  else if (p === '/about') cls.add('is-about-v4');
+  else if (p === '/blog') cls.add('is-blog-v4');
+  else if (p.startsWith('/blog/')) { cls.add('is-blog-v4'); cls.add('is-blog-post-v4'); }
+  else if (p === '/calculators' || p.startsWith('/calculators/')) { cls.add('is-content-glass-page'); cls.add('is-calculators-v4'); }
+  else if (p === '/courses' || /^\/courses\/[a-z0-9-]+$/.test(p)) cls.add('is-courses-v4');
+  else if (/^\/courses\/[a-z0-9-]+\/learn(?:\/[a-z0-9-]+)?$/.test(p)) { cls.add('page-course-learn'); cls.add('is-course-learn-v4'); }
+  else if (p === '/learn') { cls.add('is-learn-page'); cls.add('is-learn-hub-v4'); }
+  else if (isLearnReadingRoute(p)) cls.add('is-learn-reading-v4');
+  else if (isResourcesGlassRoute(p)) cls.add('is-resources-v4');
+  else if (isContentGlassRoute(p)) cls.add('is-content-glass-page');
+  return cls;
 }
 
 const _glassModules = {
@@ -405,32 +465,45 @@ async function router() {
     return;
   }
 
-  // Clean up previous page listeners, observers, and timers before rendering new route
-  // Only destroy Liquid Glass v4.0 modules that were actually loaded
-  if (_glassModules.content?.destroyContentLiquidGlassV4) { try { _glassModules.content.destroyContentLiquidGlassV4(); } catch { } }
-  if (_glassModules.about?.destroyAboutLiquidGlassV4) { try { _glassModules.about.destroyAboutLiquidGlassV4(); } catch { } }
-  if (_glassModules.resources?.destroyResourcesLiquidGlassV4) { try { _glassModules.resources.destroyResourcesLiquidGlassV4(); } catch { } }
-  if (_glassModules.learnReading?.destroyLearnReadingLiquidGlassV4) { try { _glassModules.learnReading.destroyLearnReadingLiquidGlassV4(); } catch { } }
-  if (typeof document !== 'undefined') {
-    document.body.classList.remove('is-content-glass-page', 'is-about-v4', 'is-resources-v4', 'is-learn-reading-v4', 'is-courses-page');
-  }
-
-  if (typeof currentPageCleanup === 'function') {
-    try {
-      currentPageCleanup();
-    } catch (e) {
-      console.error('Previous page cleanup error:', e);
-    }
-    currentPageCleanup = null;
-  }
-  LiquidGlassManager.destroyPageAndSliders();
+  const nextBodyClasses = getRequiredBodyClassesForPath(pathname);
 
   if (!matchedRoute) {
+    // Clean up previous page listeners, observers, and timers before rendering 404
+    if (_glassModules.content?.destroyContentLiquidGlassV4) { try { _glassModules.content.destroyContentLiquidGlassV4(); } catch { } }
+    if (_glassModules.about?.destroyAboutLiquidGlassV4) { try { _glassModules.about.destroyAboutLiquidGlassV4(); } catch { } }
+    if (_glassModules.resources?.destroyResourcesLiquidGlassV4) { try { _glassModules.resources.destroyResourcesLiquidGlassV4(); } catch { } }
+    if (_glassModules.learnReading?.destroyLearnReadingLiquidGlassV4) { try { _glassModules.learnReading.destroyLearnReadingLiquidGlassV4(); } catch { } }
+    if (typeof document !== 'undefined') {
+      document.body.classList.remove(...MANAGED_BODY_CLASSES);
+      document.body.classList.add('is-content-glass-page');
+    }
+    if (typeof currentPageCleanup === 'function') {
+      try { currentPageCleanup(); } catch (e) { console.error('Previous page cleanup error:', e); }
+      currentPageCleanup = null;
+    }
+    LiquidGlassManager.destroyPageAndSliders();
+    ensureStylesheet('css/core/liquid-glass-v4.css');
     try {
       updatePageSEO(pathname, searchParams);
     } catch (err) {
       console.error('SEO update error:', err);
     }
+
+    // Ensure navbar/footer are shown on direct 404 entry
+    const navContainer = document.getElementById('navbar-container');
+    const footerContainer = document.getElementById('footer-container');
+    const waContainer = document.getElementById('whatsapp-container');
+    if (navContainer) {
+      navContainer.style.display = '';
+      if (!currentNavRendered) {
+        if (!navContainer.querySelector('#navbar')) navContainer.innerHTML = renderNavbar('/');
+        initNavbar();
+        currentNavRendered = true;
+        LiquidGlassManager.initHeaderGlass();
+      }
+    }
+    if (footerContainer) footerContainer.style.display = '';
+    if (waContainer) waContainer.style.display = '';
 
     // 404 Not Found - Premium Apple-inspired layout
     document.getElementById('app').innerHTML = `
@@ -525,6 +598,29 @@ async function router() {
   // Guard against race conditions from rapid consecutive clicks
   if (navRequestId !== currentNavRequestId) {
     return;
+  }
+
+  // Clean up previous page and swap body classes atomically with the new DOM (zero flash)
+  if (_glassModules.content?.destroyContentLiquidGlassV4) { try { _glassModules.content.destroyContentLiquidGlassV4(); } catch { } }
+  if (_glassModules.about?.destroyAboutLiquidGlassV4) { try { _glassModules.about.destroyAboutLiquidGlassV4(); } catch { } }
+  if (_glassModules.resources?.destroyResourcesLiquidGlassV4) { try { _glassModules.resources.destroyResourcesLiquidGlassV4(); } catch { } }
+  if (_glassModules.learnReading?.destroyLearnReadingLiquidGlassV4) { try { _glassModules.learnReading.destroyLearnReadingLiquidGlassV4(); } catch { } }
+  if (typeof currentPageCleanup === 'function') {
+    try {
+      currentPageCleanup();
+    } catch (e) {
+      console.error('Previous page cleanup error:', e);
+    }
+    currentPageCleanup = null;
+  }
+  LiquidGlassManager.destroyPageAndSliders();
+  if (typeof document !== 'undefined') {
+    for (const c of MANAGED_BODY_CLASSES) {
+      if (!nextBodyClasses.has(c)) document.body.classList.remove(c);
+    }
+    for (const c of nextBodyClasses) {
+      document.body.classList.add(c);
+    }
   }
 
   // Render page content safely

@@ -457,8 +457,10 @@ function attachGlassView(engine, host, opts = {}) {
     },
     lens(refresh) {
       if (!host.isConnected) return null;
-      if (refresh || !sampled || isDark() !== darkGlass) readStyle();
+      if (!sampled || isDark() !== darkGlass) readStyle();
       if (w < 2 || h < 2) return null;
+      let cachedRect = null;
+      const getRect = () => (cachedRect || (cachedRect = host.getBoundingClientRect()));
 
       const p = clamp(press.x, -0.08, 1.08);
       const s = Math.max(0.6, scale.x);
@@ -528,7 +530,7 @@ function attachGlassView(engine, host, opts = {}) {
               height: sh,
               live: false,
               paint: (around, reach) => {
-                const r = host.getBoundingClientRect();
+                const r = getRect();
                 const box = {
                   left: r.left + (r.width - w) / 2 - padX,
                   top: r.top + (r.height - h) / 2 - padTop,
@@ -544,7 +546,7 @@ function attachGlassView(engine, host, opts = {}) {
         refraction: {
           paint: (back) => {
             back.translate(padX, padTop);
-            const r = host.getBoundingClientRect();
+            const r = getRect();
             const lx = r.left + (r.width - w) / 2;
             const ly = r.top + (r.height - h) / 2;
             const darkNow = isDark();
@@ -847,7 +849,7 @@ export function initCalculatorsSurfaceGlassV4() {
       }
     }
     if (shouldWake) engine.wake();
-  }, { rootMargin: '80px 0px' }) : null;
+  }, { rootMargin: '260px 0px' }) : null;
 
   const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver((roEntries) => {
     for (const re of roEntries) {
@@ -948,9 +950,29 @@ export function initCalculatorsSurfaceGlassV4() {
   const themeObs = new MutationObserver(refreshAll);
   themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
-  // Re-attach when switching calculator tabs / sub-tabs or live DOM updates
+  // Re-attach only when calculator tabs/panes toggle or meaningful non-glass DOM is added
   const displayEl = document.getElementById('calculator-display-section');
-  const domObs = new MutationObserver(scheduleSync);
+  const domObs = new MutationObserver((mutations) => {
+    let relevant = false;
+    for (const m of mutations) {
+      if (m.type === 'attributes') {
+        const el = m.target;
+        if (el && el.classList && (el.classList.contains('rp-calc-pane') || el.classList.contains('rp-loan-pane') || el.classList.contains('rp-fdrd-pane') || el.classList.contains('rp-retire-pane') || el.classList.contains('rp-calc-tab-btn'))) {
+          relevant = true;
+          break;
+        }
+      } else if (m.type === 'childList') {
+        for (const n of m.addedNodes) {
+          if (n.nodeType !== 1) continue;
+          if (n.hasAttribute && (n.hasAttribute('data-lg-v4-canvas') || n.classList?.contains('rp-gl-slider-canvas') || n.classList?.contains('rp-lg-thumb'))) continue;
+          relevant = true;
+          break;
+        }
+        if (relevant) break;
+      }
+    }
+    if (relevant) scheduleSync();
+  });
   if (displayEl) domObs.observe(displayEl, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
 
   let lastVpW = window.innerWidth || 0;

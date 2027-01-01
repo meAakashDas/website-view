@@ -97,105 +97,12 @@ function buildFace(surface, width, height, dark, floating = false, amount = 0.5)
 
 function injectGlassV4Styles() {
   if (typeof document === 'undefined') return;
-  if (document.getElementById('rp-lg-v4-styles')) return;
-  const style = document.createElement('style');
-  style.id = 'rp-lg-v4-styles';
-  style.textContent = `
-${TEMPO_CSS}
-/* Keep position:fixed and position:sticky intact when mounted as WebGL2 glass hosts */
-[data-glass-host]:not(.rp-learning-dock):not(.whatsapp-float):not(.advisor-capsule-float):not(.rp-article-floating-bar):not(.rp-calc-floating-bar):not(.rp-course-floating-buy):not(.rp-home-floating-buy):not(.guide-sticky-bar):not(.lesson-sticky-subnav):not(.cd-mobile-sticky-bar) {
-  position: relative;
-}
-[data-glass-host] { isolation: isolate; -webkit-tap-highlight-color: transparent; }
-[data-glass-host][data-glass-ready] {
-  background: transparent !important;
-  background-image: none !important;
-  border-color: transparent !important;
-  box-shadow: none !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-}
-/* Unmistakable sculpted Liquid Glass meniscus dome + translucent lens + prismatic rim on airy white */
-html:not([data-theme="dark"]) :is(body.is-content-glass-page:not(.is-calculators-v4):not(.is-courses-page):not(:has(.glossary-detail-page))) [data-glass-host][data-glass-ready]:not(.hero-btn-primary):not(#flagship-buy-course-btn):not(.btn-primary):not(.btn-whatsapp):not(.cl-top-enroll-cta):not(.learn-res-primary-btn):not(.res-download-btn):not(.learn-journey-card.active):not(.rp-stat-card.maturity) {
-  background-image:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.26) 44%, rgba(232, 242, 255, 0.34) 100%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(190%) !important;
-  backdrop-filter: blur(18px) saturate(190%) !important;
-  box-shadow:
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
-    inset 0 -1px 1.5px rgba(100, 145, 210, 0.14),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.84),
-    0 0 0 0.75px rgba(15, 23, 42, 0.065),
-    0 12px 28px -12px rgba(15, 23, 42, 0.12),
-    0 3px 10px -4px rgba(0, 113, 227, 0.08) !important;
-}
-html:not([data-theme="dark"]) :is(body.is-content-glass-page:not(.is-calculators-v4):not(.is-courses-page):not(:has(.glossary-detail-page))) [data-glass-host][data-glass-ready]:not(.hero-btn-primary):not(#flagship-buy-course-btn):not(.btn-primary):not(.btn-whatsapp):not(.cl-top-enroll-cta):not(.learn-res-primary-btn):not(.res-download-btn):not(.learn-journey-card.active):not(.rp-stat-card.maturity):hover {
-  background-image:
-    radial-gradient(300px circle at var(--lg-mx, 30%) var(--lg-my, 15%), rgba(255, 255, 255, 0.94), rgba(195, 224, 255, 0.42) 45%, transparent 74%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(212, 232, 255, 0.42) 55%, rgba(232, 226, 255, 0.32) 100%) !important;
-  box-shadow:
-    inset 0 2.5px 2.5px rgba(255, 255, 255, 1),
-    inset 2px 0 2px rgba(255, 255, 255, 0.98),
-    inset -2px -3px 8px rgba(0, 113, 227, 0.14),
-    inset 0 0 0 1.25px rgba(0, 113, 227, 0.32),
-    inset 0 0 0 3px rgba(255, 255, 255, 0.78),
-    0 28px 58px -12px rgba(15, 23, 42, 0.24),
-    0 12px 28px -6px rgba(0, 113, 227, 0.16) !important;
-}
-/* Pure Neutral Crystal Liquid Glass for /courses (zero blue/purple gradients, crisp white frosted depth) */
-html:not([data-theme="dark"]) :is(body.is-courses-page, body:has(#course-page)) [data-glass-host][data-glass-ready]:not(.btn-primary):not(.btn-whatsapp):not(.cd-free-demo-pill) {
-  background-color: rgba(255, 255, 255, 0.76) !important;
-  background-image: none !important;
-  -webkit-backdrop-filter: blur(22px) saturate(140%) !important;
-  backdrop-filter: blur(22px) saturate(140%) !important;
-  box-shadow:
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.98),
-    inset 0 -0.5px 0.5px rgba(15, 23, 42, 0.04),
-    0 0 0 0.75px rgba(15, 23, 42, 0.08),
-    0 12px 32px -12px rgba(15, 23, 42, 0.10),
-    0 2px 8px -2px rgba(15, 23, 42, 0.04) !important;
-}
-html:not([data-theme="dark"]) :is(body.is-courses-page, body:has(#course-page)) [data-glass-host][data-glass-ready]:not(.btn-primary):not(.btn-whatsapp):not(.cd-free-demo-pill):hover {
-  background-color: rgba(255, 255, 255, 0.90) !important;
-  background-image: none !important;
-  box-shadow:
-    inset 0 1.5px 0.5px rgba(255, 255, 255, 1),
-    0 0 0 0.75px rgba(15, 23, 42, 0.12),
-    0 16px 36px -12px rgba(15, 23, 42, 0.12),
-    0 4px 12px -2px rgba(15, 23, 42, 0.05) !important;
-}
-[data-theme="dark"] :is(body.is-home-page, body.is-learn-page, body.is-content-glass-page:not(.is-calculators-v4):not(.is-courses-page)) [data-glass-host][data-glass-ready]:not(.hero-btn-primary):not(#flagship-buy-course-btn):not(.btn-primary):not(.btn-whatsapp):not(.cl-top-enroll-cta):not(.learn-res-primary-btn):not(.res-download-btn):not(.learn-journey-card.active):not(.rp-stat-card.maturity) {
-  background: rgba(18, 18, 20, 0.90) !important;
-  background-image: none !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.07),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.09),
-    0 12px 30px -12px rgba(0, 0, 0, 0.82) !important;
-}
-[data-theme="dark"] :is(body.is-home-page, body.is-learn-page, body.is-content-glass-page:not(.is-calculators-v4)) [data-glass-host][data-glass-ready]:not(.hero-btn-primary):not(#flagship-buy-course-btn):not(.btn-primary):not(.btn-whatsapp):not(.cl-top-enroll-cta):not(.learn-res-primary-btn):not(.res-download-btn):not(.learn-journey-card.active):not(.rp-stat-card.maturity):hover {
-  background: rgba(26, 26, 28, 0.94) !important;
-  background-image: none !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
-    0 16px 36px -12px rgba(0, 0, 0, 0.88) !important;
-}
-html:not([data-theme="dark"]) body.is-learn-page .learn-journey-card.active[data-glass-host][data-glass-ready] {
-  box-shadow:
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
-    inset 0 0 0 1.5px #0071E3,
-    0 14px 32px -10px rgba(0, 113, 227, 0.16),
-    0 2px 6px rgba(0, 113, 227, 0.08) !important;
-}
-[data-glass-host]:focus-visible { outline: 2px solid #3291FF; outline-offset: 2px; }
-[data-glass-host] > canvas[data-lg-v4-canvas] {
-  position: absolute;
-  pointer-events: none;
-  z-index: -1;
-  display: block;
-}
-`;
-  document.head.appendChild(style);
+  if (document.querySelector('link[href*="liquid-glass-v4.css"]') || document.getElementById('rp-lg-v4-styles')) return;
+  const link = document.createElement('link');
+  link.id = 'rp-lg-v4-styles';
+  link.rel = 'stylesheet';
+  link.href = 'css/core/liquid-glass-v4.css';
+  document.head.appendChild(link);
 }
 
 function parseRadius(cs, w, h) {
@@ -431,7 +338,7 @@ function attachGlassView(engine, host, opts = {}) {
     },
     lens: (refresh) => {
       if (!host.isConnected) return null;
-      if (refresh || !sampled) readStyle();
+      if (!sampled) readStyle();
       if (w < 2 || h < 2 || unpaintable) return null;
 
       const p = clamp(press.x, -0.1, 1.12);

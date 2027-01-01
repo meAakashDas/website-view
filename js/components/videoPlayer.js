@@ -102,7 +102,7 @@ export function ensureVideoPlayerCss() {
   if (document.querySelector('link[href*="css/features/videoPlayer.css"]')) return;
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = 'css/features/videoPlayer.css';
+  link.href = 'css/features/videoPlayer.css?v=4';
   document.head.appendChild(link);
 }
 

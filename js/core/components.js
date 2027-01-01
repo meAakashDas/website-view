@@ -598,7 +598,7 @@ function renderResourceCard(resource) {
   return `
     <article class="resource-card" id="resource-card-${resource.id || resource.slug}">
       <a href="${ROUTES.RESOURCE_DETAIL(resource.slug)}" class="card-image-link" aria-label="${resource.title}">
-        <img src="${thumb}" alt="${resource.title}" class="card-image" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${fallbackThumb}';">
+        <img src="${thumb}" alt="${resource.title}" class="card-image" width="1024" height="1024" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${fallbackThumb}';">
       </a>
       <div class="card-body">
         <div class="card-badges">
