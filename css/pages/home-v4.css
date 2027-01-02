@@ -251,7 +251,7 @@ html:has(#hero-section) :is(
   .learn-explore-icon,
   .calc-arrow-btn,
   .footer .footer-social a,
-  #navbar .mobile-quick-actions
+  .mobile-quick-btn
 ):not([data-glass-ready]) {
   background: var(--hm-w-pill-bg) !important;
   border: 1px solid transparent !important;
@@ -505,8 +505,13 @@ html:has(#hero-section) .footer .footer-social a {
   }
 
   html:has(#hero-section) .mobile-quick-actions {
-    gap: 2px !important;
-    padding: 3px !important;
+    gap: 5px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
     margin: 0 auto !important;
     flex-shrink: 1 !important;
     min-width: 0 !important;
@@ -515,10 +520,10 @@ html:has(#hero-section) .footer .footer-social a {
   }
 
   html:has(#hero-section) .mobile-quick-btn {
-    padding: 0 7px !important;
-    font-size: 10.6px !important;
-    height: 29px !important;
-    min-height: 29px !important;
+    padding: 0 8px !important;
+    font-size: 10.8px !important;
+    height: 30px !important;
+    min-height: 30px !important;
     flex-shrink: 0 !important;
   }
 
@@ -560,4 +565,15 @@ html:has(#hero-section) .footer .footer-social a {
   html[data-theme="dark"] body.is-home-page::before {
     display: none !important;
   }
+}
+
+/* Never wrap the 3 separate mobile glass pills in an outer bordered track */
+html:has(#hero-section) #navbar .mobile-quick-actions {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 0 !important;
 }

@@ -11,7 +11,7 @@ import { ROUTES, resolveLegacyHash, getAppPathname, toBrowserPath } from './rout
 import { LiquidGlassManager } from '../glass/liquid-glass.js';
 
 // ── On-demand CSS & Liquid Glass v4 loaders ──────
-const ASSET_VERSION = 'v=6';
+const ASSET_VERSION = 'v=7';
 
 function revealPageNow() {
   if (typeof window !== 'undefined' && typeof window.__rpRevealPage === 'function') {
