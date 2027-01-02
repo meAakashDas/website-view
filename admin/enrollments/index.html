@@ -205,6 +205,13 @@
   <link rel="stylesheet" href="css/core/layout.css?v=4">
   <link rel="stylesheet" href="css/pages/pages.css?v=4">
   <link rel="stylesheet" href="css/features/auth.css?v=4">
+
+  <!-- Preload core ES modules to eliminate initial import waterfall -->
+  <link rel="modulepreload" href="js/core/app.js?v=8">
+  <link rel="modulepreload" href="js/core/components.js">
+  <link rel="modulepreload" href="js/core/routes.js">
+  <link rel="modulepreload" href="js/core/seo.js">
+  <link rel="modulepreload" href="js/core/enhancements.js">
 </head>
 <body>
   <div id="navbar-container">
@@ -590,6 +597,6 @@
   </div>
 
   <!-- App Script -->
-  <script type="module" src="js/core/app.js?v=4"></script>
+  <script type="module" src="js/core/app.js?v=8"></script>
 </body>
 </html>

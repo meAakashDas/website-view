@@ -68,7 +68,7 @@ export function renderHomePage() {
             <!-- Left Column: Course Visual -->
             <div class="flagship-col-visual">
               <a href="${nepseLearnUrl}" class="flagship-cover-link" aria-label="Explore ${nepseCourse.title}">
-                <img src="${nepseCourse.thumbnail || '/assets/images/course-nepse.webp'}" alt="${nepseCourse.title} by RisePaisa" class="flagship-cover-image" loading="lazy" decoding="async" width="1376" height="768">
+                <img src="${nepseCourse.thumbnail || '/assets/images/course-nepse.webp'}" alt="${nepseCourse.title} by RisePaisa" class="flagship-cover-image" loading="eager" fetchpriority="high" decoding="async" width="1376" height="768">
               </a>
             </div>
 

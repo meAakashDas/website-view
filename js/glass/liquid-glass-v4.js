@@ -407,28 +407,7 @@ function attachGlassView(engine, host, opts = {}) {
         ...(darkGlass ? { rim: 0, fresnel: 0, bezelShine: 0, borderAlpha: 0 } : {}),
         cursorLight: false,
         pointerLight: false,
-        reflection: !clear
-          ? undefined
-          : {
-            height: sh,
-            live: false,
-            paint: (around, reach) => {
-              const r = host.getBoundingClientRect();
-              const box = {
-                left: r.left + (r.width - w) / 2 - padX,
-                top: r.top + (r.height - h) / 2 - padTop,
-                width: w + 2 * padX,
-                height: h + padTop + padBottom
-              };
-              drawAround(around, rootEl, box, reach, {
-                skip: (el) => el === host || el.hasAttribute('data-glass-skip') || el.hasAttribute('data-lg-v4-canvas'),
-                onStale: () => {
-                  view.dirty = true;
-                  engine.wake();
-                }
-              });
-            }
-          },
+        reflection: undefined,
         refraction: !clear
           ? undefined
           : {

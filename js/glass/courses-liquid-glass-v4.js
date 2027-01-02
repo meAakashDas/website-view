@@ -1099,7 +1099,14 @@ export function initCoursesLiquidGlassV4() {
   syncHosts(false);
   engine.wake();
 
-  const refreshAll = () => syncHosts(true);
+  let refreshRaf = 0;
+  const refreshAll = () => {
+    if (refreshRaf) return;
+    refreshRaf = requestAnimationFrame(() => {
+      refreshRaf = 0;
+      syncHosts(true);
+    });
+  };
 
   let scrollTimer = 0;
   const onScroll = () => {
@@ -1153,6 +1160,7 @@ export function initCoursesLiquidGlassV4() {
 
   cleanups.push(() => {
     if (initRaf) cancelAnimationFrame(initRaf);
+    if (refreshRaf) cancelAnimationFrame(refreshRaf);
     if (resizeRaf) cancelAnimationFrame(resizeRaf);
     if (syncRaf) cancelAnimationFrame(syncRaf);
     if (scrollTimer) clearTimeout(scrollTimer);

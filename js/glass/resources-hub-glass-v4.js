@@ -923,7 +923,14 @@ export function initResourcesHubGlassV4() {
   syncHosts(false);
   engine.wake();
 
-  const refreshAll = () => syncHosts(true);
+  let refreshRaf = 0;
+  const refreshAll = () => {
+    if (refreshRaf) return;
+    refreshRaf = requestAnimationFrame(() => {
+      refreshRaf = 0;
+      syncHosts(true);
+    });
+  };
   window.addEventListener('rp-theme-changed', refreshAll);
 
   const themeObs = new MutationObserver(refreshAll);
@@ -957,6 +964,7 @@ export function initResourcesHubGlassV4() {
     cleanups: [
       () => {
         if (initRaf) cancelAnimationFrame(initRaf);
+        if (refreshRaf) cancelAnimationFrame(refreshRaf);
         if (resizeRaf) cancelAnimationFrame(resizeRaf);
         if (syncRaf) cancelAnimationFrame(syncRaf);
         if (vpResizeTimer) clearTimeout(vpResizeTimer);
