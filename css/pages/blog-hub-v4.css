@@ -502,6 +502,24 @@ html:has(#blog-page-root) .footer .footer-social a > :not(canvas) {
   }
 }
 
+/* ── Frame-0 Liquid Glass v4.0 Fallbacks (zero old-to-new flash on GitHub Pages) ── */
+html:has(#blog-page-root) :is(
+  .footer .footer-social a,
+  .footer .footer-bottom .nepali-tag,
+  #navbar .mobile-quick-actions
+):not([data-glass-ready]) {
+  background: var(--bh-w-pill-bg) !important;
+  border: 1px solid transparent !important;
+  box-shadow: var(--bh-w-pill-rim) !important;
+}
+
+html:has(#blog-page-root) .advisor-capsule-float:not([data-glass-ready]) .advisor-capsule-link {
+  background: var(--bh-w-pill-bg) !important;
+  border: 1px solid transparent !important;
+  box-shadow: var(--bh-w-pill-rim) !important;
+  color: var(--bh-w-ink) !important;
+}
+
 @media (prefers-reduced-transparency: reduce) {
   #blog-page-root .rp-blog-card {
     background: var(--bh-w-canvas) !important;

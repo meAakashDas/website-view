@@ -258,6 +258,15 @@
   <link rel="stylesheet" href="css/pages/pages.css?v=4">
   <link rel="stylesheet" href="css/features/videoPlayer.css?v=4">
   <link rel="stylesheet" href="css/pages/courses-v4.css?v=4">
+
+  <!-- Preload core ES modules to eliminate initial import waterfall -->
+  <link rel="modulepreload" href="js/core/app.js?v=5">
+  <link rel="modulepreload" href="js/core/components.js">
+  <link rel="modulepreload" href="js/core/routes.js">
+  <link rel="modulepreload" href="js/core/seo.js">
+  <link rel="modulepreload" href="js/core/enhancements.js">
+  <link rel="modulepreload" href="js/pages/courseDetail.js">
+  <link rel="modulepreload" href="js/glass/courses-liquid-glass-v4.js">
 </head>
 <body class="is-courses-v4">
   <div id="navbar-container">
@@ -1275,6 +1284,6 @@
   </div>
 
   <!-- App Script -->
-  <script type="module" src="js/core/app.js?v=4"></script>
+  <script type="module" src="js/core/app.js?v=5"></script>
 </body>
 </html>

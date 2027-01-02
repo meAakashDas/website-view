@@ -11,7 +11,7 @@ import { ROUTES, resolveLegacyHash, getAppPathname, toBrowserPath } from './rout
 import { LiquidGlassManager } from '../glass/liquid-glass.js';
 
 // ── On-demand CSS & Liquid Glass v4 loaders ──────
-const ASSET_VERSION = 'v=4';
+const ASSET_VERSION = 'v=5';
 
 function ensureStylesheet(href) {
   if (typeof document === 'undefined' || !href) return Promise.resolve();
@@ -396,8 +396,46 @@ if (typeof window !== 'undefined') {
 let currentPageCleanup = null;
 let currentNavRendered = false;
 let currentNavRequestId = 0;
+let hasCompletedInitialRoute = false;
 let topProgressBar = null;
 let progressTimer = null;
+
+function normalizeRoutePath(pathname = '/') {
+  return (pathname || '/').split('?')[0].split('#')[0].replace(/\/+$/, '') || '/';
+}
+
+function getPreloadedGlassModuleSpec(pathname = '/') {
+  const cleanRoutePath = normalizeRoutePath(pathname);
+  if (cleanRoutePath === '/about') {
+    return { key: 'about', bodyClass: 'is-about-v4', load: () => import('../glass/about-liquid-glass-v4.js'), init: 'initAboutLiquidGlassV4' };
+  }
+  if (isResourcesGlassRoute(pathname)) {
+    return { key: 'resources', bodyClass: 'is-resources-v4', load: () => import('../glass/resources-liquid-glass-v4.js'), init: 'initResourcesLiquidGlassV4' };
+  }
+  if (isLearnReadingRoute(pathname)) {
+    return { key: 'learnReading', bodyClass: 'is-learn-reading-v4', load: () => import('../glass/learn-reading-liquid-glass-v4.js'), init: 'initLearnReadingLiquidGlassV4' };
+  }
+  if (isContentGlassRoute(pathname)) {
+    return { key: 'content', bodyClass: 'is-content-glass-page', load: () => import('../glass/liquid-glass-v4.js'), init: 'initContentLiquidGlassV4' };
+  }
+  return null;
+}
+
+function canHydrateStaticHtml(pathname = '/', rawHash = '', search = '') {
+  if (typeof document === 'undefined') return false;
+  if (rawHash && (rawHash.startsWith('#/') || rawHash === '#')) return false;
+  if (search) return false;
+  const appEl = document.getElementById('app');
+  if (!appEl || appEl.children.length === 0) return false;
+  const canonicalEl = document.querySelector('link[rel="canonical"]');
+  if (!canonicalEl) return false;
+  try {
+    const canonicalPath = normalizeRoutePath(new URL(canonicalEl.href, window.location.origin).pathname);
+    return canonicalPath === normalizeRoutePath(pathname);
+  } catch {
+    return false;
+  }
+}
 
 function showTopProgress() {
   if (typeof document === 'undefined') return;
@@ -431,6 +469,7 @@ function hideTopProgress() {
 
 async function router() {
   const navRequestId = ++currentNavRequestId;
+  const isInitialBoot = !hasCompletedInitialRoute;
 
   // Check for legacy hash link (e.g. #/courses or #/calculators)
   const rawHash = window.location.hash;
@@ -445,6 +484,7 @@ async function router() {
 
   const pathname = getAppPathname();
   const searchParams = new URLSearchParams(window.location.search);
+  const canHydrate = isInitialBoot && canHydrateStaticHtml(pathname, rawHash, window.location.search);
 
   let matchedRoute = null;
   let match = null;
@@ -460,6 +500,7 @@ async function router() {
 
   // Handle route redirect
   if (matchedRoute?.redirect) {
+    hasCompletedInitialRoute = true;
     const dest = matchedRoute.redirect(match);
     navigateTo(dest, true);
     return;
@@ -468,6 +509,7 @@ async function router() {
   const nextBodyClasses = getRequiredBodyClassesForPath(pathname);
 
   if (!matchedRoute) {
+    hasCompletedInitialRoute = true;
     // Clean up previous page listeners, observers, and timers before rendering 404
     if (_glassModules.content?.destroyContentLiquidGlassV4) { try { _glassModules.content.destroyContentLiquidGlassV4(); } catch { } }
     if (_glassModules.about?.destroyAboutLiquidGlassV4) { try { _glassModules.about.destroyAboutLiquidGlassV4(); } catch { } }
@@ -559,18 +601,29 @@ async function router() {
     }
   }
 
-  // Show navigation progress indicator
-  showTopProgress();
+  // Show navigation progress indicator only during client-side transitions
+  const shouldHydrate = canHydrate && !isFullscreen;
+  if (!shouldHydrate) {
+    showTopProgress();
+  }
 
-  // Ensure route-specific CSS + page module code chunk are loaded on-demand
+  // Ensure route-specific CSS + page module + glass runtime load in parallel (no waterfall)
   const routeStyles = getRequiredStylesheetsForPath(pathname);
+  const glassSpec = !isFullscreen ? getPreloadedGlassModuleSpec(pathname) : null;
   let pageModule = null;
+  let preloadedGlassModule = null;
   try {
-    const [, loadedMod] = await Promise.all([
+    const [, loadedMod, loadedGlass] = await Promise.all([
       routeStyles.length ? Promise.all(routeStyles.map(ensureStylesheet)) : Promise.resolve(),
       typeof matchedRoute.load === 'function' ? matchedRoute.load(match, searchParams) : Promise.resolve(null),
+      glassSpec
+        ? (_glassModules[glassSpec.key]
+            ? Promise.resolve(_glassModules[glassSpec.key])
+            : glassSpec.load().then((m) => { _glassModules[glassSpec.key] = m; return m; }).catch(() => null))
+        : Promise.resolve(null),
     ]);
     pageModule = loadedMod;
+    preloadedGlassModule = loadedGlass;
   } catch (loadErr) {
     console.error('[risePaisa] Page module load failed:', loadErr);
     if (navRequestId === currentNavRequestId) {
@@ -601,6 +654,7 @@ async function router() {
   }
 
   // Clean up previous page and swap body classes atomically with the new DOM (zero flash)
+  hasCompletedInitialRoute = true;
   if (_glassModules.content?.destroyContentLiquidGlassV4) { try { _glassModules.content.destroyContentLiquidGlassV4(); } catch { } }
   if (_glassModules.about?.destroyAboutLiquidGlassV4) { try { _glassModules.about.destroyAboutLiquidGlassV4(); } catch { } }
   if (_glassModules.resources?.destroyResourcesLiquidGlassV4) { try { _glassModules.resources.destroyResourcesLiquidGlassV4(); } catch { } }
@@ -623,27 +677,29 @@ async function router() {
     }
   }
 
-  // Render page content safely
-  let content = '';
-  try {
-    content = matchedRoute.render(match, searchParams, pageModule);
-  } catch (renderErr) {
-    console.error('[risePaisa] Page render error:', renderErr);
-    content = `
-      <div class="section not-found-section" style="min-height:60vh;display:flex;align-items:center;justify-content:center;padding:var(--space-12) 0">
-        <div class="container" style="max-width:540px;text-align:center">
-          <h2 style="font-size:var(--text-3xl);color:var(--color-heading);margin-bottom:var(--space-3)">Unable to Display Section</h2>
-          <p style="color:var(--color-text-secondary);margin-bottom:var(--space-6);line-height:1.6">There was a display issue with this view. Please retry or return home.</p>
-          <a href="/" class="btn btn-primary">Return Home</a>
-        </div>
-      </div>
-    `;
-  }
-
+  // Hydrate matching pre-rendered static HTML in place (zero flash / zero DOM wipe)
   const appEl = document.getElementById('app');
-  if (appEl && content) {
-    appEl.innerHTML = content;
-    appEl.classList.add('page-enter');
+  if (!shouldHydrate) {
+    let content = '';
+    try {
+      content = matchedRoute.render(match, searchParams, pageModule);
+    } catch (renderErr) {
+      console.error('[risePaisa] Page render error:', renderErr);
+      content = `
+        <div class="section not-found-section" style="min-height:60vh;display:flex;align-items:center;justify-content:center;padding:var(--space-12) 0">
+          <div class="container" style="max-width:540px;text-align:center">
+            <h2 style="font-size:var(--text-3xl);color:var(--color-heading);margin-bottom:var(--space-3)">Unable to Display Section</h2>
+            <p style="color:var(--color-text-secondary);margin-bottom:var(--space-6);line-height:1.6">There was a display issue with this view. Please retry or return home.</p>
+            <a href="/" class="btn btn-primary">Return Home</a>
+          </div>
+        </div>
+      `;
+    }
+
+    if (appEl && content) {
+      appEl.innerHTML = content;
+      appEl.classList.add('page-enter');
+    }
   }
 
   // Initialize page interactivity safely and capture cleanup handler
@@ -665,59 +721,27 @@ async function router() {
       LiquidGlassManager.initRouteGlass(pathname, document.getElementById('app'));
     });
 
-    // Auto-apply pure-white + black-text + Liquid Glass v4.0 to ALL existing & future
-    // Guides, Lessons, Categories, Glossary entries, and Resources (desktop & mobile)
-    // Dedicated official Liquid Glass v4.0 runtime for /about (uses exact faceOf(),
-    // GlassTabBar motion, GlassCounter 3D reels, GlassTabs lens, GlassButtonGroup,
-    // and GlassActionButton droplet morph with a tiny WebGL2 budget).
-    const cleanRoutePath = (pathname || '').split('?')[0].split('#')[0].replace(/\/+$/, '') || '/';
-    if (cleanRoutePath === '/about') {
-      document.body.classList.add('is-about-v4');
-      const capturedPath = pathname;
-      const runAboutGlass = async () => {
-        if (!document.body.classList.contains('is-about-v4')) return;
-        if (getAppPathname() !== capturedPath) return;
-        const mod = _glassModules.about || (_glassModules.about = await import('../glass/about-liquid-glass-v4.js'));
-        if (!document.body.classList.contains('is-about-v4') || getAppPathname() !== capturedPath) return;
-        mod.initAboutLiquidGlassV4();
-      };
-      runAboutGlass();
-    } else if (isResourcesGlassRoute(pathname)) {
-      document.body.classList.add('is-resources-v4');
-      const capturedPath = pathname;
-      const runResourcesGlass = async () => {
-        if (!document.body.classList.contains('is-resources-v4')) return;
-        if (getAppPathname() !== capturedPath) return;
-        const mod = _glassModules.resources || (_glassModules.resources = await import('../glass/resources-liquid-glass-v4.js'));
-        if (!document.body.classList.contains('is-resources-v4') || getAppPathname() !== capturedPath) return;
-        mod.initResourcesLiquidGlassV4();
-      };
-      runResourcesGlass();
-    } else if (isLearnReadingRoute(pathname)) {
-      document.body.classList.add('is-learn-reading-v4');
-      const capturedPath = pathname;
-      const runLearnReadingGlass = async () => {
-        if (!document.body.classList.contains('is-learn-reading-v4')) return;
-        if (getAppPathname() !== capturedPath) return;
-        const mod = _glassModules.learnReading || (_glassModules.learnReading = await import('../glass/learn-reading-liquid-glass-v4.js'));
-        if (!document.body.classList.contains('is-learn-reading-v4') || getAppPathname() !== capturedPath) return;
-        mod.initLearnReadingLiquidGlassV4();
-      };
-      runLearnReadingGlass();
-    } else if (isContentGlassRoute(pathname)) {
-      document.body.classList.add('is-content-glass-page');
-      if (cleanRoutePath === '/courses' || /^\/courses\/[a-z0-9-]+$/.test(cleanRoutePath)) {
+    // Auto-apply pure-white + black-text + Liquid Glass v4.0 immediately (already preloaded in parallel)
+    const cleanRoutePath = normalizeRoutePath(pathname);
+    if (glassSpec) {
+      document.body.classList.add(glassSpec.bodyClass);
+      if (glassSpec.key === 'content' && (cleanRoutePath === '/courses' || /^\/courses\/[a-z0-9-]+$/.test(cleanRoutePath))) {
         document.body.classList.add('is-courses-page');
       }
       const capturedPath = pathname;
-      const runContentGlass = async () => {
-        if (!document.body.classList.contains('is-content-glass-page')) return;
-        if (getAppPathname() !== capturedPath) return;
-        const mod = _glassModules.content || (_glassModules.content = await import('../glass/liquid-glass-v4.js'));
-        if (!document.body.classList.contains('is-content-glass-page') || getAppPathname() !== capturedPath) return;
-        mod.initContentLiquidGlassV4();
+      const invokeGlass = (mod) => {
+        if (!mod || typeof mod[glassSpec.init] !== 'function') return;
+        if (!document.body.classList.contains(glassSpec.bodyClass) || getAppPathname() !== capturedPath) return;
+        mod[glassSpec.init]();
       };
-      runContentGlass();
+      if (preloadedGlassModule) {
+        invokeGlass(preloadedGlassModule);
+      } else {
+        glassSpec.load().then((mod) => {
+          _glassModules[glassSpec.key] = mod;
+          invokeGlass(mod);
+        }).catch(() => {});
+      }
     }
   }
 
@@ -728,8 +752,10 @@ async function router() {
     console.error('SEO update error:', err);
   }
 
-  // Scroll to top
-  window.scrollTo({ top: 0, behavior: 'instant' });
+  // Scroll to top on SPA navigation (never jerk scroll on initial static hydration)
+  if (!shouldHydrate) {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
 }
 
 // ── Intelligent Link Prefetching ─────────────────

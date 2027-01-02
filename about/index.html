@@ -219,8 +219,17 @@
   <link rel="stylesheet" href="css/core/components.css?v=4">
   <link rel="stylesheet" href="css/core/layout.css?v=4">
   <link rel="stylesheet" href="css/pages/pages.css?v=4">
-  <link rel="stylesheet" href="css/pages/about-hub-v4.css?v=4">
+  <link rel="stylesheet" href="css/pages/about-hub-v4.css?v=5">
 
+
+  <!-- Preload core ES modules to eliminate initial import waterfall -->
+  <link rel="modulepreload" href="js/core/app.js?v=5">
+  <link rel="modulepreload" href="js/core/components.js">
+  <link rel="modulepreload" href="js/core/routes.js">
+  <link rel="modulepreload" href="js/core/seo.js">
+  <link rel="modulepreload" href="js/core/enhancements.js">
+  <link rel="modulepreload" href="js/pages/about.js">
+  <link rel="modulepreload" href="js/glass/about-liquid-glass-v4.js">
 </head>
 <body class="is-about-v4">
   <div id="navbar-container">
@@ -817,6 +826,6 @@
   </div>
 
   <!-- App Script -->
-  <script type="module" src="js/core/app.js?v=4"></script>
+  <script type="module" src="js/core/app.js?v=5"></script>
 </body>
 </html>

@@ -14,6 +14,18 @@
   --hm-w-divider: rgba(15, 23, 42, 0.08);
   --hm-w-ease: cubic-bezier(0.23, 1, 0.32, 1);
 
+  --hm-w-sheet-bg: linear-gradient(162deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 253, 0.92) 100%);
+  --hm-w-sheet-rim:
+    inset 0 1.5px 0.75px rgba(255, 255, 255, 1),
+    inset 0 -1.5px 2px rgba(15, 23, 42, 0.055),
+    0 0 0 0.75px rgba(15, 23, 42, 0.095),
+    0 12px 28px -12px rgba(15, 23, 42, 0.12);
+  --hm-w-nested-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(245, 247, 251, 0.90) 100%);
+  --hm-w-nested-rim:
+    inset 0 1px 0.5px rgba(255, 255, 255, 0.96),
+    inset 0 -1px 1.5px rgba(15, 23, 42, 0.055),
+    0 0 0 0.75px rgba(15, 23, 42, 0.09),
+    0 6px 14px -8px rgba(15, 23, 42, 0.10);
   --hm-w-pill-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.99) 0%, rgba(244, 246, 250, 0.92) 100%);
   --hm-w-pill-rim:
     inset 0 1.5px 0.5px rgba(255, 255, 255, 1),
@@ -29,6 +41,16 @@
   --hm-w-muted: #9ca3af;
   --hm-w-divider: rgba(255, 255, 255, 0.10);
 
+  --hm-w-sheet-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.09) 0%, rgba(18, 25, 40, 0.54) 100%);
+  --hm-w-sheet-rim:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 0 0 0.75px rgba(255, 255, 255, 0.12),
+    0 16px 36px -14px rgba(0, 0, 0, 0.72);
+  --hm-w-nested-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.04) 100%);
+  --hm-w-nested-rim:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 0 0 0.75px rgba(255, 255, 255, 0.11),
+    0 8px 18px -8px rgba(0, 0, 0, 0.55);
   --hm-w-pill-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.05) 100%);
   --hm-w-pill-rim:
     inset 0 1px 0 rgba(255, 255, 255, 0.24),
@@ -193,11 +215,69 @@ html:has(#hero-section) #floating-buy-action-btn {
 html:has(#hero-section) :is(#navbar .nav-cta, #hero-section .hero-btn-primary):not([data-glass-ready]) {
   background: linear-gradient(180deg, #0b7cf0 0%, #005bbd 100%) !important;
   border: 1px solid rgba(255, 255, 255, 0.36) !important;
+  box-shadow: inset 0 1.5px 0.5px rgba(255, 255, 255, 0.42), 0 8px 18px -6px rgba(0, 102, 204, 0.28) !important;
 }
 
 html:has(#hero-section) :is(#flagship-buy-course-btn, #floating-buy-action-btn):not([data-glass-ready]) {
   background: linear-gradient(180deg, #1dbf60 0%, #158f46 100%) !important;
   border: 1px solid rgba(255, 255, 255, 0.32) !important;
+  box-shadow: inset 0 1.5px 0.5px rgba(255, 255, 255, 0.38), 0 8px 18px -6px rgba(21, 163, 74, 0.28) !important;
+}
+
+/* ── Frame-0 Liquid Glass v4.0 Fallbacks (zero old-to-new flash before WebGL2 mounts) ── */
+html:has(#hero-section) :is(
+  #flagship-nepse-showcase,
+  .calc-spotlight-card,
+  .learn-explore-card,
+  .about-teaser-img
+):not([data-glass-ready]) {
+  background: var(--hm-w-sheet-bg) !important;
+  border: 1px solid transparent !important;
+  box-shadow: var(--hm-w-sheet-rim) !important;
+}
+
+html:has(#hero-section) :is(
+  .hero-eyebrow,
+  .flagship-eyebrow,
+  #calculators-spotlight .section-eyebrow,
+  #learn-explore .section-eyebrow,
+  #about-teaser-section .about-eyebrow,
+  .hero-pillars-dock,
+  .hero-btn-secondary,
+  #flagship-explore-course-btn,
+  .calc-spotlight-bottom-action .btn,
+  .about-teaser-actions .btn,
+  .calc-spotlight-icon,
+  .learn-explore-icon,
+  .calc-arrow-btn,
+  .footer .footer-social a,
+  #navbar .mobile-quick-actions
+):not([data-glass-ready]) {
+  background: var(--hm-w-pill-bg) !important;
+  border: 1px solid transparent !important;
+  box-shadow: var(--hm-w-pill-rim) !important;
+}
+
+html:has(#hero-section) :is(
+  .flagship-benefit-item,
+  .flagship-footer-bar,
+  .learn-explore-link-item,
+  .about-trust-item
+):not([data-glass-ready]) {
+  background: var(--hm-w-nested-bg) !important;
+  border: 1px solid transparent !important;
+  box-shadow: var(--hm-w-nested-rim) !important;
+}
+
+html:has(#hero-section) .advisor-capsule-float:not([data-glass-ready]) .advisor-capsule-link {
+  background: var(--hm-w-pill-bg) !important;
+  border: 1px solid transparent !important;
+  box-shadow: var(--hm-w-pill-rim) !important;
+  color: var(--hm-w-ink) !important;
+}
+
+html:not([data-theme="dark"]):has(#hero-section) :is(.calc-spotlight-icon, .learn-explore-icon, .calc-arrow-btn, .about-trust-check, .flagship-benefit-icon) {
+  color: var(--hm-w-ink) !important;
 }
 
 /* ── Unified WebGL2 Liquid Glass Host Contract ── */

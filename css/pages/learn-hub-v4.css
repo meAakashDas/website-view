@@ -691,6 +691,39 @@ html:has(.learn-page-v2) .footer .footer-social a svg {
   }
 }
 
+/* ── Reduced Transparency ── */
+/* ── Frame-0 Liquid Glass v4.0 Fallbacks (zero old-to-new flash on GitHub Pages) ── */
+html:has(.learn-page-v2) :is(
+  #tab-browse .learn-accordion,
+  #tab-glossary.active .learn-glossary-card
+):not([data-glass-ready]) {
+  background: var(--lh-w-sheet-bg) !important;
+  border: 1px solid transparent !important;
+  box-shadow: var(--lh-w-sheet-rim) !important;
+}
+
+html:has(.learn-page-v2) :is(
+  #learn-hero .learn-pill-badge,
+  #learn-hero .learn-search-box,
+  #tab-browse .learn-accordion-cat-icon,
+  #tab-browse .learn-accordion-lesson-count,
+  #tab-glossary.active .learn-glossary-footer .btn,
+  .footer .footer-social a,
+  .footer .footer-bottom .nepali-tag,
+  #navbar .mobile-quick-actions
+):not([data-glass-ready]) {
+  background: var(--lh-w-pill-bg) !important;
+  border: 1px solid transparent !important;
+  box-shadow: var(--lh-w-pill-rim) !important;
+}
+
+html:has(.learn-page-v2) .advisor-capsule-float:not([data-glass-ready]) .advisor-capsule-link {
+  background: var(--lh-w-pill-bg) !important;
+  border: 1px solid transparent !important;
+  box-shadow: var(--lh-w-pill-rim) !important;
+  color: var(--lh-w-ink) !important;
+}
+
 @media (prefers-reduced-transparency: reduce) {
   .learn-page-v2::before {
     display: none !important;

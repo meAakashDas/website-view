@@ -460,6 +460,28 @@ html:has(.about-v4-page) .footer .footer-social a > :not(canvas) {
   }
 }
 
+/* ── Frame-0 Liquid Glass v4.0 Fallbacks (zero old-to-new flash on GitHub Pages) ── */
+html:has(.about-v4-page) :is(
+  #about-mission-tabs,
+  .about-v4-btn-group,
+  .about-v4-icon-tile,
+  .about-v4-eco-icon,
+  .footer .footer-social a,
+  .footer .footer-bottom .nepali-tag,
+  #navbar .mobile-quick-actions
+):not([data-glass-ready]) {
+  background: var(--ab-w-pill-bg) !important;
+  border: 1px solid transparent !important;
+  box-shadow: var(--ab-w-pill-rim) !important;
+}
+
+html:has(.about-v4-page) .advisor-capsule-float:not([data-glass-ready]) .advisor-capsule-link {
+  background: var(--ab-w-pill-bg) !important;
+  border: 1px solid transparent !important;
+  box-shadow: var(--ab-w-pill-rim) !important;
+  color: var(--ab-w-ink) !important;
+}
+
 @media (prefers-reduced-transparency: reduce) {
   .about-v4-page :is(.about-v4-glass-card, #about-mission-tabs, .about-v4-btn-group) {
     background: var(--ab-w-canvas) !important;
