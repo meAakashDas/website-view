@@ -557,7 +557,7 @@ export function mountLiquidGlassV4Specs(specs) {
       }
       if (wake) engine.wake();
     },
-    { rootMargin: '80px 0px' }
+    { rootMargin: '1600px 0px' }
   );
 
   const ro = new ResizeObserver((obs) => {
@@ -1148,19 +1148,7 @@ export function mountLiquidGlassV4Specs(specs) {
   // Pointer-following white specular highlight disabled
 
   let scrollTimer = 0;
-  const onScroll = () => {
-    if (scrollTimer) clearTimeout(scrollTimer);
-    scrollTimer = setTimeout(() => {
-      scrollTimer = 0;
-      for (const entry of entries) {
-        if (entry.view.visible) {
-          entry.view.repaint = true;
-        }
-      }
-      engine.wake();
-    }, 160);
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
+  const onScroll = () => {};
 
   const refreshAll = () => {
     setTimeout(() => {

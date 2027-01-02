@@ -1248,7 +1248,7 @@ export function initBlogLiquidGlassV4() {
         }
       }
       if (wake) engine.wake();
-    }, { rootMargin: '80px 0px' }) : null;
+    }, { rootMargin: '1600px 0px' }) : null;
 
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver((obs) => {
       for (const item of obs) {
@@ -1590,7 +1590,7 @@ export function initBlogPostLiquidGlassV4() {
         }
       }
       if (wake) engine.wake();
-    }, { rootMargin: '80px 0px' }) : null;
+    }, { rootMargin: '1600px 0px' }) : null;
 
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver((obs) => {
       for (const item of obs) {

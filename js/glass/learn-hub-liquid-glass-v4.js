@@ -847,11 +847,11 @@ export function initLearnHubLiquidGlassV4() {
           match.needsRefresh = false;
           match.invalidate();
         }
-        if (!wasVis) shouldWake = true;
+        if (!wasVis && !match.host.hasAttribute('data-glass-ready')) shouldWake = true;
       }
     }
     if (shouldWake) engine.wake();
-  }, { rootMargin: '80px 0px' }) : null;
+  }, { rootMargin: '1600px 0px' }) : null;
 
   const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver((roEntries) => {
     for (const re of roEntries) {
@@ -951,6 +951,25 @@ export function initLearnHubLiquidGlassV4() {
   let initRaf = 0;
   syncHosts(false);
   engine.wake();
+  const _prewarmGlass = () => {
+    let woke = false;
+    for (let i = 0; i < entries.length; i += 1) {
+      const e = entries[i];
+      if (!e.view.visible && e.host && e.host.isConnected && !e.host.hasAttribute('data-glass-ready')) {
+        e.view.visible = true;
+        woke = true;
+      }
+    }
+    if (woke) engine.wake();
+  };
+  let _prewarmTimer = 0;
+  let _prewarmIdle = 0;
+  if (typeof window.requestIdleCallback === 'function') {
+    _prewarmIdle = window.requestIdleCallback(_prewarmGlass, { timeout: 600 });
+  } else {
+    _prewarmTimer = setTimeout(_prewarmGlass, 220);
+  }
+
 
   let refreshRaf = 0;
   const refreshAll = () => {
@@ -993,6 +1012,8 @@ export function initLearnHubLiquidGlassV4() {
 
   cleanups.push(() => {
     if (initRaf) cancelAnimationFrame(initRaf);
+    if (_prewarmTimer) clearTimeout(_prewarmTimer);
+    if (_prewarmIdle && typeof window.cancelIdleCallback === 'function') window.cancelIdleCallback(_prewarmIdle);
     if (refreshRaf) cancelAnimationFrame(refreshRaf);
     if (resizeRaf) cancelAnimationFrame(resizeRaf);
     if (syncRaf) cancelAnimationFrame(syncRaf);

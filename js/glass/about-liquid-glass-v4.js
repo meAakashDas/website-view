@@ -604,7 +604,7 @@ function mountReveal(cleanups) {
         io.unobserve(entry.target);
       }
     }
-  }, { threshold: 0.02, rootMargin: '0px 0px 80px 0px' });
+  }, { threshold: 0.02, rootMargin: '0px 0px 800px 0px' });
 
   pending.forEach((el) => io.observe(el));
 
@@ -1193,7 +1193,7 @@ export function initAboutLiquidGlassV4() {
         }
       }
       if (wake) engine.wake();
-    }, { rootMargin: '80px 0px' }) : null;
+    }, { rootMargin: '1600px 0px' }) : null;
 
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver((obs) => {
       for (const item of obs) {
