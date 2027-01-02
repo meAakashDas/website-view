@@ -575,25 +575,7 @@ function attachMobilePill(engine, host, selectOpts = null) {
         ...(darkGlass ? { rim: 0, fresnel: 0, bezelShine: 0, borderAlpha: 0 } : {}),
         cursorLight: false,
         pointerLight: false,
-        reflection: {
-          height: sh,
-          live: hasBlob,
-          paint: (around, reach) => {
-            const bgRoot = document.getElementById('app') || document.body;
-            if (!bgRoot) return;
-            const r = host.getBoundingClientRect();
-            const box = {
-              left: r.left + (r.width - w) / 2 - padLeft,
-              top: r.top + (r.height - h) / 2 - padTop,
-              width: w + padLeft + padRight,
-              height: h + padTop + padBottom
-            };
-            drawAround(around, bgRoot, box, reach, {
-              skip: (el) => el === host || el === menu || (menu && menu.contains(el)) || el.hasAttribute('data-glass-skip') || el.hasAttribute('data-lg-v4-canvas'),
-              onStale: () => { view.dirty = true; engine.wake(); }
-            });
-          }
-        },
+        reflection: undefined,
         refraction: {
           paint: (back) => {
             back.translate(padLeft, padTop);

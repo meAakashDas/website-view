@@ -235,7 +235,7 @@
   <link rel="stylesheet" href="css/pages/resources-v4.css?v=4">
 
   <!-- Preload core ES modules to eliminate initial import waterfall -->
-  <link rel="modulepreload" href="js/core/app.js?v=7">
+  <link rel="modulepreload" href="js/core/app.js?v=8">
   <link rel="modulepreload" href="js/core/components.js">
   <link rel="modulepreload" href="js/core/routes.js">
   <link rel="modulepreload" href="js/core/seo.js">
@@ -268,7 +268,7 @@
             if (window.__rpRevealTimer) { clearTimeout(window.__rpRevealTimer); window.__rpRevealTimer = 0; }
             r.removeAttribute('data-rp-glass-pending');
           };
-          window.__rpRevealTimer = setTimeout(window.__rpRevealPage, 1800);
+          window.__rpRevealTimer = setTimeout(window.__rpRevealPage, 1100);
         }
       } catch (e) {}
     })();
@@ -669,6 +669,6 @@
   </div>
 
   <!-- App Script -->
-  <script type="module" src="js/core/app.js?v=7"></script>
+  <script type="module" src="js/core/app.js?v=8"></script>
 </body>
 </html>

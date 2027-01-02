@@ -11,7 +11,7 @@ import { ROUTES, resolveLegacyHash, getAppPathname, toBrowserPath } from './rout
 import { LiquidGlassManager } from '../glass/liquid-glass.js';
 
 // ── On-demand CSS & Liquid Glass v4 loaders ──────
-const ASSET_VERSION = 'v=7';
+const ASSET_VERSION = 'v=8';
 
 function revealPageNow() {
   if (typeof window !== 'undefined' && typeof window.__rpRevealPage === 'function') {
@@ -66,8 +66,8 @@ function scheduleAtomicGlassReveal() {
     subtree: true,
   });
 
-  // Never hold page hidden longer than 650ms once app + glass JS have booted
-  _revealTimer = setTimeout(finish, 650);
+  // Never hold page hidden longer than 350ms once app + glass JS have booted
+  _revealTimer = setTimeout(finish, 350);
 }
 
 function ensureStylesheet(href) {

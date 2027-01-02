@@ -476,7 +476,7 @@ export function initContactLiquidGlassV4() {
         pull: allowHoverFx,
         cursorLight: false,
         pointerLight: false,
-        reflectionEnabled: true,
+        reflectionEnabled: false,
         refractBase: 54,
         dispersion: 0.24,
         backdropRoot
@@ -494,7 +494,7 @@ export function initContactLiquidGlassV4() {
         pull: false,
         cursorLight: false,
         pointerLight: false,
-        reflectionEnabled: true,
+        reflectionEnabled: false,
         refractBase: 50,
         dispersion: 0.22
       }
@@ -511,7 +511,7 @@ export function initContactLiquidGlassV4() {
         pull: allowHoverFx,
         cursorLight: false,
         pointerLight: false,
-        reflectionEnabled: true,
+        reflectionEnabled: false,
         refractBase: 60,
         refractPress: 38,
         dispersion: 0.30,
@@ -530,7 +530,7 @@ export function initContactLiquidGlassV4() {
         pull: allowHoverFx,
         cursorLight: false,
         pointerLight: false,
-        reflectionEnabled: true,
+        reflectionEnabled: false,
         refractBase: 36,
         refractPress: 24,
         dispersion: 0.16,
@@ -549,7 +549,7 @@ export function initContactLiquidGlassV4() {
         pull: false,
         cursorLight: false,
         pointerLight: false,
-        reflectionEnabled: true,
+        reflectionEnabled: false,
         refractBase: 48,
         dispersion: 0.22,
         backdropRoot
@@ -567,7 +567,7 @@ export function initContactLiquidGlassV4() {
         pull: false,
         cursorLight: false,
         pointerLight: false,
-        reflectionEnabled: true,
+        reflectionEnabled: false,
         refractBase: 50,
         dispersion: 0.22,
         backdropRoot
@@ -585,7 +585,7 @@ export function initContactLiquidGlassV4() {
         pull: false,
         cursorLight: false,
         pointerLight: false,
-        reflectionEnabled: true,
+        reflectionEnabled: false,
         refractBase: 50,
         refractPress: 34,
         dispersion: 0.24,
@@ -604,7 +604,7 @@ export function initContactLiquidGlassV4() {
         pull: allowHoverFx,
         cursorLight: false,
         pointerLight: false,
-        reflectionEnabled: true,
+        reflectionEnabled: false,
         refractBase: 56,
         dispersion: 0.26,
         backdropRoot

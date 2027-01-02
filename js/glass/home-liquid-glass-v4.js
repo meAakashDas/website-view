@@ -585,7 +585,7 @@ export function initHomeLiquidGlassV4() {
         pull: allowHoverFx,
         cursorLight: false,
         pointerLight: false,
-        reflectionEnabled: true,
+        reflectionEnabled: false,
         refractBase: 54,
         dispersion: 0.24
       }
@@ -602,7 +602,7 @@ export function initHomeLiquidGlassV4() {
         pull: false,
         cursorLight: false,
         pointerLight: false,
-        reflectionEnabled: true,
+        reflectionEnabled: false,
         refractBase: 50,
         dispersion: 0.22
       }
@@ -619,7 +619,7 @@ export function initHomeLiquidGlassV4() {
         pull: allowHoverFx,
         cursorLight: false,
         pointerLight: false,
-        reflectionEnabled: true,
+        reflectionEnabled: false,
         refractBase: 60,
         refractPress: 38,
         dispersion: 0.30
@@ -637,7 +637,7 @@ export function initHomeLiquidGlassV4() {
         pull: allowHoverFx,
         cursorLight: false,
         pointerLight: false,
-        reflectionEnabled: true,
+        reflectionEnabled: false,
         refractBase: 36,
         refractPress: 24,
         dispersion: 0.16
@@ -657,7 +657,7 @@ export function initHomeLiquidGlassV4() {
         pull: false,
         cursorLight: false,
         pointerLight: false,
-        reflectionEnabled: true,
+        reflectionEnabled: false,
         refractBase: 46,
         dispersion: 0.22
       }
@@ -676,7 +676,7 @@ export function initHomeLiquidGlassV4() {
         pull: false,
         cursorLight: false,
         pointerLight: false,
-        reflectionEnabled: true,
+        reflectionEnabled: false,
         refractBase: 54,
         dispersion: 0.24
       }
@@ -695,7 +695,7 @@ export function initHomeLiquidGlassV4() {
         pull: allowHoverFx,
         cursorLight: false,
         pointerLight: false,
-        reflectionEnabled: true,
+        reflectionEnabled: false,
         refractBase: 36,
         refractPress: 24,
         dispersion: 0.18
@@ -715,7 +715,7 @@ export function initHomeLiquidGlassV4() {
         pull: allowHoverFx,
         cursorLight: false,
         pointerLight: false,
-        reflectionEnabled: true,
+        reflectionEnabled: false,
         refractBase: 36,
         refractPress: 24,
         dispersion: 0.18
@@ -735,7 +735,7 @@ export function initHomeLiquidGlassV4() {
         pull: allowHoverFx,
         cursorLight: false,
         pointerLight: false,
-        reflectionEnabled: true,
+        reflectionEnabled: false,
         refractBase: 58,
         refractPress: 36,
         dispersion: 0.28
@@ -755,7 +755,7 @@ export function initHomeLiquidGlassV4() {
         pull: false,
         cursorLight: false,
         pointerLight: false,
-        reflectionEnabled: true,
+        reflectionEnabled: false,
         refractBase: 50,
         dispersion: 0.22
       }
@@ -793,7 +793,7 @@ export function initHomeLiquidGlassV4() {
         pull: allowHoverFx,
         cursorLight: false,
         pointerLight: false,
-        reflectionEnabled: true,
+        reflectionEnabled: false,
         refractBase: 58,
         dispersion: 0.28
       }
@@ -810,7 +810,7 @@ export function initHomeLiquidGlassV4() {
         pull: allowHoverFx,
         cursorLight: false,
         pointerLight: false,
-        reflectionEnabled: true,
+        reflectionEnabled: false,
         refractBase: 56,
         dispersion: 0.26
       }
@@ -937,7 +937,14 @@ export function initHomeLiquidGlassV4() {
   syncHosts(false);
   engine.wake();
 
-  const refreshAll = () => syncHosts(true);
+  let refreshRaf = 0;
+  const refreshAll = () => {
+    if (refreshRaf) return;
+    refreshRaf = requestAnimationFrame(() => {
+      refreshRaf = 0;
+      syncHosts(true);
+    });
+  };
   window.addEventListener('rp-theme-changed', refreshAll);
 
   const themeObs = new MutationObserver(refreshAll);
@@ -970,6 +977,7 @@ export function initHomeLiquidGlassV4() {
 
   cleanups.push(() => {
     if (initRaf) cancelAnimationFrame(initRaf);
+    if (refreshRaf) cancelAnimationFrame(refreshRaf);
     if (resizeRaf) cancelAnimationFrame(resizeRaf);
     if (syncRaf) cancelAnimationFrame(syncRaf);
     if (vpResizeTimer) clearTimeout(vpResizeTimer);
