@@ -1212,6 +1212,8 @@ export function initCourseLearnLiquidGlassV4() {
           entries.push(entry);
           entryByHost.set(el, entry);
           ro?.observe(el);
+          const _lgR = el.getBoundingClientRect();
+          if (_lgR.bottom > -80 && _lgR.top < (window.innerHeight || 900) + 80) entry.view.visible = true;
           io?.observe(el);
         }
       });

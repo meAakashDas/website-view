@@ -11,7 +11,64 @@ import { ROUTES, resolveLegacyHash, getAppPathname, toBrowserPath } from './rout
 import { LiquidGlassManager } from '../glass/liquid-glass.js';
 
 // ── On-demand CSS & Liquid Glass v4 loaders ──────
-const ASSET_VERSION = 'v=5';
+const ASSET_VERSION = 'v=6';
+
+function revealPageNow() {
+  if (typeof window !== 'undefined' && typeof window.__rpRevealPage === 'function') {
+    window.__rpRevealPage();
+  } else if (typeof document !== 'undefined') {
+    document.documentElement.removeAttribute('data-rp-glass-pending');
+  }
+}
+
+let _revealObserver = null;
+let _revealTimer = 0;
+
+function areVisibleGlassHostsReady() {
+  const vh = (typeof window !== 'undefined' && window.innerHeight) ? window.innerHeight : 900;
+  const hosts = document.querySelectorAll('[data-glass-host]');
+  if (hosts.length === 0) return false;
+  let visibleCount = 0;
+  for (let i = 0; i < hosts.length; i += 1) {
+    const h = hosts[i];
+    const r = h.getBoundingClientRect();
+    if (r.width < 12 || r.height < 12) continue;
+    if (r.bottom <= 0 || r.top >= vh + 80) continue;
+    visibleCount += 1;
+    if (!h.hasAttribute('data-glass-ready')) return false;
+  }
+  return visibleCount > 0;
+}
+
+function scheduleAtomicGlassReveal() {
+  if (typeof document === 'undefined') return;
+  if (!document.documentElement.hasAttribute('data-rp-glass-pending')) return;
+  if (areVisibleGlassHostsReady()) {
+    revealPageNow();
+    return;
+  }
+  if (_revealObserver) { _revealObserver.disconnect(); _revealObserver = null; }
+  if (_revealTimer) { clearTimeout(_revealTimer); _revealTimer = 0; }
+
+  const finish = () => {
+    if (_revealObserver) { _revealObserver.disconnect(); _revealObserver = null; }
+    if (_revealTimer) { clearTimeout(_revealTimer); _revealTimer = 0; }
+    revealPageNow();
+  };
+
+  _revealObserver = new MutationObserver(() => {
+    if (areVisibleGlassHostsReady()) finish();
+  });
+  _revealObserver.observe(document.body, {
+    attributes: true,
+    attributeFilter: ['data-glass-ready', 'data-glass-host'],
+    childList: true,
+    subtree: true,
+  });
+
+  // Never hold page hidden longer than 650ms once app + glass JS have booted
+  _revealTimer = setTimeout(finish, 650);
+}
 
 function ensureStylesheet(href) {
   if (typeof document === 'undefined' || !href) return Promise.resolve();
@@ -568,6 +625,7 @@ async function router() {
         </div>
       </div>
     `;
+    revealPageNow();
     return;
   }
 
@@ -640,6 +698,7 @@ async function router() {
           </div>
         `;
       }
+      revealPageNow();
       return;
     }
   } finally {
@@ -755,6 +814,13 @@ async function router() {
   // Scroll to top on SPA navigation (never jerk scroll on initial static hydration)
   if (!shouldHydrate) {
     window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  // Reveal page and WebGL2 Liquid Glass v4.0 simultaneously on first paint
+  if (isFullscreen) {
+    revealPageNow();
+  } else {
+    scheduleAtomicGlassReveal();
   }
 }
 
